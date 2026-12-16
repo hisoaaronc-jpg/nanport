@@ -1,19 +1,166 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>南海数港 Nanport · 模型广场 | AaronAlphaX</title>
-<meta name="description" content="One console for compute infrastructure consulting, GEO AI-search visibility and Nanhai DataPort token services.">
-<meta name="theme-color" content="#0b0b12">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/app.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aaron 工作室 · 用 AI 帮中国工厂找东南亚、中东经销商</title>
+<meta name="description" content="Aaron Huang Studio · AI Ventures：用 AI 调研和人工核验，帮中国工厂找到东南亚、中东真正在卖货的经销商和决策人。免费试 5 家。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><text x='50%' y='58%' text-anchor='middle' font-size='34' font-family='Arial' font-weight='700' fill='%23f59e0b'>A</text></svg>">
+<style>
+:root{--ink:#0f172a;--mute:#5b6475;--line:#e6e8ee;--bg:#fafaf7;--acc:#d97706;--acc2:#0f766e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(250,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;letter-spacing:.2px}.logo span{color:var(--acc)}
+.nav a.btn{padding:8px 16px;font-size:14px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{padding:76px 0 56px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);background:#e6f4f1;border-radius:999px;padding:5px 12px;margin-bottom:18px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.15;letter-spacing:-.5px;max-width:820px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:700px;margin:20px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(25px,3.6vw,34px);line-height:1.25;margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:34px;max-width:680px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.num{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:1px;margin-bottom:10px}
+.stat{font-size:38px;font-weight:800;line-height:1;margin-bottom:6px}
+.case{background:var(--ink);color:#fff;border-radius:20px;padding:34px}
+.case p{color:#cbd5e1}.case .stat{color:#fbbf24}
+.case .grid{margin-top:26px}
+.tag{display:inline-block;font-size:12px;border:1px solid #334155;color:#cbd5e1;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.price{display:flex;flex-direction:column}
+.price .p{font-size:34px;font-weight:800;margin:6px 0 2px}
+.price .u{color:var(--mute);font-size:14px;margin-bottom:14px}
+.price ul{list-style:none;margin:6px 0 0}
+.price li{padding:7px 0 7px 22px;position:relative;font-size:15px;border-top:1px dashed var(--line)}
+.price li:before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:700}
+.price.hot{border:2px solid var(--acc);position:relative}
+.price.hot:after{content:"推荐";position:absolute;top:-12px;right:18px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f4f1;font-size:14px}
+td.y{color:var(--acc2);font-weight:600}
+.tw{overflow-x:auto}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--mute);margin-top:10px;font-size:15px}
+.contact{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.qr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.qr img{width:200px;height:200px;display:block}
+.qr small{color:var(--mute)}
+.contact ul{list-style:none;margin-top:16px}.contact li{padding:6px 0}
+footer{padding:30px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:720px){.contact{grid-template-columns:1fr}.qr{justify-self:start}.hero{padding:54px 0 40px}section{padding:50px 0}}
+</style>
 </head>
 <body>
-<div id="app"><div class="empty" style="padding-top:30vh"><span class="spin"></span></div></div>
-<div id="toast"></div>
-<noscript><p style="padding:40px;text-align:center">Please enable JavaScript to use the console.</p></noscript>
-<script src="/assets/vendor/supabase.js"></script>
-<script type="module" src="/assets/app.js"></script>
+<header><div class="wrap nav"><div class="logo">Aaron <span>工作室</span></div><a class="btn" href="#contact">免费试 5 家</a></div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="eyebrow">Aaron Huang Studio · AI Ventures</div>
+  <h1>帮中国工厂，找到东南亚、中东<em>真正在卖货</em>的经销商。</h1>
+  <p class="lead">AI 做大海捞针，人工逐家核验。交给你的不是一堆邮箱，而是一份能直接打电话、发邮件的名单：公司在卖什么、谁拍板、联系方式、为什么适合你。</p>
+  <div class="cta"><a class="btn" href="#contact">加微信，先拿 5 家免费样本</a><a class="btn ghost" href="#pricing">看合作方式</a></div>
+</div>
+
+<section id="why"><div class="wrap">
+  <h2>工厂出海，最贵的不是广告，是找错人。</h2>
+  <p class="sub">展会一年两次，B2B 平台询盘越来越水，业务员花半年跟的“大客户”最后只想要独家、不想压货。</p>
+  <div class="grid g3">
+    <div class="card"><h3>名单很多，能成交的很少</h3><p>海关数据和黄页里一半是贸易公司、已经倒闭的或者早就在卖竞品的。</p></div>
+    <div class="card"><h3>邮件发了，没人回</h3><p>群发模板进垃圾箱；发给 info@ 的信，老板根本看不到。</p></div>
+    <div class="card"><h3>业务员没时间做调研</h3><p>一家经销商查清楚要一两个小时，一个国家几十家，就是一个人一个月。</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>我们怎么做：4 步，7 天交付</h2>
+  <p class="sub">流程透明，每一步你都看得到。</p>
+  <div class="grid g4">
+    <div class="card"><div class="num">STEP 01</div><h3>定口子</h3><p>只做一个品类、一个国家。先说清你的产品、价格带、想要什么样的经销商。</p></div>
+    <div class="card"><div class="num">STEP 02</div><h3>AI 扫全网</h3><p>用 AI 检索公开网站、地图、行业名录、政府项目和社媒，把候选公司全部拉出来。</p></div>
+    <div class="card"><div class="num">STEP 03</div><h3>人工核验</h3><p>逐家看：还在不在营业、卖不卖同类、卖谁家的、规模多大、谁是 CEO / 采购，邮箱逐个验证。</p></div>
+    <div class="card"><div class="num">STEP 04</div><h3>交付 + 开发信</h3><p>高、中、低匹配分好级，附每家的理由和一封针对对方写的英文开发信。</p></div>
+  </div>
+</div></section>
+
+<section id="case"><div class="wrap">
+  <div class="case">
+    <span class="tag">真实样本</span><span class="tag">光伏储能</span><span class="tag">印度尼西亚</span>
+    <h2 style="color:#fff;margin-top:10px">示例：印尼光伏储能经销商调研</h2>
+    <p>主动做的免费样本，不是付费项目。数字照实写，公司名打码。</p>
+    <div class="grid g4">
+      <div><div class="stat">20</div><p>家印尼候选公司进入核验</p></div>
+      <div><div class="stat">7</div><p>家高匹配：在卖同类、有工程能力、规模对得上</p></div>
+      <div><div class="stat">8</div><p>个验证有效的决策人 / 采购邮箱，含 2 位 CEO</p></div>
+      <div><div class="stat">10</div><p>家被排除：已代理竞品、只做贸易或已停业</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>合作方式</h2>
+  <p class="sub">不卖软件订阅，只卖结果。先免费试，满意再付钱。</p>
+  <div class="grid g4">
+    <div class="card price"><h3>免费样本</h3><div class="p">¥0</div><div class="u">每家工厂限一次</div><ul><li>3–5 家目标国经销商</li><li>含决策人和匹配理由</li><li>48 小时内交付</li></ul></div>
+    <div class="card price hot"><h3>标准名单</h3><div class="p">¥2,980</div><div class="u">一个品类 · 一个国家</div><ul><li>30 家核验过的经销商</li><li>决策人 + 验证邮箱</li><li>匹配评分 + 开发信模板</li><li>7 天交付</li></ul></div>
+    <div class="card price"><h3>扩展名单</h3><div class="p">¥4,980</div><div class="u">一个品类 · 两个国家</div><ul><li>60 家核验过的经销商</li><li>标准名单全部内容</li><li>两国市场简报</li><li>10 天交付</li></ul></div>
+    <div class="card price"><h3>代发开发</h3><div class="p">¥5,800</div><div class="u">每月 · 3 个月起</div><ul><li>用你的邮箱 / WhatsApp 发三轮开发信</li><li>筛选回复，转给你的业务员</li><li>每周进展报告</li></ul></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card"><h3>成功费（可选）</h3><p>经我们引荐、12 个月保护期内成交的新买家，按首单货值 3% 收取，设上限。引荐前书面报备名单。</p></div>
+    <div class="card"><h3>定制开发</h3><p>AI 找客流程、AI 客服、内部知识库等，按需求报价，面议。</p></div>
+    <div class="card"><h3>质量承诺</h3><p>一份名单里联系方式无效超过 20%，免费补齐到数。</p></div>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2>和其他做法比</h2>
+  <p class="sub">我们不替代你的业务员，只帮他把时间花在对的人身上。</p>
+  <div class="tw"><table>
+    <tr><th></th><th>自己招人调研</th><th>买海关数据 / 获客软件</th><th>Aaron 工作室</th></tr>
+    <tr><td>起步成本</td><td>一个人的月薪</td><td>每年数万元订阅</td><td class="y">免费试，单次 ¥2,980 起</td></tr>
+    <tr><td>名单质量</td><td>看个人经验</td><td>原始数据，要自己筛</td><td class="y">逐家人工核验，附匹配理由</td></tr>
+    <tr><td>决策人</td><td>经常找不到</td><td>部分有，常过期</td><td class="y">CEO / 采购，邮箱逐个验证</td></tr>
+    <tr><td>见效时间</td><td>1–2 个月</td><td>学会软件后才开始</td><td class="y">7 天拿到名单</td></tr>
+  </table></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>常见问题</h2>
+  <details><summary>名单从哪来？会不会是买来的数据库？</summary><p>不是。全部来自公开信息：公司官网、地图、行业名录、政府项目公示和社媒，由 AI 检索、人工核验整理，不转售任何第三方数据库。</p></details>
+  <details><summary>你们保证有询盘或成交吗？</summary><p>不保证。我们保证的是名单质量：公司真实在营、在卖同类、能找到拍板的人。询盘和成交取决于你的产品、价格和跟进，这一点我们写进合同。</p></details>
+  <details><summary>做哪些国家和行业？</summary><p>主做东南亚（印尼、越南、泰国、马来西亚、菲律宾）和中东（阿联酋、沙特）。行业以工业品、新能源、机电设备、建材为主，消费品可以先免费试一份看效果。</p></details>
+  <details><summary>会不会把名单同时卖给我的同行？</summary><p>不会。同一品类同一国家的名单，交付后 6 个月内不再给第二家工厂做。</p></details>
+  <details><summary>怎么付款？</summary><p>先免费样本；确认合作后在微信里报价、付款。</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div>
+    <h2>先拿 5 家免费样本</h2>
+    <p class="sub" style="margin-bottom:0">微信扫码，发我三样：你的产品、想去的国家、想找什么样的经销商。48 小时内把样本发给你。</p>
+    <ul>
+      <li><b>微信：</b>扫右侧二维码</li>
+      <li><b>WhatsApp：</b>+86 178 2275 6820</li>
+      <li><b>邮箱：</b><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></li>
+    </ul>
+  </div>
+  <div class="qr"><img src="wechat-qr.jpg" alt="Aaron 微信二维码"><small>扫码加 Aaron 微信</small></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Aaron Huang Studio · AI Ventures（Aaron 工作室）。名单基于公开信息整理，不保证询盘或成交。</div></footer>
 </body>
 </html>
