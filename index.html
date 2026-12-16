@@ -1,166 +1,324 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aaron 工作室 · 用 AI 帮中国工厂找东南亚、中东经销商</title>
-<meta name="description" content="Aaron Huang Studio · AI Ventures：用 AI 调研和人工核验，帮中国工厂找到东南亚、中东真正在卖货的经销商和决策人。免费试 5 家。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><text x='50%' y='58%' text-anchor='middle' font-size='34' font-family='Arial' font-weight='700' fill='%23f59e0b'>A</text></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aaron Huang AI Studio · 用 AI 帮中国工厂找东南亚、中东经销商</title>
+<meta name="description" content="Aaron Huang AI Studio：AI 调研 + 人工核验，帮中国工厂找到东南亚、中东真正在卖货的经销商和决策人。免费试 5 家。">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://aaronalphax.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aaron Huang AI Studio">
+<meta property="og:url" content="https://aaronalphax.com/">
+<meta property="og:title" content="Aaron Huang AI Studio · 用 AI 帮中国工厂找东南亚、中东经销商">
+<meta property="og:description" content="AI-powered buyer and distributor discovery for Chinese manufacturers going to Southeast Asia and the Middle East. 免费试 5 家。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aaron Huang AI Studio">
+<meta name="twitter:description" content="AI-powered buyer and distributor discovery for Chinese manufacturers going to Southeast Asia and the Middle East.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a0a0a'/><path d='M20 46 32 16l12 30M25 35h14' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f172a;--mute:#5b6475;--line:#e6e8ee;--bg:#fafaf7;--acc:#d97706;--acc2:#0f766e}
+/* Design direction: Vercel Geist-style neutral system + Radix blue accent */
+:root{
+  --bg:#ffffff;--bg2:#fafafa;--ink:#0a0a0a;--ink2:#171717;--mute:#666666;--mute2:#8f8f8f;
+  --line:#ebebeb;--line2:#e0e0e0;--acc:#0070f3;--acc-soft:#edf5ff;--ok:#16a34a;
+  --r:12px;--r2:16px;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;background:rgba(250,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
-.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;letter-spacing:.2px}.logo span{color:var(--acc)}
-.nav a.btn{padding:8px 16px;font-size:14px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:13px 24px;font-weight:600}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.hero{padding:76px 0 56px}
-.eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);background:#e6f4f1;border-radius:999px;padding:5px 12px;margin-bottom:18px}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.15;letter-spacing:-.5px;max-width:820px}
-h1 em{font-style:normal;color:var(--acc)}
-.lead{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:700px;margin:20px 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(25px,3.6vw,34px);line-height:1.25;margin-bottom:10px}
-.sub{color:var(--mute);margin-bottom:34px;max-width:680px}
-.grid{display:grid;gap:18px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{font-size:18px;margin-bottom:8px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+html[data-lang="zh"] [lang="en"]{display:none!important}
+html[data-lang="en"] [lang="zh"]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap;min-width:0}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--ink);display:grid;place-items:center;flex:none}
+.mark svg{width:15px;height:15px}
+.links{display:none;gap:28px;font-size:14px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.right{display:flex;align-items:center;gap:8px;flex:none}
+.toggle{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px;background:var(--bg)}
+.toggle button{font:inherit;font-size:12px;font-weight:500;border:0;background:transparent;color:var(--mute);padding:4px 10px;border-radius:999px;cursor:pointer;line-height:1.4}
+html[data-lang="zh"] .toggle .t-zh,html[data-lang="en"] .toggle .t-en{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:background .15s,opacity .15s;white-space:nowrap}
+.btn:hover{background:#333}
+.btn.sec{background:var(--bg);color:var(--ink);border-color:var(--line2)}
+.btn.sec:hover{background:var(--bg2)}
+.btn.sm{height:34px;padding:0 14px;font-size:13px}
+.nav .btn.sm{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.7}
+.hero:after{content:"";position:absolute;left:50%;top:-180px;width:720px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,112,243,.14),rgba(121,40,202,.06) 60%,transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:56px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);border:1px solid var(--line2);background:rgba(255,255,255,.8);border-radius:999px;padding:5px 12px 5px 6px}
+.pill i{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--acc);border-radius:999px;padding:2px 8px}
+h1{font-size:clamp(34px,8.4vw,64px);line-height:1.1;letter-spacing:-.035em;font-weight:700;margin:22px 0 0;max-width:900px}
+html[data-lang="zh"] h1{letter-spacing:-.01em;line-height:1.18}
+.grad{background:linear-gradient(90deg,#0070f3,#7928ca);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2.4vw,19px);color:var(--mute);max-width:680px;margin:20px 0 28px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.markets{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.markets span{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.7)}
+
+/* sample lead card in hero */
+.demo{margin-top:40px;border:1px solid var(--line);border-radius:var(--r2);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px -12px rgba(0,0,0,.12);overflow:hidden;max-width:560px}
+.demo-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute2)}
+.dots{display:flex;gap:6px}.dots b{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.demo-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.demo-row:last-child{border-bottom:0}
+.demo-row .n{font-weight:600;font-size:14px}
+.demo-row .m{font-size:12.5px;color:var(--mute);grid-column:1}
+.badge{grid-row:1/3;grid-column:2;align-self:center;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.b-hi{background:#e9f9ee;color:#15803d}.b-md{background:var(--acc-soft);color:#0058c2}.b-no{background:#f5f5f5;color:#8f8f8f}
+.v{color:var(--ok)}
+
+/* sections */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.kicker{font-size:13px;font-weight:500;color:var(--acc);margin-bottom:10px;letter-spacing:.01em}
+h2{font-size:clamp(26px,5.4vw,40px);line-height:1.18;letter-spacing:-.025em;font-weight:700;max-width:760px}
+html[data-lang="zh"] h2{letter-spacing:-.005em}
+.sub{color:var(--mute);margin:12px 0 36px;max-width:640px;font-size:16px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
 .card p{color:var(--mute);font-size:15px}
-.num{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:1px;margin-bottom:10px}
-.stat{font-size:38px;font-weight:800;line-height:1;margin-bottom:6px}
-.case{background:var(--ink);color:#fff;border-radius:20px;padding:34px}
-.case p{color:#cbd5e1}.case .stat{color:#fbbf24}
-.case .grid{margin-top:26px}
-.tag{display:inline-block;font-size:12px;border:1px solid #334155;color:#cbd5e1;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.ico{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:16px;color:var(--ink)}
+.ico svg{width:17px;height:17px}
+.step{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--mute2);margin-bottom:14px}
+.steps .card{position:relative}
+
+/* case */
+.case{background:var(--ink);color:#fff;border-radius:20px;padding:32px 24px;position:relative;overflow:hidden}
+.case:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.case>*{position:relative}
+.case h2{color:#fff}
+.case .sub{color:#a1a1a1;margin-bottom:28px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags span{font-size:12px;color:#d4d4d4;border:1px solid #333;border-radius:999px;padding:3px 10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#262626;border:1px solid #262626;border-radius:var(--r);overflow:hidden}
+.stats>div{background:#0a0a0a;padding:20px 16px}
+.stat{font-size:clamp(34px,8vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.stats p{color:#a1a1a1;font-size:13.5px;margin-top:8px}
+
+/* pricing */
 .price{display:flex;flex-direction:column}
-.price .p{font-size:34px;font-weight:800;margin:6px 0 2px}
-.price .u{color:var(--mute);font-size:14px;margin-bottom:14px}
-.price ul{list-style:none;margin:6px 0 0}
-.price li{padding:7px 0 7px 22px;position:relative;font-size:15px;border-top:1px dashed var(--line)}
-.price li:before{content:"✓";position:absolute;left:0;color:var(--acc2);font-weight:700}
-.price.hot{border:2px solid var(--acc);position:relative}
-.price.hot:after{content:"推荐";position:absolute;top:-12px;right:18px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
-th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f3f4f1;font-size:14px}
-td.y{color:var(--acc2);font-weight:600}
-.tw{overflow-x:auto}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{font-weight:600;cursor:pointer}
+.price .p{font-size:34px;font-weight:700;letter-spacing:-.03em;margin:8px 0 0}
+.price .u{color:var(--mute);font-size:13.5px;margin-bottom:14px}
+.price ul{list-style:none;border-top:1px solid var(--line);padding-top:10px}
+.price li{position:relative;padding:6px 0 6px 24px;font-size:14.5px;color:var(--ink2)}
+.price li:before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:1.8px solid var(--ink);border-bottom:1.8px solid var(--ink);transform:rotate(-45deg)}
+.price.hot{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.price .tagline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price .rec{font-size:11px;font-weight:600;background:var(--ink);color:#fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.extras{margin-top:12px}
+.note{font-size:13px;color:var(--mute2);margin-top:18px}
+
+/* table */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:13px;color:var(--mute);background:var(--bg2)}
+th.us{color:var(--ink)}
+td:first-child{color:var(--mute);font-weight:500;white-space:nowrap}
+td.us{font-weight:600;color:var(--ink);background:#fbfdff}
+.hint{font-size:12px;color:var(--mute2);margin-top:8px}
+
+/* faq */
+.faq{border-top:1px solid var(--line);max-width:820px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--mute2);flex:none}
+details[open] summary:after{content:"−"}
 details p{color:var(--mute);margin-top:10px;font-size:15px}
-.contact{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
-.qr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
-.qr img{width:200px;height:200px;display:block}
-.qr small{color:var(--mute)}
-.contact ul{list-style:none;margin-top:16px}.contact li{padding:6px 0}
-footer{padding:30px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:720px){.contact{grid-template-columns:1fr}.qr{justify-self:start}.hero{padding:54px 0 40px}section{padding:50px 0}}
+
+/* contact */
+.contact{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+.qr{border:1px solid var(--line);border-radius:var(--r2);padding:18px;text-align:center;background:#fff;width:100%;max-width:280px;justify-self:center}
+.qr img{width:100%;max-width:220px;aspect-ratio:1/1;object-fit:contain;display:block;margin:0 auto;border-radius:8px}
+.qr small{display:block;color:var(--mute);font-size:13px;margin-top:10px}
+.clist{list-style:none;margin-top:6px;border-top:1px solid var(--line)}
+.clist li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;flex-wrap:wrap}
+.clist .k{color:var(--mute)}
+.clist a{font-weight:500;word-break:break-all}
+.clist a:hover{text-decoration:underline}
+
+footer{padding:32px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mute2);font-size:13px}
+footer .f{display:flex;flex-direction:column;gap:8px}
+footer b{color:var(--ink);font-weight:600}
+
+@media(min-width:640px){
+  .g2,.g3{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .case{padding:44px 40px}
+  .nav .btn.sm{display:inline-flex}
+}
+@media(min-width:960px){
+  .links{display:flex}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  section{padding:104px 0}
+  .hero .wrap{padding-top:104px;padding-bottom:88px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+  .demo{margin-top:0}
+  .contact{grid-template-columns:1fr auto;gap:64px}
+  footer .f{flex-direction:row;justify-content:space-between}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">Aaron <span>工作室</span></div><a class="btn" href="#contact">免费试 5 家</a></div></header>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Aaron Huang AI Studio"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 12 4l7 16M8 14h8"/></svg></span>Aaron Huang AI Studio</a>
+  <nav class="links">
+    <a href="#how"><span lang="zh">流程</span><span lang="en">Process</span></a>
+    <a href="#case"><span lang="zh">案例</span><span lang="en">Sample</span></a>
+    <a href="#pricing"><span lang="zh">价格</span><span lang="en">Pricing</span></a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="right">
+    <div class="toggle" role="group" aria-label="Language"><button class="t-zh" type="button" data-set="zh">中</button><button class="t-en" type="button" data-set="en">EN</button></div>
+    <a class="btn sm" href="#contact"><span lang="zh">免费试 5 家</span><span lang="en">Free sample</span></a>
+  </div>
+</div></header>
 
-<main>
-<div class="wrap hero">
-  <div class="eyebrow">Aaron Huang Studio · AI Ventures</div>
-  <h1>帮中国工厂，找到东南亚、中东<em>真正在卖货</em>的经销商。</h1>
-  <p class="lead">AI 做大海捞针，人工逐家核验。交给你的不是一堆邮箱，而是一份能直接打电话、发邮件的名单：公司在卖什么、谁拍板、联系方式、为什么适合你。</p>
-  <div class="cta"><a class="btn" href="#contact">加微信，先拿 5 家免费样本</a><a class="btn ghost" href="#pricing">看合作方式</a></div>
-</div>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="pill"><i>AI</i><span lang="zh">跨境买家与经销商挖掘 · 东南亚 &amp; 中东</span><span lang="en">Buyer &amp; distributor discovery · SEA &amp; Middle East</span></span>
+    <h1><span lang="zh">帮中国工厂，找到东南亚、中东<span class="grad">真正在卖货</span>的经销商。</span><span lang="en">Find the distributors in Southeast Asia and the Middle East that <span class="grad">actually sell</span> your category.</span></h1>
+    <p class="lead"><span lang="zh">AI 做大海捞针，人工逐家核验。交给你的不是一堆邮箱，而是一份能直接打电话、发邮件的名单：公司在卖什么、谁拍板、联系方式、为什么适合你。</span><span lang="en">AI does the wide search; people verify every company by hand. You get a list you can call and email today, not a pile of addresses: what each company sells, who decides, how to reach them, and why they fit you.</span></p>
+    <div class="cta">
+      <a class="btn" href="#contact"><span lang="zh">加微信，先拿 5 家免费样本</span><span lang="en">Get 5 free leads</span> <span aria-hidden="true">→</span></a>
+      <a class="btn sec" href="#pricing"><span lang="zh">看合作方式</span><span lang="en">See pricing</span></a>
+    </div>
+    <div class="markets"><span lang="zh">印尼</span><span lang="en">Indonesia</span><span lang="zh">越南</span><span lang="en">Vietnam</span><span lang="zh">泰国</span><span lang="en">Thailand</span><span lang="zh">马来西亚</span><span lang="en">Malaysia</span><span lang="zh">菲律宾</span><span lang="en">Philippines</span><span lang="zh">阿联酋</span><span lang="en">UAE</span><span lang="zh">沙特</span><span lang="en">Saudi Arabia</span></div>
+  </div>
+  <div class="demo" aria-label="Sample lead list (illustrative)">
+    <div class="demo-top"><div class="dots"><b></b><b></b><b></b></div><span lang="zh">名单示意 · 公司名已打码</span><span lang="en">Illustrative · names redacted</span></div>
+    <div class="demo-row"><div class="n">PT ████ Energi</div><div class="m"><span lang="zh">雅加达 · 光伏储能 · CEO 邮箱</span><span lang="en">Jakarta · Solar &amp; storage · CEO email</span> <span class="v">✓</span></div><span class="badge b-hi"><span lang="zh">高匹配</span><span lang="en">High match</span></span></div>
+    <div class="demo-row"><div class="n">PT ████ Solusi</div><div class="m"><span lang="zh">泗水 · EPC 工程 · 采购邮箱</span><span lang="en">Surabaya · EPC · Procurement email</span> <span class="v">✓</span></div><span class="badge b-md"><span lang="zh">中匹配</span><span lang="en">Medium</span></span></div>
+    <div class="demo-row"><div class="n">CV ████ Teknik</div><div class="m"><span lang="zh">万隆 · 已代理竞品</span><span lang="en">Bandung · Already carries a rival brand</span></div><span class="badge b-no"><span lang="zh">已排除</span><span lang="en">Excluded</span></span></div>
+  </div>
+</div></div>
 
 <section id="why"><div class="wrap">
-  <h2>工厂出海，最贵的不是广告，是找错人。</h2>
-  <p class="sub">展会一年两次，B2B 平台询盘越来越水，业务员花半年跟的“大客户”最后只想要独家、不想压货。</p>
+  <div class="kicker"><span lang="zh">痛点</span><span lang="en">The problem</span></div>
+  <h2><span lang="zh">工厂出海，最贵的不是广告，是找错人。</span><span lang="en">Going overseas, the costliest mistake isn't ads. It's talking to the wrong people.</span></h2>
+  <p class="sub"><span lang="zh">展会一年两次，B2B 平台询盘越来越水，业务员花半年跟的“大客户”最后只想要独家、不想压货。</span><span lang="en">Trade shows happen twice a year, B2B platform inquiries keep getting thinner, and the "big account" your sales rep chased for six months only wanted exclusivity, not inventory.</span></p>
   <div class="grid g3">
-    <div class="card"><h3>名单很多，能成交的很少</h3><p>海关数据和黄页里一半是贸易公司、已经倒闭的或者早就在卖竞品的。</p></div>
-    <div class="card"><h3>邮件发了，没人回</h3><p>群发模板进垃圾箱；发给 info@ 的信，老板根本看不到。</p></div>
-    <div class="card"><h3>业务员没时间做调研</h3><p>一家经销商查清楚要一两个小时，一个国家几十家，就是一个人一个月。</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><h3><span lang="zh">名单很多，能成交的很少</span><span lang="en">Plenty of names, few real buyers</span></h3><p><span lang="zh">海关数据和黄页里一半是贸易公司、已经倒闭的或者早就在卖竞品的。</span><span lang="en">Half of customs data and directories are traders, closed businesses, or companies already selling a competitor.</span></p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3><span lang="zh">邮件发了，没人回</span><span lang="en">Emails go unanswered</span></h3><p><span lang="zh">群发模板进垃圾箱；发给 info@ 的信，老板根本看不到。</span><span lang="en">Mass templates land in spam, and the owner never sees what goes to info@.</span></p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3><span lang="zh">业务员没时间做调研</span><span lang="en">Reps have no time to research</span></h3><p><span lang="zh">一家经销商查清楚要一两个小时，一个国家几十家，就是一个人一个月。</span><span lang="en">Vetting one distributor takes an hour or two. Dozens per country means a full month of one person's time.</span></p></div>
   </div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <h2>我们怎么做：4 步，7 天交付</h2>
-  <p class="sub">流程透明，每一步你都看得到。</p>
-  <div class="grid g4">
-    <div class="card"><div class="num">STEP 01</div><h3>定口子</h3><p>只做一个品类、一个国家。先说清你的产品、价格带、想要什么样的经销商。</p></div>
-    <div class="card"><div class="num">STEP 02</div><h3>AI 扫全网</h3><p>用 AI 检索公开网站、地图、行业名录、政府项目和社媒，把候选公司全部拉出来。</p></div>
-    <div class="card"><div class="num">STEP 03</div><h3>人工核验</h3><p>逐家看：还在不在营业、卖不卖同类、卖谁家的、规模多大、谁是 CEO / 采购，邮箱逐个验证。</p></div>
-    <div class="card"><div class="num">STEP 04</div><h3>交付 + 开发信</h3><p>高、中、低匹配分好级，附每家的理由和一封针对对方写的英文开发信。</p></div>
+  <div class="kicker"><span lang="zh">流程</span><span lang="en">Process</span></div>
+  <h2><span lang="zh">我们怎么做：4 步，7 天交付</span><span lang="en">Four steps, delivered in 7 days</span></h2>
+  <p class="sub"><span lang="zh">流程透明，每一步你都看得到。</span><span lang="en">A transparent process. You can see every step.</span></p>
+  <div class="grid g4 steps">
+    <div class="card"><div class="step">01</div><h3><span lang="zh">定口子</span><span lang="en">Scope</span></h3><p><span lang="zh">只做一个品类、一个国家。先说清你的产品、价格带、想要什么样的经销商。</span><span lang="en">One category, one country. We agree on your product, price band and the kind of distributor you want.</span></p></div>
+    <div class="card"><div class="step">02</div><h3><span lang="zh">AI 扫全网</span><span lang="en">AI search</span></h3><p><span lang="zh">用 AI 检索公开网站、地图、行业名录、政府项目和社媒，把候选公司全部拉出来。</span><span lang="en">AI scans public websites, maps, industry directories, government projects and social media to surface every candidate.</span></p></div>
+    <div class="card"><div class="step">03</div><h3><span lang="zh">人工核验</span><span lang="en">Human verification</span></h3><p><span lang="zh">逐家看：还在不在营业、卖不卖同类、卖谁家的、规模多大、谁是 CEO / 采购，邮箱逐个验证。</span><span lang="en">Company by company: still operating? Selling your category? Whose brands? How big? Who is the CEO or buyer? Every email verified.</span></p></div>
+    <div class="card"><div class="step">04</div><h3><span lang="zh">交付 + 开发信</span><span lang="en">Delivery + outreach</span></h3><p><span lang="zh">高、中、低匹配分好级，附每家的理由和一封针对对方写的英文开发信。</span><span lang="en">Leads ranked high, medium and low, each with the reasoning and a tailored English outreach email.</span></p></div>
   </div>
 </div></section>
 
 <section id="case"><div class="wrap">
   <div class="case">
-    <span class="tag">真实样本</span><span class="tag">光伏储能</span><span class="tag">印度尼西亚</span>
-    <h2 style="color:#fff;margin-top:10px">示例：印尼光伏储能经销商调研</h2>
-    <p>主动做的免费样本，不是付费项目。数字照实写，公司名打码。</p>
-    <div class="grid g4">
-      <div><div class="stat">20</div><p>家印尼候选公司进入核验</p></div>
-      <div><div class="stat">7</div><p>家高匹配：在卖同类、有工程能力、规模对得上</p></div>
-      <div><div class="stat">8</div><p>个验证有效的决策人 / 采购邮箱，含 2 位 CEO</p></div>
-      <div><div class="stat">10</div><p>家被排除：已代理竞品、只做贸易或已停业</p></div>
+    <div class="tags"><span lang="zh">真实样本</span><span lang="en">Real sample</span><span lang="zh">光伏储能</span><span lang="en">Solar &amp; storage</span><span lang="zh">印度尼西亚</span><span lang="en">Indonesia</span></div>
+    <h2><span lang="zh">示例：印尼光伏储能经销商调研</span><span lang="en">Sample: solar &amp; storage distributors in Indonesia</span></h2>
+    <p class="sub"><span lang="zh">主动做的免费样本，不是付费项目。数字照实写，公司名打码。</span><span lang="en">A free sample we ran on our own, not a paid project. Real numbers, company names redacted.</span></p>
+    <div class="stats">
+      <div><div class="stat">20</div><p><span lang="zh">家印尼候选公司进入核验</span><span lang="en">Indonesian candidates screened</span></p></div>
+      <div><div class="stat">7</div><p><span lang="zh">家高匹配：在卖同类、有工程能力、规模对得上</span><span lang="en">High matches: same category, engineering capability, right size</span></p></div>
+      <div><div class="stat">8</div><p><span lang="zh">个验证有效的决策人 / 采购邮箱，含 2 位 CEO</span><span lang="en">Verified decision-maker / buyer emails, incl. 2 CEOs</span></p></div>
+      <div><div class="stat">10</div><p><span lang="zh">家被排除：已代理竞品、只做贸易或已停业</span><span lang="en">Excluded: rival brand, trading only, or closed</span></p></div>
     </div>
   </div>
 </div></section>
 
 <section id="pricing"><div class="wrap">
-  <h2>合作方式</h2>
-  <p class="sub">不卖软件订阅，只卖结果。先免费试，满意再付钱。</p>
+  <div class="kicker"><span lang="zh">价格</span><span lang="en">Pricing</span></div>
+  <h2><span lang="zh">合作方式</span><span lang="en">Simple, outcome-based pricing</span></h2>
+  <p class="sub"><span lang="zh">不卖软件订阅，只卖结果。先免费试，满意再付钱。</span><span lang="en">No software subscription. You pay for results. Try free first, pay only if you're happy.</span></p>
   <div class="grid g4">
-    <div class="card price"><h3>免费样本</h3><div class="p">¥0</div><div class="u">每家工厂限一次</div><ul><li>3–5 家目标国经销商</li><li>含决策人和匹配理由</li><li>48 小时内交付</li></ul></div>
-    <div class="card price hot"><h3>标准名单</h3><div class="p">¥2,980</div><div class="u">一个品类 · 一个国家</div><ul><li>30 家核验过的经销商</li><li>决策人 + 验证邮箱</li><li>匹配评分 + 开发信模板</li><li>7 天交付</li></ul></div>
-    <div class="card price"><h3>扩展名单</h3><div class="p">¥4,980</div><div class="u">一个品类 · 两个国家</div><ul><li>60 家核验过的经销商</li><li>标准名单全部内容</li><li>两国市场简报</li><li>10 天交付</li></ul></div>
-    <div class="card price"><h3>代发开发</h3><div class="p">¥5,800</div><div class="u">每月 · 3 个月起</div><ul><li>用你的邮箱 / WhatsApp 发三轮开发信</li><li>筛选回复，转给你的业务员</li><li>每周进展报告</li></ul></div>
+    <div class="card price"><h3><span lang="zh">免费样本</span><span lang="en">Free sample</span></h3><div class="p">¥0</div><div class="u"><span lang="zh">每家工厂限一次</span><span lang="en">Once per factory</span></div><ul><li><span lang="zh">5 家目标国经销商</span><span lang="en">5 distributors in your target country</span></li><li><span lang="zh">含决策人和匹配理由</span><span lang="en">Decision makers and fit reasoning</span></li><li><span lang="zh">48 小时内交付</span><span lang="en">Delivered within 48 hours</span></li></ul></div>
+    <div class="card price hot"><div class="tagline"><h3><span lang="zh">标准名单</span><span lang="en">Standard</span></h3><span class="rec"><span lang="zh">推荐</span><span lang="en">Popular</span></span></div><div class="p">¥2,980</div><div class="u"><span lang="zh">一个品类 · 一个国家</span><span lang="en">One category · one country</span></div><ul><li><span lang="zh">30 家核验过的经销商</span><span lang="en">30 verified distributors</span></li><li><span lang="zh">决策人 + 验证邮箱</span><span lang="en">Decision makers + verified emails</span></li><li><span lang="zh">匹配评分 + 开发信模板</span><span lang="en">Fit scores + outreach templates</span></li><li><span lang="zh">7 天交付</span><span lang="en">Delivered in 7 days</span></li></ul></div>
+    <div class="card price"><h3><span lang="zh">扩展名单</span><span lang="en">Extended</span></h3><div class="p">¥4,980</div><div class="u"><span lang="zh">一个品类 · 两个国家</span><span lang="en">One category · two countries</span></div><ul><li><span lang="zh">60 家核验过的经销商</span><span lang="en">60 verified distributors</span></li><li><span lang="zh">标准名单全部内容</span><span lang="en">Everything in Standard</span></li><li><span lang="zh">两国市场简报</span><span lang="en">Market brief for both countries</span></li><li><span lang="zh">10 天交付</span><span lang="en">Delivered in 10 days</span></li></ul></div>
+    <div class="card price"><h3><span lang="zh">代发开发</span><span lang="en">Managed outreach</span></h3><div class="p">¥5,800</div><div class="u"><span lang="zh">每月 · 3 个月起</span><span lang="en">Per month · 3-month minimum</span></div><ul><li><span lang="zh">用你的企业邮箱发三轮开发信</span><span lang="en">Three outreach rounds from your company email</span></li><li><span lang="zh">筛选回复，转给你的业务员</span><span lang="en">Replies screened and handed to your sales team</span></li><li><span lang="zh">每周进展报告</span><span lang="en">Weekly progress report</span></li></ul></div>
   </div>
-  <div class="grid g3" style="margin-top:18px">
-    <div class="card"><h3>成功费（可选）</h3><p>经我们引荐、12 个月保护期内成交的新买家，按首单货值 3% 收取，设上限。引荐前书面报备名单。</p></div>
-    <div class="card"><h3>定制开发</h3><p>AI 找客流程、AI 客服、内部知识库等，按需求报价，面议。</p></div>
-    <div class="card"><h3>质量承诺</h3><p>一份名单里联系方式无效超过 20%，免费补齐到数。</p></div>
+  <div class="grid g3 extras">
+    <div class="card"><h3><span lang="zh">成功费（可选）</span><span lang="en">Success fee (optional)</span></h3><p><span lang="zh">经我们引荐、12 个月保护期内成交的新买家，按首单货值 3% 收取，设上限。引荐前书面报备名单。</span><span lang="en">3% of the first order value for new buyers we introduce who order within a 12-month protection period, capped. Introductions are registered in writing first.</span></p></div>
+    <div class="card"><h3><span lang="zh">定制开发</span><span lang="en">Custom builds</span></h3><p><span lang="zh">AI 找客流程、AI 客服、内部知识库等，按需求报价，面议。</span><span lang="en">AI lead-gen workflows, AI customer service, internal knowledge bases. Quoted per project.</span></p></div>
+    <div class="card"><h3><span lang="zh">质量承诺</span><span lang="en">Quality promise</span></h3><p><span lang="zh">一份名单里联系方式无效超过 20%，免费补齐到数。</span><span lang="en">If more than 20% of contacts in a list are invalid, we replace them free.</span></p></div>
   </div>
 </div></section>
 
 <section id="compare"><div class="wrap">
-  <h2>和其他做法比</h2>
-  <p class="sub">我们不替代你的业务员，只帮他把时间花在对的人身上。</p>
+  <div class="kicker"><span lang="zh">对比</span><span lang="en">Compare</span></div>
+  <h2><span lang="zh">和其他做法比</span><span lang="en">How we compare</span></h2>
+  <p class="sub"><span lang="zh">我们不替代你的业务员，只帮他把时间花在对的人身上。</span><span lang="en">We don't replace your sales team. We make sure their time goes to the right people.</span></p>
   <div class="tw"><table>
-    <tr><th></th><th>自己招人调研</th><th>买海关数据 / 获客软件</th><th>Aaron 工作室</th></tr>
-    <tr><td>起步成本</td><td>一个人的月薪</td><td>每年数万元订阅</td><td class="y">免费试，单次 ¥2,980 起</td></tr>
-    <tr><td>名单质量</td><td>看个人经验</td><td>原始数据，要自己筛</td><td class="y">逐家人工核验，附匹配理由</td></tr>
-    <tr><td>决策人</td><td>经常找不到</td><td>部分有，常过期</td><td class="y">CEO / 采购，邮箱逐个验证</td></tr>
-    <tr><td>见效时间</td><td>1–2 个月</td><td>学会软件后才开始</td><td class="y">7 天拿到名单</td></tr>
+    <tr><th></th><th><span lang="zh">自己招人调研</span><span lang="en">Hire a researcher</span></th><th><span lang="zh">买海关数据 / 获客软件</span><span lang="en">Customs data / lead software</span></th><th class="us">Aaron Huang AI Studio</th></tr>
+    <tr><td><span lang="zh">起步成本</span><span lang="en">Upfront cost</span></td><td><span lang="zh">一个人的月薪</span><span lang="en">A monthly salary</span></td><td><span lang="zh">每年数万元订阅</span><span lang="en">Tens of thousands RMB a year</span></td><td class="us"><span lang="zh">免费试，单次 ¥2,980 起</span><span lang="en">Free trial, from ¥2,980</span></td></tr>
+    <tr><td><span lang="zh">名单质量</span><span lang="en">List quality</span></td><td><span lang="zh">看个人经验</span><span lang="en">Depends on the person</span></td><td><span lang="zh">原始数据，要自己筛</span><span lang="en">Raw data, you filter it</span></td><td class="us"><span lang="zh">逐家人工核验，附匹配理由</span><span lang="en">Hand-verified, with fit reasoning</span></td></tr>
+    <tr><td><span lang="zh">决策人</span><span lang="en">Decision makers</span></td><td><span lang="zh">经常找不到</span><span lang="en">Often not found</span></td><td><span lang="zh">部分有，常过期</span><span lang="en">Partial, often outdated</span></td><td class="us"><span lang="zh">CEO / 采购，邮箱逐个验证</span><span lang="en">CEO / buyer, every email verified</span></td></tr>
+    <tr><td><span lang="zh">见效时间</span><span lang="en">Time to results</span></td><td><span lang="zh">1–2 个月</span><span lang="en">1–2 months</span></td><td><span lang="zh">学会软件后才开始</span><span lang="en">After learning the tool</span></td><td class="us"><span lang="zh">7 天拿到名单</span><span lang="en">List in 7 days</span></td></tr>
   </table></div>
+  <div class="hint"><span lang="zh">← 左右滑动查看 →</span><span lang="en">← Swipe to see more →</span></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <h2>常见问题</h2>
-  <details><summary>名单从哪来？会不会是买来的数据库？</summary><p>不是。全部来自公开信息：公司官网、地图、行业名录、政府项目公示和社媒，由 AI 检索、人工核验整理，不转售任何第三方数据库。</p></details>
-  <details><summary>你们保证有询盘或成交吗？</summary><p>不保证。我们保证的是名单质量：公司真实在营、在卖同类、能找到拍板的人。询盘和成交取决于你的产品、价格和跟进，这一点我们写进合同。</p></details>
-  <details><summary>做哪些国家和行业？</summary><p>主做东南亚（印尼、越南、泰国、马来西亚、菲律宾）和中东（阿联酋、沙特）。行业以工业品、新能源、机电设备、建材为主，消费品可以先免费试一份看效果。</p></details>
-  <details><summary>会不会把名单同时卖给我的同行？</summary><p>不会。同一品类同一国家的名单，交付后 6 个月内不再给第二家工厂做。</p></details>
-  <details><summary>怎么付款？</summary><p>先免费样本；确认合作后在微信里报价、付款。</p></details>
+  <div class="kicker">FAQ</div>
+  <h2 style="margin-bottom:28px"><span lang="zh">常见问题</span><span lang="en">Frequently asked questions</span></h2>
+  <div class="faq">
+    <details><summary><span lang="zh">名单从哪来？会不会是买来的数据库？</span><span lang="en">Where do the leads come from? Is it a purchased database?</span></summary><p><span lang="zh">不是。全部来自公开信息：公司官网、地图、行业名录、政府项目公示和社媒，由 AI 检索、人工核验整理，不转售任何第三方数据库。</span><span lang="en">No. Everything comes from public sources: company websites, maps, industry directories, public government project notices and social media, found by AI and verified by people. We never resell third-party databases.</span></p></details>
+    <details><summary><span lang="zh">你们保证有询盘或成交吗？</span><span lang="en">Do you guarantee inquiries or sales?</span></summary><p><span lang="zh">不保证。我们保证的是名单质量：公司真实在营、在卖同类、能找到拍板的人。询盘和成交取决于你的产品、价格和跟进，这一点我们写进合同。</span><span lang="en">No. What we stand behind is list quality: real, operating companies that sell your category, with the person who decides. Inquiries and deals depend on your product, price and follow-up, and we put that in the contract.</span></p></details>
+    <details><summary><span lang="zh">做哪些国家和行业？</span><span lang="en">Which countries and industries?</span></summary><p><span lang="zh">主做东南亚（印尼、越南、泰国、马来西亚、菲律宾）和中东（阿联酋、沙特）。行业以工业品、新能源、机电设备、建材为主，消费品可以先免费试一份看效果。</span><span lang="en">Mainly Southeast Asia (Indonesia, Vietnam, Thailand, Malaysia, the Philippines) and the Middle East (UAE, Saudi Arabia). Industrial goods, new energy, machinery and building materials are our focus; consumer goods can start with a free sample.</span></p></details>
+    <details><summary><span lang="zh">会不会把名单同时卖给我的同行？</span><span lang="en">Will you sell the same list to my competitors?</span></summary><p><span lang="zh">不会。同一品类同一国家的名单，交付后 6 个月内不再给第二家工厂做。</span><span lang="en">No. For six months after delivery, we won't build a list for the same category and country for another factory.</span></p></details>
+    <details><summary><span lang="zh">怎么付款？</span><span lang="en">How do I pay?</span></summary><p><span lang="zh">先免费样本；确认合作后在微信里报价、付款。</span><span lang="en">Start with the free sample. Once we agree to work together, we quote and settle payment over WeChat.</span></p></details>
+  </div>
 </div></section>
 
 <section id="contact"><div class="wrap contact">
   <div>
-    <h2>先拿 5 家免费样本</h2>
-    <p class="sub" style="margin-bottom:0">微信扫码，发我三样：你的产品、想去的国家、想找什么样的经销商。48 小时内把样本发给你。</p>
-    <ul>
-      <li><b>微信：</b>扫右侧二维码</li>
-      <li><b>WhatsApp：</b>+86 178 2275 6820</li>
-      <li><b>邮箱：</b><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></li>
+    <div class="kicker"><span lang="zh">联系</span><span lang="en">Contact</span></div>
+    <h2><span lang="zh">先拿 5 家免费样本</span><span lang="en">Start with 5 free leads</span></h2>
+    <p class="sub" style="margin-bottom:24px"><span lang="zh">微信扫码，发我三样：你的产品、想去的国家、想找什么样的经销商。48 小时内把样本发给你。</span><span lang="en">Scan the WeChat code or email us with three things: your product, your target country, and the kind of distributor you want. You'll get your sample within 48 hours.</span></p>
+    <ul class="clist">
+      <li><span class="k"><span lang="zh">微信</span><span lang="en">WeChat</span></span><span><span lang="zh">扫描二维码</span><span lang="en">Scan the QR code</span></span></li>
+      <li><span class="k"><span lang="zh">邮箱</span><span lang="en">Email</span></span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></li>
     </ul>
   </div>
-  <div class="qr"><img src="wechat-qr.jpg" alt="Aaron 微信二维码"><small>扫码加 Aaron 微信</small></div>
+  <div class="qr"><img src="wechat-qr.jpg" alt="WeChat QR code · Aaron" width="220" height="220"><small><span lang="zh">扫码加 Aaron 微信</span><span lang="en">Scan to add Aaron on WeChat</span></small></div>
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 Aaron Huang Studio · AI Ventures（Aaron 工作室）。名单基于公开信息整理，不保证询盘或成交。</div></footer>
+<footer><div class="wrap f">
+  <div><b>Aaron Huang AI Studio</b> · © 2026</div>
+  <div><span lang="zh">名单基于公开信息整理，不保证询盘或成交。</span><span lang="en">Lists are compiled from public information. Inquiries and sales are not guaranteed.</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var T={zh:{t:"Aaron Huang AI Studio · 用 AI 帮中国工厂找东南亚、中东经销商",l:"zh-CN"},en:{t:"Aaron Huang AI Studio · AI buyer discovery for Chinese manufacturers in SEA & the Middle East",l:"en"}};
+  function set(x){if(!T[x])x="zh";var h=document.documentElement;h.setAttribute("data-lang",x);h.lang=T[x].l;document.title=T[x].t;try{localStorage.setItem("lang",x)}catch(e){}}
+  var s=null;try{s=localStorage.getItem("lang")}catch(e){}
+  if(s&&s!=="zh")set(s);
+  document.querySelectorAll("[data-set]").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-set"))})});
+})();
+</script>
 </body>
 </html>
