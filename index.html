@@ -225,13 +225,25 @@ footer .en{color:rgba(239,233,220,.5);font-size:12px;letter-spacing:.04em}
   .contact{grid-template-columns:1fr auto;gap:72px}
   footer .f{flex-direction:row;justify-content:space-between;align-items:center}
 }
+
+/* classic case: agent demo video */
+.demo2{display:grid;gap:28px;grid-template-columns:1fr;align-items:start}
+.vwrap{max-width:340px;width:100%;justify-self:center;background:var(--jade);padding:10px;box-shadow:0 30px 60px -34px rgba(0,0,0,.5)}
+.vwrap video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:var(--jade)}
+.agent{font-family:var(--serif);font-weight:600;color:var(--gold);font-size:15px;letter-spacing:.04em;margin-top:6px}
+.mlist{list-style:none;counter-reset:m;border-top:1px solid var(--line2)}
+.mlist li{counter-increment:m;position:relative;padding:13px 0 13px 34px;border-bottom:1px solid var(--line2);font-size:15px;color:var(--ink2)}
+.mlist li:before{content:counter(m);position:absolute;left:0;top:13px;width:22px;height:22px;border:1px solid var(--gold);color:var(--gold);font-family:var(--serif);font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.mlist b{color:var(--jade);font-weight:500}
+.honest{margin-top:16px;font-size:12.5px;color:var(--mute2);border-left:2px solid var(--gold2);padding-left:10px}
+@media(min-width:960px){.demo2{grid-template-columns:340px 1fr;gap:64px}.vwrap{justify-self:start}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#top" aria-label="Aaron Huang AI Studio"><span class="seal" aria-hidden="true"></span><b>Aaron Huang AI Studio</b></a>
   <nav class="links">
-    <a href="#why">痛点</a><a href="#how">流程</a><a href="#case">样本</a><a href="#data">行业数据</a><a href="#pricing">价格</a><a href="#faq">问答</a>
+    <a href="#why">痛点</a><a href="#how">流程</a><a href="#case">样本</a><a href="#demo">经典案例</a><a href="#data">行业数据</a><a href="#pricing">价格</a><a href="#faq">问答</a>
   </nav>
   <a class="btn sm" href="#contact">免费试 5 家</a>
 </div></header>
@@ -309,6 +321,24 @@ footer .en{color:rgba(239,233,220,.5);font-size:12px;letter-spacing:.04em}
     <div class="ex">
       <div><b>纽约唐人街 · 家族珠宝店</b><br>店主做翡翠 46 年以上，零售和批发都做，自己去中国、香港、缅甸挑货。</div>
       <div><b>多伦多 · 翡翠批发公司</b><br>自称加拿大最大的亚洲翡翠批发商。</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <span class="label">经典案例</span>
+  <h2>危料手镯找海外买家：智能体全流程演示</h2>
+  <p class="agent"><span class="agent-name">JadeTide 玉潮</span> · 玉商出海获客智能体</p>
+  <div class="demo2" style="margin-top:28px">
+    <div class="vwrap"><video controls playsinline preload="metadata" poster="media/jadetide-case-poster.jpg" width="720" height="1280"><source src="media/jadetide-case-demo.mp4" type="video/mp4">你的浏览器不能播放视频。</video></div>
+    <div>
+      <ul class="mlist">
+        <li><b>输入口子：</b>货品“危料手镯”，市场北美、东南亚、中东，只找华人玉店和批发商。</li>
+        <li><b>公开来源检索：</b>品牌官网、展会参展商名录、行业协会名录，共找到 60 家候选。</li>
+        <li><b>逐家打开原页核验：</b>在不在营业、卖不卖玉、做不做批发、谁拍板。57 家核实通过，22 家写明做批发或贸易。</li>
+        <li><b>打分输出：</b>按品类、批发证据、拍板人、市场打分，挑出 5 家，每家配一段切入话术草稿。截至 2026 年 12 月 17 日，这 5 家都是“已核实 · 待联系”。</li>
+      </ul>
+      <p class="honest">演示案例，公司名已打码，不代表成交结果。</p>
     </div>
   </div>
 </div></section>
