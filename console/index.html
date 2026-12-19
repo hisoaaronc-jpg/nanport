@@ -78,6 +78,7 @@ $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"&&mode==="login")$("go"
 function logout(){tok=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
 async function load(){const d=await call("/api/user/me");const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
+if(!d.payments_live){document.querySelectorAll("[data-plan]").forEach(b=>{b.disabled=true;b.style.opacity=.45;b.style.cursor="not-allowed"});$("payMsg").textContent="充值通道正在审核，暂未开放。开通后这里可直接刷卡。"}
 $("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${x.status==="refund"?"已退款":"已到账"}</td></tr>`).join(""):'<tr><td colspan="3" style="color:var(--mut)">暂无充值记录</td></tr>';$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
 $("topupNote").innerHTML=(u.balance_calls>0||u.balance_cents>0)?"":"余额为 0，调用会被拒绝。请先在下方充值。";
 $("keys").innerHTML=d.keys.length?d.keys.map(k=>`<tr><td>${E(k.name)}</td><td style="font-family:monospace;font-size:12.5px">${E(k.key)}</td><td>${k.used_calls}</td><td><button class="btn ghost sm" data-del="${E(k.id)}">删除</button></td></tr>`).join(""):'<tr><td colspan="4" style="color:var(--mut)">还没有 Key，点右上「生成新 Key」。</td></tr>';
