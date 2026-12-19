@@ -20,6 +20,12 @@ table.ct th{background:#eef1f7;white-space:nowrap}
 #sig{width:100%;height:150px;border:1px dashed #9aa3b2;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair}
 .agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:14px}.agree input{width:auto;min-height:auto;margin-top:4px}
 @media(max-width:640px){.siggrid{grid-template-columns:1fr} table.ct th{white-space:normal}}
+textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;margin-top:6px}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+.panel{border:1px solid var(--line2);border-radius:14px;padding:18px;margin:22px 0}
+.panel h3{margin:0 0 6px;font-size:17px}.hint{font-size:13px;color:var(--mut);line-height:1.6}
+.editing p,.editing h3,.editing h2,.editing td{outline:1px dashed #c9a24a;outline-offset:3px}
+#specialText{white-space:pre-wrap}
 @media print{body{background:#fff}.noprint,header.top,footer{display:none!important}
 .wrap{max-width:none;padding:0}.paper{margin:0;padding:0;border-radius:0;font-size:12.5pt}
 #sig{border:0} @page{margin:18mm 16mm}}
@@ -55,6 +61,38 @@ table.ct th{background:#eef1f7;white-space:nowrap}
 <div><label for="f_signatory"><span class="zh">授权代表姓名 *</span><span class="en">Authorised representative *</span></label><input id="f_signatory" data-field="signatory" type="text"></div>
 <div><label for="f_title"><span class="zh">职位</span><span class="en">Title</span></label><input id="f_title" data-field="title" type="text"></div>
 <div><label for="f_signDate"><span class="zh">签署日期</span><span class="en">Signing date</span></label><input id="f_signDate" data-field="signDate" type="date"></div></div>
+<div class="panel" id="editorPanel">
+<h3><span class="zh">在线编辑协议</span><span class="en">Edit the agreement online</span></h3>
+<p class="hint"><span class="zh">下面填写的内容会实时生成到协议末尾的「补充约定」；留空就不出现。草稿只存在你的浏览器里。补充约定须经双方书面确认后才生效，与正文冲突时以双方最终书面确认为准。</span><span class="en">What you enter below is generated live into the "Special Terms" section at the end of the agreement; blank items do not appear. The draft stays in your browser. Special terms take effect only when confirmed by both parties in writing.</span></p>
+<div class="fgrid">
+<div><label for="f_purpose"><span class="zh">服务用途</span><span class="en">Intended use</span></label><input id="f_purpose" type="text"></div>
+<div><label for="f_models"><span class="zh">拟开通模型</span><span class="en">Models to enable</span></label><input id="f_models" type="text"></div>
+<div><label for="f_settle"><span class="zh">结算方式</span><span class="en">Settlement</span></label><select id="f_settle">
+<option value=""></option>
+<option value="usd_wire">美元电汇 / USD wire transfer</option>
+<option value="cny">人民币 / CNY</option>
+<option value="usdt">USDT（地址随合同另行书面提供）/ USDT (address provided separately in writing)</option>
+<option value="written">双方另行书面确认 / To be confirmed in writing</option>
+</select></div>
+</div>
+<label for="f_special"><span class="zh">补充约定（自己写，或用下面 AI 起草后修改）</span><span class="en">Special terms (write your own, or draft with AI below and edit)</span></label>
+<textarea id="f_special"></textarea>
+<div class="row" style="margin-top:14px">
+<button class="btn ghost sm" id="editToggle" type="button"><span class="zh">直接编辑正文文字</span><span class="en">Edit the contract text directly</span></button>
+<button class="btn ghost sm" id="clearDraft" type="button"><span class="zh">清空本机草稿</span><span class="en">Clear local draft</span></button>
+</div>
+<p class="hint" id="editHint" style="display:none;margin-top:10px"><span class="zh">编辑模式已开：点协议里任意段落即可改字。改过的版本不等于我方已同意，须双方书面确认；刷新页面恢复原版正文（上方填写的草稿保留）。</span><span class="en">Edit mode is on: click any paragraph in the agreement to change the text. An edited version is not agreed until both parties confirm it in writing. Refresh to restore the original text (your form draft is kept).</span></p>
+<h3 style="margin-top:24px"><span class="zh">AI 辅助起草（可选，用你自己的 API Key）</span><span class="en">AI drafting help (optional, with your own API key)</span></h3>
+<p class="hint"><span class="zh">这里没有免费的后台 AI：填你在「我的账户」生成的 Key，调用走 api.aaronalphax.com 并扣你自己的额度，余额不足会直接报错。Key 只在本次页面里使用，不保存、不随合同发送。AI 起草不是法律意见，生成后请自己审改再签。</span><span class="en">There is no free backend AI here: enter a key generated in your account; the call goes to api.aaronalphax.com and uses your own balance, and will error if the balance is insufficient. The key is used only on this page, never saved or sent with the contract. AI drafting is not legal advice — review and edit before signing.</span></p>
+<div class="fgrid">
+<div><label for="ai_key">API Key</label><input id="ai_key" type="password" autocomplete="off" placeholder="sk-…"></div>
+<div><label for="ai_model"><span class="zh">模型</span><span class="en">Model</span></label><input id="ai_model" type="text" value="TeleChat3-438B-A24B"></div>
+</div>
+<label for="ai_prompt"><span class="zh">想补充什么？一句话说清</span><span class="en">What should the clause cover?</span></label>
+<textarea id="ai_prompt" style="min-height:70px"></textarea>
+<div class="row" style="margin-top:12px"><button class="btn sm" id="aiBtn" type="button"><span class="zh">生成补充约定草稿</span><span class="en">Draft special terms</span></button></div>
+<p class="msg" id="aiMsg"></p>
+</div>
 <label class="agree"><input type="checkbox" id="agree"><span><span class="zh">我已阅读并同意本合同全部条款（含附件一、附件二），并确认我有权代表甲方签署。</span><span class="en">I have read and agree to all terms of this Contract (including Appendices 1 and 2), and I confirm I am authorised to sign for Party A.</span></span></label>
 <div class="row">
 <button class="btn gold" id="printBtn" type="button"><span class="zh">打印 / 另存 PDF</span><span class="en">Print / Save PDF</span></button>
@@ -195,6 +233,14 @@ table.ct th{background:#eef1f7;white-space:nowrap}
 <h3>Appendix 2: Pricing</h3><p>1. Models covered and corresponding discount rates (subject to the parties' final written confirmation and the models actually available upstream)</p>
 <table class="ct"><tr><th>Vendor</th><th>Model Version</th><th>Final Discount</th></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813), off-peak</td><td>81% (19% Off)</td></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813), peak</td><td>81% (19% Off)</td></tr><tr><td>GLM</td><td>glm-5.2</td><td>69% (31% Off)</td></tr><tr><td>GLM</td><td>glm-5.3</td><td>69% (31% Off)</td></tr></table>
 <p>2. Discounts are calculated on the original vendor's official public price for the corresponding model. The specific price list shall be confirmed by both parties in writing before activation and form a supplementary appendix to this Contract. Discounts for models not listed may not be inferred directly from the table above.</p></div>
+<div id="specialSection" style="display:none">
+<h3><span class="zh">补充约定</span><span class="en">Special Terms</span></h3>
+<p id="row_purpose" style="display:none"><b><span class="zh">服务用途：</span><span class="en">Intended use: </span></b><span id="out_purpose"></span></p>
+<p id="row_models" style="display:none"><b><span class="zh">拟开通模型：</span><span class="en">Models to enable: </span></b><span id="out_models"></span></p>
+<p id="row_settle" style="display:none"><b><span class="zh">结算方式：</span><span class="en">Settlement: </span></b><span id="out_settle"></span></p>
+<p id="specialText"></p>
+<p><span class="zh">本补充约定须经双方书面确认后生效；与合同正文或附件不一致的，以双方最终书面确认为准。价格、模型可用性与收款账户仍以书面确认为准。</span><span class="en">These special terms take effect only when confirmed by both parties in writing. In case of inconsistency with the main text or appendices, the parties' final written confirmation prevails. Prices, model availability and receiving account remain subject to written confirmation.</span></p>
+</div>
 </article>
 <p class="noprint"><a href="/terms/" data-i="terms">服务条款</a> · <a href="/" data-i="home">返回首页</a></p>
 </main>
@@ -246,9 +292,79 @@ var lines=en?["AaronAlphaX Token Service Contract — signed copy submission",""
 "签署日期："+val("signDate"),"签署版本：中文","",
 "附件为在 aaronalphax.com/contract/ 填写签署后另存的 PDF，请补全乙方主体、回签并书面确认。"];
 var subj=(en?"[Contract] ":"")+val("partyA")+" — AaronAlphaX";
+var ex=window.__npExtras?window.__npExtras(en):[]; if(ex.length){lines.push("");lines=lines.concat(ex)}
 location.href="mailto:hisoaaronc@gmail.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(lines.join("\n"));
 var m=$("#msg");m.className="msg good";
 m.textContent=en?"Your mail app should open — remember to attach the signed PDF before sending.":"邮件应用应已打开——发送前记得附上签署好的 PDF。";
+});
+
+// ---- online editor: special terms, local draft, direct edit, optional AI with client's own key ----
+var SETTLE={usd_wire:["美元电汇","USD wire transfer"],cny:["人民币","CNY"],usdt:["USDT（地址随合同另行书面提供）","USDT (address provided separately in writing)"],written:["双方另行书面确认","To be confirmed by both parties in writing"]};
+var EXTRA=["purpose","models","settle","special"];
+function isEn(){return document.documentElement.getAttribute("data-lang")==="en"}
+function renderSpecial(){
+ var any=false;
+ ["purpose","models"].forEach(function(k){var v=val(k);$("#row_"+k).style.display=v?"":"none";$("#out_"+k).textContent=v;if(v)any=true});
+ var sv=val("settle");$("#row_settle").style.display=sv?"":"none";
+ $("#out_settle").textContent=sv&&SETTLE[sv]?SETTLE[sv][isEn()?1:0]:""; if(sv)any=true;
+ var sp=$("#f_special").value.trim(); $("#specialText").textContent=sp; if(sp)any=true;
+ $("#specialSection").style.display=any?"":"none";
+}
+window.__npExtras=function(en){
+ var o=[],sp=$("#f_special").value.trim();
+ if(val("purpose"))o.push((en?"Intended use: ":"服务用途：")+val("purpose"));
+ if(val("models"))o.push((en?"Models to enable: ":"拟开通模型：")+val("models"));
+ if(val("settle")&&SETTLE[val("settle")])o.push((en?"Settlement: ":"结算方式：")+SETTLE[val("settle")][en?1:0]);
+ if(sp)o.push((en?"Special terms:":"补充约定："),sp);
+ if(document.getElementById("paper").classList.contains("edited"))o.push(en?"Note: the contract text was edited on the page; please review the attached PDF against the original.":"注：协议正文曾在页面上直接编辑，请以附件 PDF 与原版逐项核对。");
+ return o;
+};
+// local draft (never the API key or signature)
+var DKEY="np_contract_draft_v1";
+function saveDraft(){try{var d={};$$("[data-field]").forEach(function(e){d[e.getAttribute("data-field")]=e.value});
+ EXTRA.forEach(function(k){d[k]=$("#f_"+k).value});localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}}
+try{var d=JSON.parse(localStorage.getItem(DKEY)||"null");
+ if(d){Object.keys(d).forEach(function(k){var e=$("#f_"+k);if(e&&d[k])e.value=d[k]});sync()}
+}catch(e){}
+$$("[data-field]").forEach(function(e){e.addEventListener("input",saveDraft);e.addEventListener("change",saveDraft)});
+EXTRA.forEach(function(k){var e=$("#f_"+k);e.addEventListener("input",function(){renderSpecial();saveDraft()});e.addEventListener("change",function(){renderSpecial();saveDraft()})});
+document.addEventListener("langchange",renderSpecial); renderSpecial();
+$("#clearDraft").addEventListener("click",function(){try{localStorage.removeItem(DKEY)}catch(e){}
+ $$("[data-field]").forEach(function(e){e.value=""});EXTRA.forEach(function(k){$("#f_"+k).value=""});
+ $("#f_signDate").value=new Date().toISOString().slice(0,10);sync();renderSpecial()});
+// direct text editing
+var editing=false;
+$("#editToggle").addEventListener("click",function(){
+ editing=!editing;var paper=$("#paper");
+ paper.classList.toggle("editing",editing); if(editing)paper.classList.add("edited");
+ $$("#paper p,#paper h3,#paper h2,#paper td").forEach(function(e){e.contentEditable=editing?"true":"false"});
+ $("#editHint").style.display=editing?"":"none";
+ this.innerHTML=editing?(isEn()?"Done editing":"完成编辑"):(isEn()?"Edit the contract text directly":"直接编辑正文文字");
+ if(editing)paper.scrollIntoView({behavior:"smooth"});
+});
+// optional AI drafting with the client's own key; no backend of ours, no key storage
+$("#aiBtn").addEventListener("click",function(){
+ var en=isEn(),m=$("#aiMsg"),btn=this,key=$("#ai_key").value.trim(),ask=$("#ai_prompt").value.trim();
+ if(!key||!ask){m.className="msg bad";m.textContent=en?"Enter your API key and what the clause should cover.":"先填你的 API Key 和想补充的内容。";return}
+ btn.disabled=true;m.className="msg";m.textContent=en?"Calling api.aaronalphax.com with your key…":"正在用你的 Key 调用 api.aaronalphax.com…";
+ var ctx=[val("purpose")&&("用途/Use: "+val("purpose")),val("models")&&("模型/Models: "+val("models")),val("prepay")&&("预付/Prepaid: "+val("prepay")),val("termStart")&&("期限/Term: "+val("termStart")+" - "+val("termEnd"))].filter(Boolean).join("; ");
+ fetch("https://api.aaronalphax.com/v1/chat/completions",{method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
+  body:JSON.stringify({model:$("#ai_model").value.trim()||"TeleChat3-438B-A24B",messages:[
+   {role:"system",content:(en?"You draft one concise special-terms clause for a token/API service contract, in English. ":"你为词元/API 服务合同起草一条简洁的补充约定，用中文。")+"Output the clause text only, no preamble. Do not invent prices, discounts, company names, bank details or guarantees; anything not given stays 'to be confirmed in writing'. State it takes effect only when both parties confirm in writing."},
+   {role:"user",content:(ctx?ctx+"\n":"")+ask}]})})
+ .then(function(r){return r.text().then(function(t){return {ok:r.ok,st:r.status,t:t}})})
+ .then(function(r){
+   btn.disabled=false;
+   if(!r.ok){m.className="msg bad";m.textContent=(en?"API error ":"接口报错 ")+r.st+"："+r.t.slice(0,200);return}
+   var j; try{j=JSON.parse(r.t)}catch(e){m.className="msg bad";m.textContent=en?"Unreadable API response.":"接口返回看不懂。";return}
+   var txt=j&&j.choices&&j.choices[0]&&j.choices[0].message?String(j.choices[0].message.content||"").trim():"";
+   if(!txt){m.className="msg bad";m.textContent=en?"The model returned no text.":"模型没返回文字。";return}
+   var ta=$("#f_special"); ta.value=ta.value.trim()?ta.value.trim()+"\n\n"+txt:txt;
+   renderSpecial();saveDraft();
+   m.className="msg good";m.textContent=en?"Draft inserted above — review and edit it before signing.":"草稿已填进上面的补充约定——签前请自己审改。";
+ })
+ .catch(function(e){btn.disabled=false;m.className="msg bad";m.textContent=(en?"Request failed: ":"请求失败：")+e.message});
 });
 })();
 </script>
