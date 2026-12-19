@@ -14,6 +14,7 @@
 <a class="hide-m" href="#models" style="color:var(--mut)">模型</a>
 <a class="hide-m" href="#start" style="color:var(--mut)">接入</a>
 <a class="hide-m" href="#pricing" style="color:var(--mut)">计价</a>
+<a class="hide-m" href="#pay" style="color:var(--mut)">结算</a>
 <a class="btn sm" href="/account/">登录 / 注册</a>
 </div></header>
 <main class="wrap">
@@ -27,7 +28,7 @@
 <section id="models">
 <div class="kick">Models · 中国模型</div>
 <h2>主推阿里万相 Wan3.0 视频</h2>
-<p class="sub">阿里万相 Wan3.0 视频最长 30 秒、自带音画，另有万相 2.7 图像；同时接入中国电信星辰系列的视频、语义和多模态模型。先充值后调用。</p>
+<p class="sub">阿里万相 Wan3.0 视频最长 30 秒、自带音画，另有万相 2.7 图像；同时接入中国电信星辰系列的视频、语义和多模态模型。签约预付后调用。</p>
 <div class="grid" id="modelGrid"><div class="card"><p>加载中…</p></div></div>
 </section>
 
@@ -60,17 +61,24 @@
 <details><summary>Key 丢了怎么办？</summary><p>Key 只在生成时完整显示一次。丢了就在「我的账户」删掉旧的、生成新的。</p></details>
 <details><summary>怎么联系？</summary><p>点右下角「技术支持」扫码加微信，或邮件 hisoaaronc@gmail.com，中文或英文都可以。</p></details>
 </section>
-</main>
 <section id="pay">
-<div class="kick">Payment · 付款开通</div>
-<h2>付款开通</h2>
-<p class="sub">企业年约每月 $20,000 起，签约一年、按月预付；当月没用完的部分下个月原路退回。签约后用微信扫码付款，付款后点右下角「技术支持」把付款截图发给我们，当天开通账号和 API Key。需要美元付款，邮件 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p>
-<img src="/pay-qr-v2.jpg" alt="付款二维码" style="width:240px;max-width:100%;border-radius:12px;margin-top:14px;display:block;background:#fff">
+<div class="kick">Settlement · 结算方式</div>
+<h2>付款与结算</h2>
+<p class="sub">企业年约：每月 $20,000 起，合同期一年，按月预付，额度全部 API Key 共用；当月未用完的额度，于次月原路退回。到账后当天开通账号额度与 API Key。<br>Enterprise annual plan from US$20,000 per month, 12-month term, billed monthly in advance. Unused balance is refunded the following month. Accounts are activated the same day payment is received.</p>
+<div class="grid">
+<div class="card"><h3>人民币 · CNY</h3><p>微信扫码付款，付款后点右下角「技术支持」发送付款截图，即时确认。</p></div>
+<div class="card"><h3>美元 · USD</h3><p>签约后出具美元账单（Invoice），按账单电汇或刷卡付款。联系 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p></div>
+<div class="card"><h3>USDT</h3><p>支持 USDT 结算，收款地址随合同提供。USDT settlement supported; wallet address provided with the contract.</p></div>
+</div>
+<p class="sub" style="margin-top:18px"><b>人民币收款码 · CNY payment</b></p>
+<img src="/pay-qr-v2.jpg" alt="人民币收款码" style="width:240px;max-width:100%;border-radius:12px;margin-top:8px;display:block;background:#fff">
 </section>
+</main>
+
 <footer><div class="wrap">© 2026 南海数港 Nanhai Data Port · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></footer>
 <script>
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-fetch("https://api.aaronalphax.com/v1/models").then(r=>r.json()).then(d=>{const g=document.getElementById("modelGrid");const list=(d.data||[]);if(!list.length){g.innerHTML='<div class="card"><p>通道维护中，稍后再看。</p></div>';return}
-g.innerHTML=list.map(m=>`<div class="card">${m.tag?`<span class="tag">${E(m.tag)}</span>`:""}<h3>${E(m.name||m.id)}</h3><p style="font-size:12.5px">${E(m.id)}</p><p>${E(m.description||"")}</p></div>`).join("")}).catch(()=>{document.getElementById("modelGrid").innerHTML='<div class="card"><p>暂时读不到模型列表。</p></div>'});
+fetch("https://api.aaronalphax.com/v1/models").then(r=>r.json()).then(d=>{const g=document.getElementById("modelGrid");const list=(d.data||[]);if(!list.length){g.innerHTML='<div class="card"><p>模型列表加载中，请刷新页面。</p></div>';return}
+g.innerHTML=list.map(m=>`<div class="card">${m.tag?`<span class="tag">${E(m.tag)}</span>`:""}<h3>${E(m.name||m.id)}</h3><p style="font-size:12.5px">${E(m.id)}</p><p>${E(m.description||"")}</p></div>`).join("")}).catch(()=>{document.getElementById("modelGrid").innerHTML='<div class="card"><p>模型列表加载中，请刷新页面。</p></div>'});
 </script>
 <div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)">技术支持 · Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#fff;color:#111;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b>技术支持 · Technical support</b><p style="font-size:13px;margin:8px 0">微信扫码添加，直接回复你<br>Scan with WeChat to reach us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px"><p style="font-size:12px;margin-top:8px">没有微信 / No WeChat: <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#666">关闭 Close</button></div></div></div></body></html>
