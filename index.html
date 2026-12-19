@@ -25,9 +25,9 @@
 </div>
 
 <section id="models">
-<div class="kick">Models · 当前在线</div>
-<h2>现在能调用的模型</h2>
-<p class="sub">下表实时读取通道，只列此刻真正在线的模型。</p>
+<div class="kick">Models · 中国模型 · 图像与视频</div>
+<h2>主推万相 Wan3.0 视频</h2>
+<p class="sub">阿里万相系列：Wan3.0 视频最长 30 秒、自带音画，另有万相 2.7 图像生成与编辑。按秒或按张计费，先充值后调用。</p>
 <div class="grid" id="modelGrid"><div class="card"><p>加载中…</p></div></div>
 </section>
 
@@ -65,6 +65,6 @@
 <script>
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 fetch("https://api.aaronalphax.com/v1/models").then(r=>r.json()).then(d=>{const g=document.getElementById("modelGrid");const list=(d.data||[]);if(!list.length){g.innerHTML='<div class="card"><p>通道维护中，稍后再看。</p></div>';return}
-g.innerHTML=list.map(m=>`<div class="card"><h3>${E((m.name||m.id).replace(/\s*\(free\)\s*$/i,""))}</h3><p style="font-size:12.5px">${E(m.id)}</p>${m.context_length?`<span class="tag">上下文 ${Math.round(m.context_length/1000)}K</span>`:""}</div>`).join("")}).catch(()=>{document.getElementById("modelGrid").innerHTML='<div class="card"><p>暂时读不到模型列表。</p></div>'});
+g.innerHTML=list.map(m=>`<div class="card">${m.tag?`<span class="tag">${E(m.tag)}</span>`:""}<h3>${E(m.name||m.id)}</h3><p style="font-size:12.5px">${E(m.id)}</p><p>${E(m.description||"")}</p>${m.price?`<p><b>${E(m.price)}</b></p>`:""}</div>`).join("")}).catch(()=>{document.getElementById("modelGrid").innerHTML='<div class="card"><p>暂时读不到模型列表。</p></div>'});
 </script>
 </body></html>
