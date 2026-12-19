@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>南海数港 · 我的账户</title>
@@ -8,89 +8,130 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="m">港</span><span>南海数港<small>我的账户 · Account</small></span></a>
+<a class="brand" href="/"><span class="m">港</span><span><span data-i="brand">南海数港</span><small data-i="account_sub">我的账户 · Account</small></span></a>
 <span class="sp"></span>
 <span id="who" class="hide-m" style="color:var(--mut);font-size:14px"></span>
-<button class="btn ghost sm" id="logout" style="display:none">退出</button>
+<button class="lang" id="langBtn" type="button">EN</button>
+<button class="btn ghost sm" id="logout" style="display:none" data-i="logout">退出</button>
 </div></header>
 
 <main class="wrap">
 <div id="authBox" class="auth" style="display:none">
-<div class="tabs"><button id="tLogin" class="on">登录</button><button id="tReg">注册</button></div>
-<label>邮箱 Email<input id="email" type="email" autocomplete="email" inputmode="email"></label>
-<label>密码 Password<input id="pw" type="password" autocomplete="current-password" placeholder="至少 8 位"></label>
-<div id="pw2wrap" style="display:none"><label>确认密码<input id="pw2" type="password" autocomplete="new-password"></label></div>
+<div class="tabs"><button id="tLogin" class="on" data-i="login">登录</button><button id="tReg" data-i="register">注册</button></div>
+<label><span data-i="email">邮箱</span><input id="email" type="email" autocomplete="email" inputmode="email"></label>
+<label><span data-i="password">密码</span><input id="pw" type="password" autocomplete="current-password" placeholder="至少 8 位" data-i-ph="pw_ph"></label>
+<div id="pw2wrap" style="display:none"><label><span data-i="password2">确认密码</span><input id="pw2" type="password" autocomplete="new-password"></label></div>
 <button class="btn" id="go" style="width:100%;margin-top:18px">登录</button>
 <div class="msg" id="authMsg"></div>
 </div>
 
 <div id="dash" style="display:none;padding:28px 0 60px">
-<h2>你的账户</h2>
+<h2 data-i="your_account">你的账户</h2>
 <div class="stats">
-<div class="stat"><span>余额（美元）</span><b id="usd">–</b></div>
-<div class="stat"><span>剩余额度（次）</span><b id="bal">–</b></div>
-<div class="stat"><span>已用（次）</span><b id="used">–</b></div>
+<div class="stat"><span data-i="balance_usd">余额（美元）</span><b id="usd">–</b></div>
+<div class="stat"><span data-i="balance_calls">剩余额度（次）</span><b id="bal">–</b></div>
+<div class="stat"><span data-i="used_calls">已用（次）</span><b id="used">–</b></div>
 <div class="stat"><span>API Key</span><b id="kcount">–</b></div>
 </div>
 <p class="sub" id="topupNote" style="margin-top:14px"></p>
 <section style="border:0;padding-top:24px" id="topup">
-<h2>充值</h2>
-<p class="sub">用微信扫码付款，备注里填你的<b>注册邮箱</b>。到账后我们为你加上余额，一般 1 小时内（工作时间）。需要美元或其他方式付款，邮件 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p>
-<img src="/pay-qr-v2.jpg" alt="微信支付收款码" style="width:240px;max-width:100%;border-radius:12px;margin-top:14px;display:block">
+<h2 data-i="topup">充值</h2>
+<p class="sub" data-i="topup_sub">用微信扫码付款，备注里填你的<b>注册邮箱</b>。到账后我们为你加上余额，一般 1 小时内（工作时间）。需要美元或其他方式付款，邮件 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p>
+<img src="/pay-qr-v2.jpg" alt="微信支付收款码" data-i-alt="qr_alt" style="width:240px;max-width:100%;border-radius:12px;margin-top:14px;display:block">
 <div class="msg" id="payMsg"></div>
-<table><thead><tr><th>时间</th><th>金额</th><th>状态</th></tr></thead><tbody id="pays"></tbody></table>
+<table><thead><tr><th data-i="th_time">时间</th><th data-i="th_amount">金额</th><th data-i="th_status">状态</th></tr></thead><tbody id="pays"></tbody></table>
 </section>
 
 <section style="border:0;padding-top:30px">
-<div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey">生成新 Key</button></div>
-<div class="newkey" id="newKeyBox"><b>新 Key 只显示这一次，请马上复制保存：</b><pre id="newKeyVal" style="white-space:pre-wrap;word-break:break-all"></pre><button class="btn gold sm" id="copyKey" style="margin-top:10px">复制</button></div>
-<table><thead><tr><th>名称</th><th>Key</th><th>调用</th><th></th></tr></thead><tbody id="keys"></tbody></table>
+<div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey" data-i="new_key">生成新 Key</button></div>
+<div class="newkey" id="newKeyBox"><b data-i="new_key_once">新 Key 只显示这一次，请马上复制保存：</b><pre id="newKeyVal" style="white-space:pre-wrap;word-break:break-all"></pre><button class="btn gold sm" id="copyKey" style="margin-top:10px" data-i="copy">复制</button></div>
+<table><thead><tr><th data-i="th_name">名称</th><th>Key</th><th data-i="th_calls">调用</th><th></th></tr></thead><tbody id="keys"></tbody></table>
 </section>
 
 <section>
-<h2>接入</h2>
-<p class="sub">Base URL：<code>https://api.aaronalphax.com/v1</code>，OpenAI 兼容。</p>
+<h2 data-i="quickstart">接入</h2>
+<p class="sub" data-i="base_url">Base URL：<code>https://api.aaronalphax.com/v1</code>，OpenAI 兼容。</p>
 <pre>curl https://api.aaronalphax.com/v1/chat/completions \
-  -H "Authorization: Bearer sk-np-你的Key" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"<span id="exModel">模型 ID</span>","messages":[{"role":"user","content":"Hello"}]}'</pre>
-<h3 style="font-family:inherit;font-size:16px;margin-top:22px">可用模型</h3>
-<table><tbody id="models"><tr><td>加载中…</td></tr></tbody></table>
+  -d '{"model":"TeleChat3-438B-A24B","messages":[{"role":"user","content":"Hello"}]}'</pre>
+<h3 style="font-family:inherit;font-size:16px;margin-top:22px" data-i="available_models">可用模型</h3>
+<table><tbody id="models"></tbody></table>
 </section>
 
 <section>
-<h2>最近调用</h2>
-<table><thead><tr><th>时间</th><th>模型</th><th>状态</th></tr></thead><tbody id="logs"></tbody></table>
+<h2 data-i="recent_calls">最近调用</h2>
+<table><thead><tr><th data-i="th_time">时间</th><th data-i="th_model">模型</th><th data-i="th_status">状态</th></tr></thead><tbody id="logs"></tbody></table>
 </section>
 </div>
 </main>
-<footer><div class="wrap">支持与退款：<a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></footer>
+<footer><div class="wrap"><span data-i="support_refunds">支持与退款：</span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/" data-i="privacy">隐私政策</a> · <a href="/terms/" data-i="terms">服务条款</a></div></footer>
+
+<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)" data-i="support">技术支持</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#fff;color:#111;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b data-i="support_title">技术支持</b><p style="font-size:13px;margin:8px 0" data-i="support_scan">微信扫码添加，直接回复你</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px"><p style="font-size:12px;margin-top:8px"><span data-i="no_wechat">没有微信：</span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#666" data-i="close">关闭</button></div></div></div>
+
+<script>
+window.I18N={
+_title:["南海数港 · 我的账户","My account · Nanhai Data Port"],
+account_sub:["我的账户 · Account","Account · 南海数港"],
+logout:["退出","Sign out"],login:["登录","Sign in"],register:["注册","Register"],
+email:["邮箱","Email"],password:["密码","Password"],password2:["确认密码","Confirm password"],
+pw_ph:["至少 8 位","At least 8 characters"],
+your_account:["你的账户","Your account"],
+balance_usd:["余额（美元）","Balance (USD)"],balance_calls:["剩余额度（次）","Remaining calls"],used_calls:["已用（次）","Used calls"],
+topup:["充值","Top up"],
+topup_sub:["用微信扫码付款，备注里填你的<b>注册邮箱</b>。到账后我们为你加上余额，一般 1 小时内（工作时间）。需要美元或其他方式付款，邮件 <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>。","Pay by WeChat QR code and put your <b>registered email</b> in the payment note. We credit your balance after receipt, usually within one working hour. For USD or other payment methods, email <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>."],
+qr_alt:["微信支付收款码","WeChat Pay QR code"],
+th_time:["时间","Time"],th_amount:["金额","Amount"],th_status:["状态","Status"],th_name:["名称","Name"],th_calls:["调用","Calls"],th_model:["模型","Model"],
+new_key:["生成新 Key","Generate new key"],
+new_key_once:["新 Key 只显示这一次，请马上复制保存：","Your new key is shown only once. Copy and save it now:"],
+copy:["复制","Copy"],copied:["已复制","Copied"],
+quickstart:["接入","Quick start"],
+base_url:["Base URL：<code>https://api.aaronalphax.com/v1</code>，OpenAI 兼容。","Base URL: <code>https://api.aaronalphax.com/v1</code>, OpenAI-compatible."],
+available_models:["可用模型","Available models"],recent_calls:["最近调用","Recent calls"],
+support_refunds:["支持与退款：","Support and refunds: "],
+pw_mismatch:["两次密码不一致","The two passwords do not match"],
+error:["错误 ","Error "],
+refunded:["已退款","Refunded"],received:["已到账","Received"],
+no_payments:["暂无充值记录","No top-up records yet"],
+zero_balance:["余额为 0，调用会被拒绝。请先在下方充值。","Your balance is 0, so calls will be rejected. Please top up below first."],
+delete:["删除","Delete"],
+no_keys:["还没有 Key，点右上「生成新 Key」。","No keys yet. Use Generate new key above."],
+confirm_delete:["删除这个 Key？用它的程序会立即失效。","Delete this key? Anything using it will stop working immediately."],
+no_logs:["暂无调用","No calls yet"],
+key_name_prompt:["给这个 Key 起个名字","Name this key"],
+paid_ok:["付款成功，余额通常几秒内到账；没看到就刷新一下。","Payment successful. Balance usually arrives within seconds; refresh if you do not see it."]
+};
+</script>
+<script src="/models.js"></script>
+<script src="/lang.js"></script>
 <script>
 const API="https://api.aaronalphax.com";const $=id=>document.getElementById(id);
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let mode="login";let tok=localStorage.getItem("np_tok");
-function setMode(m){mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=m==="reg"?"注册":"登录";$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
+let mode="login";let tok=localStorage.getItem("np_tok");let lastData=null;
+function setMode(m){mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=t(m==="reg"?"register":"login");$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
 $("tLogin").onclick=()=>setMode("login");$("tReg").onclick=()=>setMode("reg");
-async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{}),...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&path.startsWith("/api/user/")&&!path.endsWith("login")&&!path.endsWith("register")){logout();}throw new Error(d.error?.message||("错误 "+r.status))}return d}
-$("go").onclick=async()=>{const m=$("authMsg");m.className="msg";const email=$("email").value.trim(),pw=$("pw").value;if(mode==="reg"&&pw!==$("pw2").value){m.className="msg bad";m.textContent="两次密码不一致";return}
+async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{}),...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&path.startsWith("/api/user/")&&!path.endsWith("login")&&!path.endsWith("register")){logout();}throw new Error(d.error?.message||(t("error")+r.status))}return d}
+$("go").onclick=async()=>{const m=$("authMsg");m.className="msg";const email=$("email").value.trim(),pw=$("pw").value;if(mode==="reg"&&pw!==$("pw2").value){m.className="msg bad";m.textContent=t("pw_mismatch");return}
 $("go").disabled=true;try{const d=await call(mode==="reg"?"/api/user/register":"/api/user/login",{method:"POST",body:JSON.stringify({email,password:pw})});tok=d.token;localStorage.setItem("np_tok",tok);show()}catch(e){m.className="msg bad";m.textContent=e.message}finally{$("go").disabled=false}};
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"&&mode==="login")$("go").click()});
-function logout(){tok=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
+function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
-async function load(){const d=await call("/api/user/me");const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
-if(!d.payments_live){document.querySelectorAll("[data-plan]").forEach(b=>{b.disabled=true;b.style.opacity=.45;b.style.cursor="not-allowed"});$("payMsg").textContent="充值通道正在审核，暂未开放。开通后这里可直接刷卡。"}
-$("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${x.status==="refund"?"已退款":"已到账"}</td></tr>`).join(""):'<tr><td colspan="3" style="color:var(--mut)">暂无充值记录</td></tr>';$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
-$("topupNote").innerHTML=(u.balance_calls>0||u.balance_cents>0)?"":"余额为 0，调用会被拒绝。请先在下方充值。";
-$("keys").innerHTML=d.keys.length?d.keys.map(k=>`<tr><td>${E(k.name)}</td><td style="font-family:monospace;font-size:12.5px">${E(k.key)}</td><td>${k.used_calls}</td><td><button class="btn ghost sm" data-del="${E(k.id)}">删除</button></td></tr>`).join(""):'<tr><td colspan="4" style="color:var(--mut)">还没有 Key，点右上「生成新 Key」。</td></tr>';
-document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("删除这个 Key？用它的程序会立即失效。"))return;await call("/api/user/keys/"+b.dataset.del,{method:"DELETE"});load()});
-$("logs").innerHTML=d.logs.length?d.logs.map(l=>`<tr><td>${new Date(l.at).toLocaleString()}</td><td>${E(l.model||l.path)}</td><td>${l.status}</td></tr>`).join(""):'<tr><td colspan="3" style="color:var(--mut)">暂无调用</td></tr>'}
-$("newKey").onclick=async()=>{const name=prompt("给这个 Key 起个名字","default");if(name===null)return;try{const d=await call("/api/user/keys",{method:"POST",body:JSON.stringify({name})});$("newKeyVal").textContent=d.key;$("newKeyBox").style.display="block";load()}catch(e){alert(e.message)}};
-$("copyKey").onclick=()=>{navigator.clipboard.writeText($("newKeyVal").textContent).then(()=>{$("copyKey").textContent="已复制"})};
-document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=async()=>{const m=$("payMsg");m.className="msg";m.textContent="正在打开支付页…";try{const d=await call("/api/user/checkout",{method:"POST",body:JSON.stringify({plan:b.dataset.plan})});location.href=d.url}catch(e){m.className="msg bad";m.textContent=e.message}});
-if(new URLSearchParams(location.search).get("paid"))setTimeout(()=>{const m=$("payMsg");m.className="msg good";m.textContent="付款成功，余额通常几秒内到账；没看到就刷新一下。"},300);
+function renderDash(){const d=lastData;if(!d)return;const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
+$("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${t(x.status==="refund"?"refunded":"received")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`;$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
+$("topupNote").textContent=(u.balance_calls>0||u.balance_cents>0)?"":t("zero_balance");
+$("keys").innerHTML=d.keys.length?d.keys.map(k=>`<tr><td>${E(k.name)}</td><td style="font-family:monospace;font-size:12.5px">${E(k.key)}</td><td>${k.used_calls}</td><td><button class="btn ghost sm" data-del="${E(k.id)}">${t("delete")}</button></td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--mut)">${t("no_keys")}</td></tr>`;
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirm_delete")))return;await call("/api/user/keys/"+b.dataset.del,{method:"DELETE"});load()});
+$("logs").innerHTML=d.logs.length?d.logs.map(l=>`<tr><td>${new Date(l.at).toLocaleString()}</td><td>${E(l.model||l.path)}</td><td>${l.status}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_logs")}</td></tr>`}
+async function load(){lastData=await call("/api/user/me");renderDash()}
+$("newKey").onclick=async()=>{const name=prompt(t("key_name_prompt"),"default");if(name===null)return;try{const d=await call("/api/user/keys",{method:"POST",body:JSON.stringify({name})});$("newKeyVal").textContent=d.key;$("newKeyBox").style.display="block";load()}catch(e){alert(e.message)}};
+$("copyKey").onclick=()=>{navigator.clipboard.writeText($("newKeyVal").textContent).then(()=>{$("copyKey").textContent=t("copied")})};
+if(new URLSearchParams(location.search).get("paid"))setTimeout(()=>{const m=$("payMsg");m.className="msg good";m.textContent=t("paid_ok")},300);
 async function show(){$("authBox").style.display="none";$("dash").style.display="block";$("logout").style.display="inline-flex";try{await load()}catch(e){}}
-fetch(API+"/v1/models").then(r=>r.json()).then(d=>{const l=d.data||[];if(l[0])$("exModel").textContent=l[0].id;$("models").innerHTML=l.map(m=>`<tr><td>${E(m.id)}</td></tr>`).join("")||"<tr><td>通道维护中</td></tr>"}).catch(()=>{});
-if(location.hash==="#register")setMode("reg");
+let modelList=window.NP_MODELS;
+function renderModels(){$("models").innerHTML=modelList.map(m=>`<tr><td>${E(m.id)}</td><td style="color:var(--mut)">${E(window.lang()==="en"?m.en:m.zh)}</td></tr>`).join("")}
+window.npLoadModels(list=>{modelList=list;renderModels()});
+document.addEventListener("langchange",()=>{setMode(mode);renderModels();renderDash()});
+if(location.hash==="#register")setMode("reg");else setMode("login");
 if(tok)show();else $("authBox").style.display="block";
 </script>
-<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)">技术支持 · Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#fff;color:#111;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b>技术支持 · Technical support</b><p style="font-size:13px;margin:8px 0">微信扫码添加，直接回复你<br>Scan with WeChat to reach us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px"><p style="font-size:12px;margin-top:8px">没有微信 / No WeChat: <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#666">关闭 Close</button></div></div></div></body></html>
+</body></html>

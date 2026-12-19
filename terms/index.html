@@ -1,52 +1,40 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>服务条款 · Terms of Service — 南海数港 Nanhai Data Port</title>
-<meta name="description" content="南海数港 Nanhai Data Port 服务条款：服务内容、账户、计价与付款、使用规范。">
+<meta name="description" content="南海数港 Nanhai Data Port 服务条款 / Terms of Service">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="m">港</span><span>南海数港<small>Nanhai Data Port · Token</small></span></a>
+<a class="brand" href="/"><span class="m">港</span><span><span data-i="brand">南海数港</span><small data-i="brand_sub">Nanhai Data Port · Token</small></span></a>
 <span class="sp"></span>
-<a class="btn sm" href="/account/">登录 / 注册</a>
+<button class="lang" id="langBtn" type="button">EN</button>
+<a class="btn sm" href="/account/" data-i="login_reg">登录 / 注册</a>
 </div></header>
 <main class="wrap" style="max-width:820px;padding-top:36px;padding-bottom:60px">
-<div class="kick">Legal · 法律条款</div>
-<h1 style="font-size:30px;margin:6px 0 4px">服务条款</h1>
-<p class="sub" style="color:var(--mut)">Terms of Service · Last updated 2026-12-19</p>
-
-<h2 style="font-size:20px;margin:26px 0 8px">1. 服务内容</h2>
-<p>南海数港（Nanhai Data Port）提供 OpenAI 兼容的 API 接入服务，将你的请求转发至第三方大模型提供方。模型清单、能力与可用性以官网及接口返回为准，可能因上游调整而变化。</p>
-<p class="sub">Nanhai Data Port provides an OpenAI-compatible API gateway that forwards requests to third-party model providers. The model list and availability are as shown on this website and in the API, and may change with upstream providers.</p>
-
-<h2 style="font-size:20px;margin:26px 0 8px">2. 账户与 API Key</h2>
-<p>你需以真实可用的邮箱注册。API Key 等同于账户凭证，请自行妥善保管；通过你的 Key 产生的调用视为你本人的操作。Key 只在生成时完整显示一次，遗失可删除后重新生成。</p>
-<p class="sub">Register with a working email. Your API key is a credential: all calls made with it are treated as yours. A key is shown in full only once; delete and regenerate if lost.</p>
-
-<h2 style="font-size:20px;margin:26px 0 8px">3. 计价与付款</h2>
-<p>企业年约：每月 20,000 美元起，合同期一年，按月预付，额度由账户下所有 API Key 共用。当月未用完的额度，于次月按原付款路径退回。付款到账后当天开通额度。支持人民币、美元与 USDT 结算，具体以双方签署的合同为准。</p>
-<p class="sub">Enterprise annual plan: from US$20,000 per month, 12-month term, prepaid monthly, shared across all API keys on the account. Unused monthly quota is refunded the following month by the original payment route. Access is activated the same day payment is received. CNY, USD and USDT settlement are supported; the signed contract governs.</p>
-
-<h2 style="font-size:20px;margin:26px 0 8px">4. 使用规范</h2>
-<p>你不得利用本服务从事违法活动、侵犯他人权益、绕过上游提供方的使用政策，或以自动化手段滥用、攻击本服务。违反时我们可暂停或终止相关账户。</p>
-<p class="sub">You must not use the Service for unlawful activity, to infringe others' rights, to circumvent upstream providers' policies, or to abuse or attack the Service. We may suspend or terminate accounts that do.</p>
-
-<h2 style="font-size:20px;margin:26px 0 8px">5. 服务可用性</h2>
-<p>本服务按现状提供。因上游维护、网络故障或不可抗力导致的短时中断，我们会尽力恢复，但不承担由此产生的间接损失。</p>
-<p class="sub">The Service is provided as is. We work to restore interruptions caused by upstream maintenance, network faults or force majeure, but are not liable for indirect losses.</p>
-
-<h2 style="font-size:20px;margin:26px 0 8px">6. 责任限制</h2>
-<p>在法律允许的最大范围内，我们对因使用或无法使用本服务产生的间接、附带或惩罚性损失不承担责任。就本服务产生的直接责任，以你过去一个月实际支付的费用为上限。</p>
-<p class="sub">To the maximum extent permitted by law, we are not liable for indirect, incidental or punitive damages. Our total direct liability is limited to the amount you paid in the previous month.</p>
-
-<h2 style="font-size:20px;margin:26px 0 8px">7. 条款变更与联系</h2>
-<p>条款如有变更，将在本页更新并标注日期。继续使用即视为接受更新后的条款。问题请联系 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p>
-<p class="sub">Changes are posted here with a new date; continued use means acceptance. Contact <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p>
-
-<p style="margin-top:34px"><a href="/privacy/">隐私政策 · Privacy Policy</a> · <a href="/">返回首页 · Home</a></p>
+<div class="kick" data-i="kick">Legal · 法律条款</div>
+<h1 style="font-size:30px;margin:6px 0 4px" data-i="h1">服务条款</h1>
+<p class="sub" style="color:var(--mut)" data-i="sub">最后更新 2026-12-19</p>
+<h2 style="font-size:20px;margin:26px 0 8px" data-i="h1">1. 服务内容</h2>
+<p data-i="s1_0">南海数港（Nanhai Data Port）提供 OpenAI 兼容的 API 接入服务，将你的请求转发至第三方大模型提供方。模型清单、能力与可用性以官网及接口返回为准，可能因上游调整而变化。</p>
+<h2 style="font-size:20px;margin:26px 0 8px" data-i="h2">2. 账户与 API Key</h2>
+<p data-i="s2_0">你需以真实可用的邮箱注册。API Key 等同于账户凭证，请自行妥善保管；通过你的 Key 产生的调用视为你本人的操作。Key 只在生成时完整显示一次，遗失可删除后重新生成。</p>
+<h2 style="font-size:20px;margin:26px 0 8px" data-i="h3">3. 计价与付款</h2>
+<p data-i="s3_0">企业年约：每月 20,000 美元起，合同期一年，按月预付，额度由账户下所有 API Key 共用。当月未用完的额度，于次月按原付款路径退回。付款到账后当天开通额度。支持人民币、美元与 USDT 结算，具体以双方签署的合同为准。</p>
+<h2 style="font-size:20px;margin:26px 0 8px" data-i="h4">4. 使用规范</h2>
+<p data-i="s4_0">你不得利用本服务从事违法活动、侵犯他人权益、绕过上游提供方的使用政策，或以自动化手段滥用、攻击本服务。违反时我们可暂停或终止相关账户。</p>
+<h2 style="font-size:20px;margin:26px 0 8px" data-i="h5">5. 服务可用性</h2>
+<p data-i="s5_0">本服务按现状提供。因上游维护、网络故障或不可抗力导致的短时中断，我们会尽力恢复，但不承担由此产生的间接损失。</p>
+<h2 style="font-size:20px;margin:26px 0 8px" data-i="h6">6. 责任限制</h2>
+<p data-i="s6_0">在法律允许的最大范围内，我们对因使用或无法使用本服务产生的间接、附带或惩罚性损失不承担责任。就本服务产生的直接责任，以你过去一个月实际支付的费用为上限。</p>
+<h2 style="font-size:20px;margin:26px 0 8px" data-i="h7">7. 条款变更与联系</h2>
+<p data-i="s7_0">条款如有变更，将在本页更新并标注日期。继续使用即视为接受更新后的条款。问题请联系 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p>
+<p style="margin-top:34px"><a href="/privacy/" data-i="privacy">隐私政策</a> · <a href="/" data-i="home">返回首页</a></p>
 </main>
-<footer><div class="wrap">© 2026 南海数港 Nanhai Data Port · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></footer>
+<footer><div class="wrap">© 2026 <span data-i="brand">南海数港</span> Nanhai Data Port · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></footer>
+<script>window.I18N={"_title": ["服务条款 · Terms of Service — 南海数港 Nanhai Data Port", "Terms of Service — Nanhai Data Port 南海数港"], "kick": ["Legal · 法律条款", "Legal"], "h1": ["1. 服务内容", "1. The Service"], "sub": ["最后更新 2026-12-19", "Last updated 2026-12-19"], "s1_0": ["南海数港（Nanhai Data Port）提供 OpenAI 兼容的 API 接入服务，将你的请求转发至第三方大模型提供方。模型清单、能力与可用性以官网及接口返回为准，可能因上游调整而变化。", "Nanhai Data Port provides an OpenAI-compatible API gateway that forwards requests to third-party model providers. The model list and availability are as shown on this website and in the API, and may change with upstream providers."], "h2": ["2. 账户与 API Key", "2. Accounts and API keys"], "s2_0": ["你需以真实可用的邮箱注册。API Key 等同于账户凭证，请自行妥善保管；通过你的 Key 产生的调用视为你本人的操作。Key 只在生成时完整显示一次，遗失可删除后重新生成。", "Register with a working email. Your API key is a credential: all calls made with it are treated as yours. A key is shown in full only once; delete and regenerate if lost."], "h3": ["3. 计价与付款", "3. Pricing and payment"], "s3_0": ["企业年约：每月 20,000 美元起，合同期一年，按月预付，额度由账户下所有 API Key 共用。当月未用完的额度，于次月按原付款路径退回。付款到账后当天开通额度。支持人民币、美元与 USDT 结算，具体以双方签署的合同为准。", "Enterprise annual plan: from US$20,000 per month, 12-month term, prepaid monthly, shared across all API keys on the account. Unused monthly quota is refunded the following month by the original payment route. Access is activated the same day payment is received. CNY, USD and USDT settlement are supported; the signed contract governs."], "h4": ["4. 使用规范", "4. Acceptable use"], "s4_0": ["你不得利用本服务从事违法活动、侵犯他人权益、绕过上游提供方的使用政策，或以自动化手段滥用、攻击本服务。违反时我们可暂停或终止相关账户。", "You must not use the Service for unlawful activity, to infringe others' rights, to circumvent upstream providers' policies, or to abuse or attack the Service. We may suspend or terminate accounts that do."], "h5": ["5. 服务可用性", "5. Availability"], "s5_0": ["本服务按现状提供。因上游维护、网络故障或不可抗力导致的短时中断，我们会尽力恢复，但不承担由此产生的间接损失。", "The Service is provided as is. We work to restore interruptions caused by upstream maintenance, network faults or force majeure, but are not liable for indirect losses."], "h6": ["6. 责任限制", "6. Liability"], "s6_0": ["在法律允许的最大范围内，我们对因使用或无法使用本服务产生的间接、附带或惩罚性损失不承担责任。就本服务产生的直接责任，以你过去一个月实际支付的费用为上限。", "To the maximum extent permitted by law, we are not liable for indirect, incidental or punitive damages. Our total direct liability is limited to the amount you paid in the previous month."], "h7": ["7. 条款变更与联系", "7. Changes and contact"], "s7_0": ["条款如有变更，将在本页更新并标注日期。继续使用即视为接受更新后的条款。问题请联系 <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>。", "Changes are posted here with a new date; continued use means acceptance. Contact <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>."]};</script>
+<script src="/lang.js"></script>
 </body></html>
