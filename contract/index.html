@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>合同签约 · Contract — AaronAlphaX</title>
+<meta name="description" content="AaronAlphaX 词元服务合同在线填写与签署 / Token service contract">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+html[data-lang="zh"].en{display:none!important} html[data-lang="en"].zh{display:none!important}
+.note{background:rgba(240,185,90,.1);border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}
+.paper{background:#fff;color:#161a22;border-radius:14px;padding:clamp(20px,5vw,52px);margin:26px 0;line-height:1.75;font-size:15px}
+.paper h3{font-size:17px;margin:24px 0 8px;color:#161a22}
+.paper p{margin:8px 0}.ctitle{text-align:center;font-size:24px;color:#161a22}.csub{text-align:center;color:#5a6474;margin-bottom:22px!important}
+.fill{border-bottom:1px solid #9aa3b2;padding:0 4px;word-break:break-all}
+table.ct{border-collapse:collapse;margin:12px 0} table.ct th,table.ct td{border:1px solid #c8cedb;padding:9px 11px;color:#161a22;font-size:14px;vertical-align:top}
+table.ct th{background:#eef1f7;white-space:nowrap}
+.siggrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
+#sig{width:100%;height:150px;border:1px dashed #9aa3b2;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:14px}.agree input{width:auto;min-height:auto;margin-top:4px}
+@media(max-width:640px){.siggrid{grid-template-columns:1fr} table.ct th{white-space:normal}}
+@media print{body{background:#fff}.noprint,header.top,footer{display:none!important}
+.wrap{max-width:none;padding:0}.paper{margin:0;padding:0;border-radius:0;font-size:12.5pt}
+#sig{border:0} @page{margin:18mm 16mm}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><span class="m">A</span><span>AaronAlphaX<small>aaronalphax.com · Token</small></span></a>
+<span class="sp"></span>
+<button class="lang" id="langBtn" type="button">EN</button>
+<a class="btn sm" href="/account/" data-i="login_reg">登录 / 注册</a>
+</div></header>
+<main class="wrap" style="max-width:900px;padding-top:36px;padding-bottom:60px">
+<div class="noprint">
+<div class="kick">Contract · <span class="zh">合同签约</span><span class="en">Signing</span></div>
+<h1 style="font-size:30px"><span class="zh">词元服务合同</span><span class="en">Token Service Contract</span></h1>
+<div class="note">
+<span class="zh"><b>先说清：</b>本页是合同填写与签署工具，不是经 CA 认证的电子签名服务，服务器不存储你填写的任何内容，所有填写和手写只留在你的浏览器里。乙方主体待填、回签前补全。流程：填写 → 手写签名 → 打印／另存 PDF → 把 PDF 发到 hisoaaronc@gmail.com。合同自双方签字或盖章、并经双方书面确认后生效。银行账号不要填在本页，双方另行书面确认。</span>
+<span class="en"><b>Please note:</b> this page is a contract completion and signing tool, not a CA-certified electronic signature service. The server stores nothing you enter; all entries and your handwritten signature stay in your browser. The Party B entity is to be completed before countersignature. Steps: complete the form → sign by hand → print / save as PDF → email the PDF to hisoaaronc@gmail.com. The contract takes effect once signed or sealed by both parties and confirmed in writing. Do not enter bank account details on this page; they are confirmed separately in writing.</span>
+</div>
+<div class="fgrid"><div><label for="f_partyA"><span class="zh">甲方名称 *</span><span class="en">Party A (client) name *</span></label><input id="f_partyA" data-field="partyA" type="text"></div>
+<div><label for="f_partyB"><span class="zh">乙方主体（待填，可留空）</span><span class="en">Party B entity (to be completed, optional)</span></label><input id="f_partyB" data-field="partyB" type="text"></div>
+<div><label for="f_regType"><span class="zh">商业登记证件类型</span><span class="en">Registration document type</span></label><input id="f_regType" data-field="regType" type="text"></div>
+<div><label for="f_regNo"><span class="zh">商业登记证件号码</span><span class="en">Registration number</span></label><input id="f_regNo" data-field="regNo" type="text"></div>
+<div><label for="f_emailA"><span class="zh">甲方邮箱 *</span><span class="en">Party A email *</span></label><input id="f_emailA" data-field="emailA" type="email"></div>
+<div><label for="f_addressA"><span class="zh">甲方地址</span><span class="en">Party A address</span></label><input id="f_addressA" data-field="addressA" type="text"></div>
+<div><label for="f_phoneA"><span class="zh">甲方电话</span><span class="en">Party A phone</span></label><input id="f_phoneA" data-field="phoneA" type="tel"></div>
+<div><label for="f_contractNo"><span class="zh">合同编号（可留空）</span><span class="en">Contract No. (optional)</span></label><input id="f_contractNo" data-field="contractNo" type="text"></div>
+<div><label for="f_account"><span class="zh">资源消耗账号</span><span class="en">Resource account</span></label><input id="f_account" data-field="account" type="text"></div>
+<div><label for="f_termStart"><span class="zh">合作期限起</span><span class="en">Term start</span></label><input id="f_termStart" data-field="termStart" type="date"></div>
+<div><label for="f_termEnd"><span class="zh">合作期限止</span><span class="en">Term end</span></label><input id="f_termEnd" data-field="termEnd" type="date"></div>
+<div><label for="f_prepay"><span class="zh">预付金额（如 US$20,000）</span><span class="en">Prepaid amount (e.g. US$20,000)</span></label><input id="f_prepay" data-field="prepay" type="text"></div>
+<div><label for="f_signatory"><span class="zh">授权代表姓名 *</span><span class="en">Authorised representative *</span></label><input id="f_signatory" data-field="signatory" type="text"></div>
+<div><label for="f_title"><span class="zh">职位</span><span class="en">Title</span></label><input id="f_title" data-field="title" type="text"></div>
+<div><label for="f_signDate"><span class="zh">签署日期</span><span class="en">Signing date</span></label><input id="f_signDate" data-field="signDate" type="date"></div></div>
+<label class="agree"><input type="checkbox" id="agree"><span><span class="zh">我已阅读并同意本合同全部条款（含附件一、附件二），并确认我有权代表甲方签署。</span><span class="en">I have read and agree to all terms of this Contract (including Appendices 1 and 2), and I confirm I am authorised to sign for Party A.</span></span></label>
+<div class="row">
+<button class="btn gold" id="printBtn" type="button"><span class="zh">打印 / 另存 PDF</span><span class="en">Print / Save PDF</span></button>
+<button class="btn" id="mailBtn" type="button"><span class="zh">发邮件提交（请附上 PDF）</span><span class="en">Submit by email (attach the PDF)</span></button>
+<button class="btn ghost" id="clearSig" type="button"><span class="zh">清除手写签名</span><span class="en">Clear signature</span></button>
+</div>
+<p class="msg" id="msg"></p>
+</div>
+<article class="paper" id="paper">
+<div class="zh"><h2 class="ctitle">词元（Token）服务合同</h2><p class="csub">AaronAlphaX · aaronalphax.com</p>
+<p>合同编号：<span class="fill" data-fill="contractNo" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span></p>
+<p><b>甲方：</b><span class="fill" data-fill="partyA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span><br>商业登记证件类型：<span class="fill" data-fill="regType" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span><br>商业登记证件号码：<span class="fill" data-fill="regNo" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span><br>联系邮箱：<span class="fill" data-fill="emailA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span></p>
+<p><b>乙方：</b><span class="fill" data-fill="partyB" data-ph="＿＿＿＿＿＿＿＿＿＿">＿＿＿＿＿＿＿＿＿＿</span>（待填）<br>平台：AaronAlphaX（aaronalphax.com）<br>联系邮箱：hisoaaronc@gmail.com</p><p>乙方通过AaronAlphaX 平台向甲方提供大模型词元（Token）及 API 调用服务。经双方友好协商，遵照中华人民共和国相关法律法规，本着互利互惠、平等自愿原则，签订本合同。本合同仅涉及词元/API 服务，不包含云咨询、云迁移、云代运维等其他服务。</p>
+<h3>1 声明与保证</h3>
+<p>双方各自声明与保证：其为合法成立且有效存续的公司，并在协议有效期内具有和保持国家规定的相关经营资质、牌照等。</p>
+<h3>2 服务内容</h3>
+<p>2.1 乙方提供 AI 模型聚合与词元调度服务，集成多厂商、多类型大模型，实现跨厂商协同调度与统一管理，运用路由负载均衡机制保障服务可靠性、稳定性、高并发与高吞吐量，甲方可通过单一 API Key 访问双方确认开通的模型。</p>
+<p>2.2 乙方提供用量明细查询，支持按时间、模型及归属 Token 等维度统计与分析。</p>
+<p>2.3 具体开通模型、价格及折扣以附件二及双方书面确认（含电子邮件）为准；未列明模型使用前须另行书面确认价格。</p>
+<p>2.4 账号与 API Key 在甲方预付到账后开通；额度用完即停，补充预付后恢复。乙方不保证单一上游账号持续可用性，如有变动，甲方应配合乙方进行账号或路由变更。</p>
+<h3>3 费用及结算方式</h3>
+<p>3.1 双方按照预付方式结算。甲方应在合同生效后五个工作日内按业务说明书约定支付预付金额，乙方根据实际使用情况扣除；预付金额不足当期支付金额 20% 时，乙方通知甲方补交，甲方应在收到通知后五个工作日内补足。合同终止且结算完毕后，预付有剩余的，乙方应在五个工作日内无息原路退还。</p>
+<p>3.2 乙方在每月第六个工作日前以电子邮件提供上月账单，包括资源用量及按约定优惠计算的账单总价。甲方对账单有异议的，应先按账单金额支付，并在收到账单后五个工作日内书面提出；确认存在误差的，在下一结算周期多退少补。</p>
+<p>3.3 结算币种为美元（或双方书面确认的其他币种），银行转账手续费由甲方承担。收款账户以附件一填写并经乙方书面确认为准。</p>
+<p>3.4 跨境交易双方各自国家或地区的税费各自承担和申报。账单金额不包含甲方所在地税费，甲方付款时不得扣除上述税费，保证乙方实际收到金额与账单金额一致。</p>
+<p>3.5 如适用法律要求扣除或预扣税费，甲方应支付必要额外款项，确保乙方收到净额等同于约定账单总价。</p>
+<h3>4 双方权利义务</h3>
+<p>4.1 本合同项下模型资源由原厂商运营，甲方应遵守原厂商公开披露的服务提供与使用要求。因甲方违反原厂商约定导致服务暂停或终止的，不视为乙方违约。</p>
+<p>4.2 甲方应妥善保管账号、密码及 API Key，避免攻击、误用、滥用、侵入。乙方对甲方账号或 Key 被盗用、误用、滥用产生的损失不承担责任，甲方不得以此为由拒绝付款。</p>
+<p>4.3 因原厂商服务瑕疵或其他原因造成甲方损失的，在甲方提出合理要求时，乙方应积极协助与供应商沟通，维护甲方合法权益。</p>
+<p>4.4 甲方承诺严格遵守所涉及地区法律法规及原厂商服务条款；如有违反，乙方可随时终止合同，不承担违约责任。</p>
+<p>4.5 未经甲方书面同意，乙方不得将本项目作为公开案例宣传。</p>
+<h3>5 保密条款</h3>
+<p>双方应对本合同内容及服务过程中获知的对方商业秘密、专有技术等信息保密；为履行本合同所必需，乙方可向原厂商披露甲方基本信息及交易直接相关信息，范围以必要为限。向其他第三方披露须经对方书面同意。保密期限自合同生效之日起至合同结束之日起三年。依法或应有机关正式要求披露的，不构成违约，披露范围限于必需的最小范围。</p>
+<h3>6 客户尽职调查与合规审查</h3>
+<p>服务开通前，甲方应提交真实、准确、完整的注册证明、授权签署人资料、业务性质及 Token/API 具体用途，并配合适用的制裁名单筛查。资料变更应在十个营业日内通知。甲方未按期提供资料，或存在身份无法核实、重大虚假陈述、制裁名单命中、超用途使用等情形的，乙方有权暂停服务并可终止合同，且不构成违约。所收集个人资料仅用于尽职调查、制裁筛查、反欺诈及遵守适用法律，不得用于直接促销。</p>
+<h3>7 出口管制与制裁合规</h3>
+<p>甲方保证获取及使用服务不违反适用的出口管制与制裁法律，不得将服务直接或间接用于军事最终用途、大规模毁灭性武器相关活动，或提供给受适用制裁、管制名单限制的主体，不得规避出口管制与制裁。甲方仅取得服务使用权，不得将服务重新包装为可单独转让的技术文件、软件副本或模型权重向第三方再转让。违反本条的，乙方有权立即暂停或终止服务，甲方应赔偿由此造成的合理损失。</p>
+<h3>8 违约责任</h3>
+<p>8.1 甲方按约付款后，乙方未及时足额向资源供应商支付，经书面通知改正二十日仍未改正的，甲方有权解除合同并要求十五个工作日内退还剩余预付金额；逾期按每日 5‰ 计违约金。</p>
+<p>8.2 甲方未按约足额付款，每逾期一日按应付总额 5‰ 支付违约金；逾期超过十日的，乙方有权中止合同、停止服务并继续追偿。</p>
+<p>8.3 甲方不当使用资源、违法使用或泄露保密事项致乙方、供应商或第三方损失的，由甲方独立承担赔偿责任。</p>
+<p>8.4 合同期内任何一方不得无故单方面终止；甲方未经同意单方终止的，合同期内享受的全部账单折扣应在终止月账单中一次性返还。</p>
+<p>8.5 乙方累计赔偿责任总额不超过合同有效期内甲方实际支付服务费用总额的 30%。</p>
+<h3>9 不可抗力</h3>
+<p>不可抗力指不能预见、不能避免并不能克服的客观情况，包括战争、骚乱、洪水、地震、台风、疫情、政府行为，以及停电、系统或通信故障等不可预测因素。受阻方应采取合理措施防止损失扩大，并及时书面通知对方。</p>
+<h3>10 通知与送达</h3>
+<p>通知以专人递送、特快专递、电子邮件等合法形式发出，按附件一地址送达。电子邮件以发件方邮箱所示发送时间为送达；专人递送以签收日为送达；特快专递以发出后第五日或更早签收时间为送达。联系方式变更须提前十日书面通知。</p>
+<h3>11 法律适用与争议解决</h3>
+<p>本合同适用中华人民共和国法律法规（不包含港、澳、台法律）。争议应友好协商；协商不成的，提请中国国际经济贸易仲裁委员会按现行仲裁规则仲裁，仲裁地点北京，语言中文，独任仲裁员，简易程序，裁决为终局裁决。除裁决另有规定外，败诉方支付合理法律费用。</p>
+<h3>12 生效、变更和解除</h3>
+<p>本合同自各方签字或盖章之日起生效；经双方书面确认的扫描件或电子副本与原件同等效力。未经对方事先书面同意，任何一方不得转让本合同全部或部分。变更须双方签署书面补充协议。</p>
+<h3>13 其他</h3>
+<p>一方未强制执行某条款不构成放弃权利。附件为本合同不可分割的部分，与正文同等效力。本合同中英文版本如有不一致，以中文版本为准。</p></div>
+<div class="en"><h2 class="ctitle">Token Service Contract</h2><p class="csub">AaronAlphaX · aaronalphax.com</p>
+<p>Contract No.: <span class="fill" data-fill="contractNo" data-ph="____________">____________</span></p>
+<p><b>Party A (Client):</b> <span class="fill" data-fill="partyA" data-ph="____________">____________</span><br>Business registration document type: <span class="fill" data-fill="regType" data-ph="____________">____________</span><br>Business registration number: <span class="fill" data-fill="regNo" data-ph="____________">____________</span><br>Email: <span class="fill" data-fill="emailA" data-ph="____________">____________</span></p>
+<p><b>Party B:</b> <span class="fill" data-fill="partyB" data-ph="____________________">____________________</span> (to be completed)<br>Platform: AaronAlphaX (aaronalphax.com)<br>Email: hisoaaronc@gmail.com</p><p>Party B provides Party A with large-model token and API call services through the AaronAlphaX platform. Following friendly consultation, and in accordance with the applicable laws and regulations of the People&#x27;s Republic of China, the parties enter into this Contract on the principles of mutual benefit, equality and free will. This Contract covers token/API services only, and does not include cloud consulting, cloud migration, managed cloud operations or any other service.</p>
+<h3>1. Representations and Warranties</h3>
+<p>Each party represents and warrants that it is a company duly established and validly existing, and that throughout the term of this Contract it holds and will maintain the business qualifications, licences and similar approvals required by applicable law.</p>
+<h3>2. Services</h3>
+<p>2.1 Party B provides AI model aggregation and token routing services, integrating models of multiple types from multiple vendors, with cross-vendor coordinated routing and unified management. Routing and load-balancing mechanisms are used to support reliability, stability, high concurrency and high throughput. Party A may access the models confirmed and enabled by both parties through a single API key.</p>
+<p>2.2 Party B provides usage-detail queries, with statistics and analysis by time, model, attributable token and similar dimensions.</p>
+<p>2.3 The models enabled, their prices and discounts are as set out in Appendix 2 and as confirmed by both parties in writing (including by email). The price of any model not listed must be separately confirmed in writing before use.</p>
+<p>2.4 The account and API key are activated after Party A&#x27;s prepayment is received. Service stops when the balance is exhausted and resumes after a further prepayment. Party B does not guarantee the continued availability of any single upstream account; if changes occur, Party A shall cooperate with Party B on account or routing changes.</p>
+<h3>3. Fees and Settlement</h3>
+<p>3.1 Settlement is by prepayment. Within five business days after this Contract takes effect, Party A shall pay the prepaid amount agreed in the Business Statement, from which Party B deducts actual usage. When the prepaid balance falls below 20% of the amount payable for the current period, Party B will notify Party A to top up, and Party A shall do so within five business days of receiving the notice. After termination and final settlement, any remaining prepaid balance shall be refunded by Party B, without interest, by the original payment route within five business days.</p>
+<p>3.2 Before the sixth business day of each month, Party B shall email the bill for the preceding month, including resource usage and the total calculated at the agreed discount. If Party A disputes a bill, it shall first pay the billed amount and raise the dispute in writing within five business days of receipt; any confirmed error will be adjusted in the next settlement cycle.</p>
+<p>3.3 The settlement currency is US dollars (or another currency confirmed by both parties in writing). Bank transfer charges are borne by Party A. The receiving account is as stated in Appendix 1 and confirmed by Party B in writing.</p>
+<p>3.4 In cross-border transactions, each party bears and files the taxes of its own country or region. Billed amounts exclude taxes in Party A&#x27;s location; Party A shall not deduct such taxes when paying, so that the amount actually received by Party B equals the billed amount.</p>
+<p>3.5 If applicable law requires any deduction or withholding of tax, Party A shall pay such additional amount as is necessary to ensure that the net amount received by Party B equals the agreed billed total.</p>
+<h3>4. Rights and Obligations</h3>
+<p>4.1 The model resources under this Contract are operated by the original vendors. Party A shall comply with the service and use requirements publicly disclosed by those vendors. Suspension or termination of service caused by Party A&#x27;s breach of a vendor&#x27;s terms is not a breach by Party B.</p>
+<p>4.2 Party A shall properly safeguard its account, passwords and API keys against attack, misuse, abuse and intrusion. Party B is not liable for losses arising from theft, misuse or abuse of Party A&#x27;s account or keys, and Party A may not refuse payment on that ground.</p>
+<p>4.3 Where Party A suffers loss due to defects in an original vendor&#x27;s service or other causes, Party B shall, at Party A&#x27;s reasonable request, actively assist in communicating with the supplier to protect Party A&#x27;s lawful rights and interests.</p>
+<p>4.4 Party A undertakes to strictly comply with the laws and regulations of the regions involved and with the original vendors&#x27; terms of service. In the event of breach, Party B may terminate this Contract at any time without liability for breach.</p>
+<p>4.5 Without Party A&#x27;s written consent, Party B shall not publicise this project as a public case study.</p>
+<h3>5. Confidentiality</h3>
+<p>Each party shall keep confidential the contents of this Contract and the other party&#x27;s trade secrets, proprietary technology and similar information learned in the course of the services. Where necessary to perform this Contract, Party B may disclose to the original vendors Party A&#x27;s basic information and information directly related to the transaction, limited to what is necessary. Disclosure to any other third party requires the other party&#x27;s written consent. The confidentiality period runs from the effective date of this Contract until three years after its end. Disclosure required by law or by a competent authority&#x27;s formal request is not a breach, and shall be limited to the minimum necessary scope.</p>
+<h3>6. Customer Due Diligence and Compliance Review</h3>
+<p>Before service activation, Party A shall submit true, accurate and complete registration evidence, authorised signatory information, the nature of its business and the specific intended use of the tokens/API, and shall cooperate with applicable sanctions-list screening. Changes to such information shall be notified within ten business days. If Party A fails to provide information on time, or if its identity cannot be verified, or there is a material misrepresentation, a sanctions-list match, use beyond the stated purpose or a similar circumstance, Party B may suspend the services and terminate this Contract, which shall not constitute a breach. Personal data collected shall be used only for due diligence, sanctions screening, anti-fraud and compliance with applicable law, and not for direct marketing.</p>
+<h3>7. Export Control and Sanctions Compliance</h3>
+<p>Party A warrants that its obtaining and use of the services will not violate applicable export control and sanctions laws. It shall not use the services, directly or indirectly, for military end uses or activities related to weapons of mass destruction, provide them to any person restricted by applicable sanctions or control lists, or circumvent export controls or sanctions. Party A obtains only a right to use the services, and shall not repackage them as separately transferable technical documents, software copies or model weights for onward transfer to third parties. In the event of breach of this clause, Party B may immediately suspend or terminate the services, and Party A shall compensate the reasonable losses caused.</p>
+<h3>8. Liability for Breach</h3>
+<p>8.1 If, after Party A has paid as agreed, Party B fails to pay the resource supplier on time and in full and does not cure the failure within twenty days of written notice, Party A may terminate this Contract and require refund of the remaining prepaid amount within fifteen business days; late refund bears liquidated damages of 5‰ per day.</p>
+<p>8.2 If Party A fails to pay in full as agreed, it shall pay liquidated damages of 5‰ of the total amount payable for each day of delay; if the delay exceeds ten days, Party B may suspend this Contract, stop the services and continue to pursue recovery.</p>
+<p>8.3 Party A shall solely bear liability for compensation for losses caused to Party B, suppliers or third parties by Party A&#x27;s improper or unlawful use of resources or disclosure of confidential matters.</p>
+<p>8.4 Neither party may unilaterally terminate this Contract without cause during its term. If Party A terminates unilaterally without consent, all bill discounts enjoyed during the term shall be repaid in a lump sum in the bill for the month of termination.</p>
+<p>8.5 Party B&#x27;s aggregate liability for compensation shall not exceed 30% of the total service fees actually paid by Party A during the term of this Contract.</p>
+<h3>9. Force Majeure</h3>
+<p>Force majeure means objective circumstances that are unforeseeable, unavoidable and insurmountable, including war, unrest, flood, earthquake, typhoon, epidemic and government action, as well as unpredictable factors such as power outages and system or communications failures. The affected party shall take reasonable measures to prevent losses from expanding and promptly notify the other party in writing.</p>
+<h3>10. Notices</h3>
+<p>Notices shall be given by personal delivery, express courier, email or other lawful means, to the addresses in Appendix 1. Email is deemed served at the sending time shown in the sender&#x27;s mailbox; personal delivery on the date of signed receipt; and express courier on the fifth day after dispatch or any earlier signed receipt. Changes of contact details require ten days&#x27; prior written notice.</p>
+<h3>11. Governing Law and Dispute Resolution</h3>
+<p>This Contract is governed by the laws and regulations of the People&#x27;s Republic of China (excluding the laws of Hong Kong, Macao and Taiwan). Disputes shall be resolved through friendly consultation; failing that, they shall be submitted to the China International Economic and Trade Arbitration Commission for arbitration under its rules then in force, seated in Beijing, in Chinese, before a sole arbitrator under summary procedure. The award is final. Unless the award provides otherwise, the losing party shall pay the reasonable legal costs.</p>
+<h3>12. Effectiveness, Amendment and Termination</h3>
+<p>This Contract takes effect on the date it is signed or sealed by both parties. Scanned or electronic copies confirmed by both parties in writing have the same effect as the original. Neither party may assign all or any part of this Contract without the other party&#x27;s prior written consent. Amendments require a written supplementary agreement signed by both parties.</p>
+<h3>13. Miscellaneous</h3>
+<p>A party&#x27;s failure to enforce any clause does not constitute a waiver of rights. The appendices are an integral part of this Contract and have the same effect as the main text. In the event of any inconsistency between the Chinese and English versions of this Contract, the Chinese version prevails.</p></div>
+<div class="siggrid">
+<div>
+<p><b><span class="zh">甲方：</span><span class="en">Party A:</span></b><span class="fill" data-fill="partyA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span></p>
+<p class="noprint" style="font-size:13px;color:#5a6474"><span class="zh">在下方框内手写签名（鼠标或手指）</span><span class="en">Sign in the box below (mouse or finger)</span></p>
+<canvas id="sig" width="640" height="240"></canvas>
+<p><span class="zh">授权代表：</span><span class="en">Authorised representative: </span><span class="fill" data-fill="signatory" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span><br>
+<span class="zh">职位：</span><span class="en">Title: </span><span class="fill" data-fill="title" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span><br>
+<span class="zh">日期：</span><span class="en">Date: </span><span class="fill" data-fill="signDate" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span></p>
+</div>
+<div>
+<p><b><span class="zh">乙方：</span><span class="en">Party B:</span></b><span class="fill" data-fill="partyB" data-ph="＿＿＿＿＿＿＿＿＿＿">＿＿＿＿＿＿＿＿＿＿</span></p>
+<p style="margin-top:64px"><span class="zh">（签字或盖章）</span><span class="en">(Signature or seal)</span></p>
+<p><span class="zh">授权代表：＿＿＿＿＿＿</span><span class="en">Authorised representative: ____________</span><br>
+<span class="zh">职位：＿＿＿＿＿＿</span><span class="en">Title: ____________</span><br>
+<span class="zh">日期：＿＿＿＿＿＿</span><span class="en">Date: ____________</span></p>
+</div>
+</div>
+<div class="zh"><h3>附件一：业务说明书</h3><table class="ct">
+<tr><th>甲方</th><td><span class="fill" data-fill="partyA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span></td></tr><tr><th>乙方</th><td><span class="fill" data-fill="partyB" data-ph="＿＿＿＿＿＿＿＿＿＿">＿＿＿＿＿＿＿＿＿＿</span>（待填）</td></tr>
+<tr><th>合作期限</th><td>自 <span class="fill" data-fill="termStart" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span> 至 <span class="fill" data-fill="termEnd" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span>。期满前15日内任意一方未书面提出终止，自动顺延一年。</td></tr>
+<tr><th>资源消耗账号</th><td><span class="fill" data-fill="account" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span>；甲方邮箱：<span class="fill" data-fill="emailA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span>；乙方邮箱：hisoaaronc@gmail.com</td></tr>
+<tr><th>价格说明</th><td>详见附件二。未列明模型使用前须书面确认价格。因厂商政策或市场行情变动无法按原价格执行的，不视为乙方违约，双方协商后续执行。</td></tr>
+<tr><th>预付金额</th><td><span class="fill" data-fill="prepay" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span></td></tr>
+<tr><th>甲方账户信息</th><td>Payer／注册地址／开户行／账号／Swift Code：由双方另行书面确认，不在本页填写。</td></tr>
+<tr><th>乙方账户信息</th><td>Payee／开户行／账号／Swift Code：以乙方书面确认为准。</td></tr>
+<tr><th>双方联络信息</th><td>甲方地址：<span class="fill" data-fill="addressA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span>；电话：<span class="fill" data-fill="phoneA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span>；邮箱：<span class="fill" data-fill="emailA" data-ph="＿＿＿＿＿＿">＿＿＿＿＿＿</span>。乙方邮箱：hisoaaronc@gmail.com；官网：aaronalphax.com</td></tr></table>
+<h3>附件二：价格</h3><p>1、合作模型及对应折扣率（以双方最终书面确认及实际上游可供模型为准）</p>
+<table class="ct"><tr><th>厂商 (Vendor)</th><th>模型版本 (Model Version)</th><th>最终专属折扣率 (Final Discount)</th></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813)，闲时</td><td>81% (19% Off)</td></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813)，忙时</td><td>81% (19% Off)</td></tr><tr><td>GLM</td><td>glm-5.2</td><td>69% (31% Off)</td></tr><tr><td>GLM</td><td>glm-5.3</td><td>69% (31% Off)</td></tr></table>
+<p>2、折扣基数以对应模型原厂商官方公开价格为准，具体价格表由双方在开通前以书面形式确认并作为本合同补充附件。未列明模型不得直接按上表折扣推定。</p></div>
+<div class="en"><h3>Appendix 1: Business Statement</h3><table class="ct">
+<tr><th>Party A</th><td><span class="fill" data-fill="partyA" data-ph="____________">____________</span></td></tr><tr><th>Party B</th><td><span class="fill" data-fill="partyB" data-ph="____________________">____________________</span> (to be completed)</td></tr>
+<tr><th>Term</th><td>From <span class="fill" data-fill="termStart" data-ph="____________">____________</span> to <span class="fill" data-fill="termEnd" data-ph="____________">____________</span>. Unless either party gives written notice of termination at least 15 days before expiry, the term automatically extends by one year.</td></tr>
+<tr><th>Resource account</th><td><span class="fill" data-fill="account" data-ph="____________">____________</span>; Party A email: <span class="fill" data-fill="emailA" data-ph="____________">____________</span>; Party B email: hisoaaronc@gmail.com</td></tr>
+<tr><th>Pricing</th><td>See Appendix 2. The price of any model not listed must be confirmed in writing before use. If the original price cannot be performed due to vendor policy or market changes, this is not a breach by Party B and the parties shall negotiate subsequent performance.</td></tr>
+<tr><th>Prepaid amount</th><td><span class="fill" data-fill="prepay" data-ph="____________">____________</span></td></tr>
+<tr><th>Party A account details</th><td>Payer / registered address / bank / account number / SWIFT code: to be confirmed separately in writing; not entered on this page.</td></tr>
+<tr><th>Party B account details</th><td>Payee / bank / account number / SWIFT code: as confirmed by Party B in writing.</td></tr>
+<tr><th>Contact details</th><td>Party A address: <span class="fill" data-fill="addressA" data-ph="____________">____________</span>; phone: <span class="fill" data-fill="phoneA" data-ph="____________">____________</span>; email: <span class="fill" data-fill="emailA" data-ph="____________">____________</span>. Party B email: hisoaaronc@gmail.com; website: aaronalphax.com</td></tr></table>
+<h3>Appendix 2: Pricing</h3><p>1. Models covered and corresponding discount rates (subject to the parties' final written confirmation and the models actually available upstream)</p>
+<table class="ct"><tr><th>Vendor</th><th>Model Version</th><th>Final Discount</th></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813), off-peak</td><td>81% (19% Off)</td></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813), peak</td><td>81% (19% Off)</td></tr><tr><td>GLM</td><td>glm-5.2</td><td>69% (31% Off)</td></tr><tr><td>GLM</td><td>glm-5.3</td><td>69% (31% Off)</td></tr></table>
+<p>2. Discounts are calculated on the original vendor's official public price for the corresponding model. The specific price list shall be confirmed by both parties in writing before activation and form a supplementary appendix to this Contract. Discounts for models not listed may not be inferred directly from the table above.</p></div>
+</article>
+<p class="noprint"><a href="/terms/" data-i="terms">服务条款</a> · <a href="/" data-i="home">返回首页</a></p>
+</main>
+<footer><div class="wrap">© 2026 AaronAlphaX · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></footer>
+<script>window.I18N={_title:["合同签约 · Contract — AaronAlphaX","Contract Signing — AaronAlphaX"]};</script>
+<script src="/lang.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+$("#f_signDate").value=new Date().toISOString().slice(0,10);
+function val(k){var e=$("#f_"+k);return e?e.value.trim():""}
+function sync(){$$("[data-fill]").forEach(function(el){var v=val(el.getAttribute("data-fill"));el.textContent=v||el.getAttribute("data-ph")})}
+$$("[data-field]").forEach(function(e){e.addEventListener("input",sync);e.addEventListener("change",sync)}); sync();
+var c=$("#sig"),x=c.getContext("2d"),drawing=false,drawn=false,last=null;
+x.lineWidth=3;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#161a22";
+function pos(e){var r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+c.addEventListener("pointerdown",function(e){drawing=true;drawn=true;last=pos(e);c.setPointerCapture(e.pointerId);e.preventDefault()});
+c.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;e.preventDefault()});
+["pointerup","pointercancel"].forEach(function(t){c.addEventListener(t,function(){drawing=false})});
+$("#clearSig").addEventListener("click",function(){x.clearRect(0,0,c.width,c.height);drawn=false});
+function check(){
+var en=document.documentElement.getAttribute("data-lang")==="en",m=$("#msg"),miss=[];
+if(!val("partyA"))miss.push(en?"Party A name":"甲方名称");
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailA")))miss.push(en?"a valid Party A email":"甲方有效邮箱");
+if(!val("signatory"))miss.push(en?"authorised representative":"授权代表");
+if(!drawn)miss.push(en?"handwritten signature":"手写签名");
+if(!$("#agree").checked)miss.push(en?"the agreement checkbox":"勾选同意条款");
+if(miss.length){m.className="msg bad";m.textContent=(en?"Still needed: ":"还差：")+miss.join(en?", ":"、");return false}
+m.className="msg";m.textContent="";return true;
+}
+$("#printBtn").addEventListener("click",function(){if(check())window.print()});
+$("#mailBtn").addEventListener("click",function(){
+if(!check())return;
+var en=document.documentElement.getAttribute("data-lang")==="en";
+var lines=en?["AaronAlphaX Token Service Contract — signed copy submission","",
+"Party A: "+val("partyA"),"Party B (to be completed): "+val("partyB"),
+"Registration: "+val("regType")+" "+val("regNo"),"Email: "+val("emailA"),
+"Address: "+val("addressA"),"Phone: "+val("phoneA"),"Contract No.: "+val("contractNo"),
+"Resource account: "+val("account"),"Term: "+val("termStart")+" to "+val("termEnd"),
+"Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
+"Signing date: "+val("signDate"),"Contract language signed: English","",
+"The signed PDF saved from aaronalphax.com/contract/ is attached. Please complete Party B, countersign and confirm in writing."]
+:["AaronAlphaX 词元服务合同——签署件提交","",
+"甲方："+val("partyA"),"乙方（待填）："+val("partyB"),
+"登记证件："+val("regType")+" "+val("regNo"),"邮箱："+val("emailA"),
+"地址："+val("addressA"),"电话："+val("phoneA"),"合同编号："+val("contractNo"),
+"资源消耗账号："+val("account"),"合作期限："+val("termStart")+" 至 "+val("termEnd"),
+"预付金额："+val("prepay"),"授权代表："+val("signatory")+"（"+val("title")+"）",
+"签署日期："+val("signDate"),"签署版本：中文","",
+"附件为在 aaronalphax.com/contract/ 填写签署后另存的 PDF，请补全乙方主体、回签并书面确认。"];
+var subj=(en?"[Contract] ":"")+val("partyA")+" — AaronAlphaX";
+location.href="mailto:hisoaaronc@gmail.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(lines.join("\n"));
+var m=$("#msg");m.className="msg good";
+m.textContent=en?"Your mail app should open — remember to attach the signed PDF before sending.":"邮件应用应已打开——发送前记得附上签署好的 PDF。";
+});
+})();
+</script>
+</body>
+</html>
