@@ -27,11 +27,19 @@
 <div id="dash" style="display:none;padding:28px 0 60px">
 <h2>你的账户</h2>
 <div class="stats">
+<div class="stat"><span>余额（美元）</span><b id="usd">–</b></div>
 <div class="stat"><span>剩余额度（次）</span><b id="bal">–</b></div>
 <div class="stat"><span>已用（次）</span><b id="used">–</b></div>
 <div class="stat"><span>API Key</span><b id="kcount">–</b></div>
 </div>
 <p class="sub" id="topupNote" style="margin-top:14px"></p>
+<section style="border:0;padding-top:24px" id="topup">
+<h2>充值</h2>
+<p class="sub">在线刷卡预付，付款成功后自动到账。支持 Visa / Mastercard 等，由 Creem 安全收款。</p>
+<div class="row" style="margin-top:14px"><button class="btn gold" data-plan="10">充 $10</button><button class="btn gold" data-plan="50">充 $50</button><button class="btn gold" data-plan="200">充 $200</button></div>
+<div class="msg" id="payMsg"></div>
+<table><thead><tr><th>时间</th><th>金额</th><th>状态</th></tr></thead><tbody id="pays"></tbody></table>
+</section>
 
 <section style="border:0;padding-top:30px">
 <div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey">生成新 Key</button></div>
@@ -56,7 +64,7 @@
 </section>
 </div>
 </main>
-<footer><div class="wrap">充值与支持：<a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></footer>
+<footer><div class="wrap">支持与退款：<a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></footer>
 <script>
 const API="https://api.aaronalphax.com";const $=id=>document.getElementById(id);
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -69,13 +77,16 @@ $("go").disabled=true;try{const d=await call(mode==="reg"?"/api/user/register":"
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"&&mode==="login")$("go").click()});
 function logout(){tok=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
-async function load(){const d=await call("/api/user/me");const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
-$("topupNote").innerHTML=u.balance_calls>0?"":"余额为 0，调用会被拒绝。充值请邮件 <a href=\"mailto:hisoaaronc@gmail.com?subject=充值 "+encodeURIComponent(u.email)+"\">hisoaaronc@gmail.com</a>，写明注册邮箱和需要的次数。";
+async function load(){const d=await call("/api/user/me");const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
+$("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${x.status==="refund"?"已退款":"已到账"}</td></tr>`).join(""):'<tr><td colspan="3" style="color:var(--mut)">暂无充值记录</td></tr>';$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
+$("topupNote").innerHTML=(u.balance_calls>0||u.balance_cents>0)?"":"余额为 0，调用会被拒绝。请先在下方充值。";
 $("keys").innerHTML=d.keys.length?d.keys.map(k=>`<tr><td>${E(k.name)}</td><td style="font-family:monospace;font-size:12.5px">${E(k.key)}</td><td>${k.used_calls}</td><td><button class="btn ghost sm" data-del="${E(k.id)}">删除</button></td></tr>`).join(""):'<tr><td colspan="4" style="color:var(--mut)">还没有 Key，点右上「生成新 Key」。</td></tr>';
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("删除这个 Key？用它的程序会立即失效。"))return;await call("/api/user/keys/"+b.dataset.del,{method:"DELETE"});load()});
 $("logs").innerHTML=d.logs.length?d.logs.map(l=>`<tr><td>${new Date(l.at).toLocaleString()}</td><td>${E(l.model||l.path)}</td><td>${l.status}</td></tr>`).join(""):'<tr><td colspan="3" style="color:var(--mut)">暂无调用</td></tr>'}
 $("newKey").onclick=async()=>{const name=prompt("给这个 Key 起个名字","default");if(name===null)return;try{const d=await call("/api/user/keys",{method:"POST",body:JSON.stringify({name})});$("newKeyVal").textContent=d.key;$("newKeyBox").style.display="block";load()}catch(e){alert(e.message)}};
 $("copyKey").onclick=()=>{navigator.clipboard.writeText($("newKeyVal").textContent).then(()=>{$("copyKey").textContent="已复制"})};
+document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=async()=>{const m=$("payMsg");m.className="msg";m.textContent="正在打开支付页…";try{const d=await call("/api/user/checkout",{method:"POST",body:JSON.stringify({plan:b.dataset.plan})});location.href=d.url}catch(e){m.className="msg bad";m.textContent=e.message}});
+if(new URLSearchParams(location.search).get("paid"))setTimeout(()=>{const m=$("payMsg");m.className="msg good";m.textContent="付款成功，余额通常几秒内到账；没看到就刷新一下。"},300);
 async function show(){$("authBox").style.display="none";$("dash").style.display="block";$("logout").style.display="inline-flex";try{await load()}catch(e){}}
 fetch(API+"/v1/models").then(r=>r.json()).then(d=>{const l=d.data||[];if(l[0])$("exModel").textContent=l[0].id;$("models").innerHTML=l.map(m=>`<tr><td>${E(m.id)}</td></tr>`).join("")||"<tr><td>通道维护中</td></tr>"}).catch(()=>{});
 if(location.hash==="#register")setMode("reg");
