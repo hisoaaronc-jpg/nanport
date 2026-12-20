@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="robots" content="noindex, nofollow">
+<title>Nanhai Data Port · Admin Quota</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"></head>
+<body><header class="top"><div class="wrap">
+<span class="brand"><span class="m">N</span><span><span>Nanhai Data Port</span><small>Admin</small></span></span>
+</div></header>
+<main class="wrap">
+<section style="max-width:520px">
+<div class="kick">Admin</div><h2>Add quota</h2>
+<p class="sub">Adds calls to one user account. Your admin token stays in this browser tab only (session storage) and is sent only to api.aaronalphax.com. Close the tab to clear it.</p>
+
+<label for="tok">Admin token (ADMIN_TOKEN)</label>
+<input id="tok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste ADMIN_TOKEN">
+<div style="height:14px"></div>
+<label for="uid">User ID</label>
+<input id="uid" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 8">
+<div style="height:14px"></div>
+<label for="calls">Calls to add</label>
+<input id="calls" type="number" inputmode="numeric" step="1" placeholder="e.g. 100">
+<div style="height:20px"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" id="go" type="button">Add quota</button>
+<button class="btn ghost" id="clear" type="button">Clear token</button>
+</div>
+<div style="height:18px"></div>
+<div id="out" class="msg" style="white-space:pre-wrap;word-break:break-word" aria-live="polite"></div>
+</section>
+</main>
+<script>
+(function(){
+  var tok=document.getElementById('tok'),uid=document.getElementById('uid'),
+      calls=document.getElementById('calls'),out=document.getElementById('out'),
+      go=document.getElementById('go');
+  try{var s=sessionStorage.getItem('np_admin_tok');if(s)tok.value=s;}catch(e){}
+  tok.addEventListener('change',function(){try{sessionStorage.setItem('np_admin_tok',tok.value.trim());}catch(e){}});
+  document.getElementById('clear').addEventListener('click',function(){
+    tok.value='';try{sessionStorage.removeItem('np_admin_tok');}catch(e){}
+    out.textContent='Token cleared from this tab.';
+  });
+  go.addEventListener('click',function(){
+    var t=tok.value.trim(),id=parseInt(uid.value,10),n=parseInt(calls.value,10);
+    if(!t){out.textContent='Paste the admin token first.';return;}
+    if(!Number.isInteger(id)||id<1){out.textContent='Enter a valid user ID (1 or higher).';return;}
+    if(!Number.isInteger(n)||n===0){out.textContent='Enter how many calls to add (not zero).';return;}
+    if(!confirm((n>0?'Add '+n+' calls to':'Remove '+(-n)+' calls from')+' user '+id+'?'))return;
+    try{sessionStorage.setItem('np_admin_tok',t);}catch(e){}
+    go.disabled=true;out.textContent='Sending...';
+    fetch('https://api.aaronalphax.com/admin/users/'+encodeURIComponent(id),{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-admin-token':t},
+      body:JSON.stringify({add_calls:n})
+    }).then(function(r){
+      return r.text().then(function(txt){
+        var body=txt;
+        try{body=JSON.stringify(JSON.parse(txt),null,2);}catch(e){}
+        out.textContent=(r.ok?'Done. ':'Failed. ')+'HTTP '+r.status+'\n'+(body||'(empty response)');
+      });
+    }).catch(function(e){
+      out.textContent='Network error: '+e.message+'\nNothing was confirmed. Check the account before retrying, so quota is not added twice.';
+    }).finally(function(){go.disabled=false;});
+  });
+})();
+</script>
+</body></html>
