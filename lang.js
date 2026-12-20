@@ -9,10 +9,11 @@
     login_reg: ["登录 / 注册", "Sign in / Register"],
     privacy: ["隐私政策", "Privacy Policy"],
     terms: ["服务条款", "Terms of Service"],
+    contract: ["合同签约", "Contract"],
     support: ["技术支持", "Support"],
     support_title: ["技术支持", "Technical support"],
-    support_scan: ["微信扫码添加，直接回复你", "Scan with WeChat to reach us"],
-    no_wechat: ["没有微信：", "No WeChat: "],
+    support_scan: ["WeChat: scan to add us", "WeChat: scan to add us"],
+    no_wechat: ["No WeChat: ", "No WeChat: "],
     close: ["关闭", "Close"],
     home: ["返回首页", "Back to home"]
   };

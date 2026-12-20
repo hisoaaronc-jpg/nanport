@@ -15,7 +15,6 @@
 <a class="hide-m" href="#start" style="color:var(--mut)" data-i="nav_start">接入</a>
 <a class="hide-m" href="#pricing" style="color:var(--mut)" data-i="nav_pricing">计价</a>
 <a class="hide-m" href="#pay" style="color:var(--mut)" data-i="nav_pay">结算</a>
-<a href="/contract/" style="color:var(--gold);font-weight:700" data-i="contract">合同签约</a>
 <button class="lang" id="langBtn" type="button">EN</button>
 <a class="btn sm" href="/account/" data-i="login_reg">登录 / 注册</a>
 </div></header>
@@ -23,7 +22,6 @@
 <div class="hero">
 <h1 data-i="h1">一个 Key，<br>接入<em>多家大模型</em>。</h1>
 <p class="lede" data-i="lede">OpenAI 兼容接口。注册账号，在「我的账户」生成 API Key，把 base_url 换成我们的地址就能调用。用量与余额都在我的账户里看得见。</p>
-<div class="row"><a class="btn gold" href="/contract/" data-i="cta_contract">在线生成合同</a><a class="btn" href="#pay" data-i="cta_pay">付款开通</a><a class="btn ghost" href="#" onclick="document.getElementById('hk-hm').style.display='flex';return false" data-i="cta_support">联系技术支持</a></div>
 <div class="facts"><span data-i="f1"><b>OpenAI 兼容</b>改 base_url 即可</span><span data-i="f2"><b>自助发 Key</b>注册即用</span><span data-i="f3"><b>企业年约</b>按月预付</span><span data-i="f4"><b>中 / EN</b>技术支持</span></div>
 </div>
 
@@ -61,7 +59,7 @@
 <details><summary data-i="q1">需要中国手机号或实名吗？</summary><p data-i="a1">不需要。邮箱注册即可。</p></details>
 <details><summary data-i="q2">能直接用 OpenAI 的 SDK 吗？</summary><p data-i="a2">可以。把 base_url 设为 https://api.aaronalphax.com/v1，api_key 填「我的账户」里生成的 Key。</p></details>
 <details><summary data-i="q3">Key 丢了怎么办？</summary><p data-i="a3">Key 只在生成时完整显示一次。丢了就在「我的账户」删掉旧的、生成新的。</p></details>
-<details><summary data-i="q4">怎么联系？</summary><p data-i="a4">点右下角「技术支持」扫码加微信，或邮件 hisoaaronc@gmail.com，中文或英文都可以。</p></details>
+<details><summary data-i="q4">怎么联系？</summary><p data-i="a4">点右下角「技术支持」扫码加 WeChat，或邮件 hisoaaronc@gmail.com，中文或英文都可以。</p></details>
 </section>
 
 <section id="pay">
@@ -69,19 +67,19 @@
 <h2 data-i="pay_h">付款与结算</h2>
 <p class="sub" data-i="pay_sub">企业年约：每月 $20,000 起，合同期一年，按月预付，额度全部 API Key 共用；当月未用完的额度，于次月原路退回。到账后当天开通账号额度与 API Key。</p>
 <div class="grid">
-<div class="card"><h3 data-i="cny_h">人民币 · CNY</h3><p data-i="cny">微信扫码付款，付款后点右下角「技术支持」发送付款截图，即时确认。</p></div>
+<div class="card"><h3 data-i="cny_h">人民币</h3><p data-i="cny">WeChat 扫码付款，付款后点右下角「技术支持」发送付款截图，即时确认。</p></div>
 <div class="card"><h3 data-i="usd_h">美元 · USD</h3><p data-i="usd">签约后出具美元账单（Invoice），企业电汇付款，收款账户信息随账单提供。联系 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p></div>
 <div class="card"><h3>USDT</h3><p data-i="usdt">支持 USDT 结算，收款地址随合同提供。</p></div>
 </div>
 <div class="row" style="margin-top:20px"><a class="btn gold" href="/contract/" data-i="cta_contract2">填资料，在线生成并签署合同</a></div>
-<p class="sub" style="margin-top:18px"><b data-i="qr_label">人民币收款码</b></p>
-<img src="/pay-qr-v2.jpg" alt="人民币收款码" data-i-alt="qr_label" style="width:240px;max-width:100%;border-radius:12px;margin-top:8px;display:block;background:#fff">
+<p class="sub" style="margin-top:18px"><b data-i="qr_label">WeChat Pay QR code</b></p>
+<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" data-i-alt="qr_label" style="width:240px;max-width:100%;border-radius:12px;margin-top:8px;display:block;background:#fff">
 </section>
 </main>
 
 <footer><div class="wrap">© 2026 <span data-i="brand">南海数港</span> Nanhai Data Port · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/" data-i="privacy">隐私政策</a> · <a href="/terms/" data-i="terms">服务条款</a> · <a href="/contract/" data-i="contract">合同签约</a></div></footer>
 
-<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)" data-i="support">技术支持</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#fff;color:#111;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b data-i="support_title">技术支持</b><p style="font-size:13px;margin:8px 0" data-i="support_scan">微信扫码添加，直接回复你</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px"><p style="font-size:12px;margin-top:8px"><span data-i="no_wechat">没有微信：</span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#666" data-i="close">关闭</button></div></div></div>
+<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)" data-i="support">技术支持</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#fff;color:#111;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b data-i="support_title">技术支持</b><p style="font-size:13px;margin:8px 0" data-i="support_scan">WeChat: scan to add us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px"><p style="font-size:12px;margin-top:8px"><span data-i="no_wechat">No WeChat: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#666" data-i="close">关闭</button></div></div></div>
 
 <script>
 window.I18N={
@@ -111,13 +109,13 @@ a2:["可以。把 base_url 设为 https://api.aaronalphax.com/v1，api_key 填�
 q3:["Key 丢了怎么办？","What if I lose a key?"],
 a3:["Key 只在生成时完整显示一次。丢了就在「我的账户」删掉旧的、生成新的。","A key is shown in full only once. Delete it in your account and generate a new one."],
 q4:["怎么联系？","How do I reach you?"],
-a4:["点右下角「技术支持」扫码加微信，或邮件 hisoaaronc@gmail.com，中文或英文都可以。","Tap Support at the bottom right to add us on WeChat, or email hisoaaronc@gmail.com, in Chinese or English."],
+a4:["点右下角「技术支持」扫码加 WeChat，或邮件 hisoaaronc@gmail.com，中文或英文都可以。","Tap Support at the bottom right to add us on WeChat, or email hisoaaronc@gmail.com, in Chinese or English."],
 pay_kick:["Settlement · 结算方式","Settlement"],pay_h:["付款与结算","Payment and settlement"],
 pay_sub:["企业年约：每月 $20,000 起，合同期一年，按月预付，额度全部 API Key 共用；当月未用完的额度，于次月原路退回。到账后当天开通账号额度与 API Key。","Enterprise annual plan from US$20,000 per month, 12-month term, billed monthly in advance, quota shared across all API keys. Unused balance is refunded the following month. Accounts are activated the same day payment is received."],
-cny_h:["人民币 · CNY","CNY"],cny:["微信扫码付款，付款后点右下角「技术支持」发送付款截图，即时确认。","Pay by WeChat QR code, then send the payment screenshot via Support for confirmation."],
+cny_h:["人民币","CNY"],cny:["WeChat 扫码付款，付款后点右下角「技术支持」发送付款截图，即时确认。","Pay by WeChat QR code, then send the payment screenshot via Support for confirmation."],
 usd_h:["美元 · USD","USD"],usd:["签约后出具美元账单（Invoice），企业电汇付款，收款账户信息随账单提供。联系 <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>。","A USD invoice is issued after signing and paid by company wire transfer; receiving account details are provided with the invoice. Contact <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>."],
 usdt:["支持 USDT 结算，收款地址随合同提供。","USDT settlement supported; wallet address provided with the contract."],
-qr_label:["人民币收款码","CNY payment QR code"]
+qr_label:["WeChat Pay QR code","WeChat Pay QR code"]
 };
 </script>
 <script src="/models.js"></script>
