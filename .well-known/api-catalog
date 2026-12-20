@@ -1,0 +1,24 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.aaronalphax.com/v1",
+      "service-desc": [
+        {
+          "href": "https://aaronalphax.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://aaronalphax.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://api.aaronalphax.com/"
+        }
+      ]
+    }
+  ]
+}

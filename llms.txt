@@ -1,0 +1,43 @@
+# Nanhai Data Port
+
+> A narrow, accountable channel for Chinese AI models. One key, opened through a Chinese entity, so overseas teams need no Chinese real-name registration and no RMB payment setup. We list four live models. All four answer.
+
+Models are everywhere. Passage is not.
+
+## Live models
+
+- wan3.0-video — text-to-video. 4, 5, 6, 8 or 10 seconds, 720p or 1080p, optional sound, asynchronous job with polling.
+- wan3.0-video-prime — text-to-video, Prime tier. Same shape.
+- wan2.7-image-pro — text-to-image only. 1K, 2K or 4K, asynchronous job with polling.
+- Xing4.1-Preview — text chat completions, non-streaming.
+
+Models marked Onboarding in the catalogue are not callable and are not charged. Image-to-video, image editing, product packaging fidelity and character consistency are not sold here today.
+
+## API
+
+- Base URL: https://api.aaronalphax.com
+- [OpenAPI 3.1](https://aaronalphax.com/openapi.json): the public contract.
+- [API catalogue](https://aaronalphax.com/.well-known/api-catalog): machine-readable discovery (RFC 9727).
+- [Models](https://api.aaronalphax.com/v1/models): live catalogue, no key required.
+- Authentication: `Authorization: Bearer <key>`. Keys are opened manually after a contract and prepayment; there is no self-serve trial and no visitor quota.
+- Accounting: charged per call, failed calls refunded, a line-by-line statement of where every unit went.
+
+## Terms, plainly
+
+- Enterprise contracts from US$30,000 per month, one year, prepaid; unused balance reconciled the following month and returned by the original route.
+- Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
+- A pilot is three steps: you bring a real scene from your own work, we run it once in front of you, and if the shot holds we open a key against a small prepayment.
+
+## Pages
+
+- [Home](https://aaronalphax.com/)
+- [Wan API](https://aaronalphax.com/wan-3-api/)
+- [Wan API for Thailand teams](https://aaronalphax.com/wan-api-thailand/) — remote service; no Bangkok office is claimed.
+- [Chinese AI API for Southeast Asia](https://aaronalphax.com/chinese-ai-api-southeast-asia/)
+- [Contract](https://aaronalphax.com/contract/)
+- [Demo](https://aaronalphax.com/demo/) — real generated footage, not live generation.
+- [Privacy](https://aaronalphax.com/privacy/) / [Terms](https://aaronalphax.com/terms/)
+
+## Contact
+
+- Ms Huang, Nanhai Data Port — hisoaaronc@gmail.com — https://aaronalphax.com
