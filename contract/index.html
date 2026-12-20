@@ -76,7 +76,6 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <option value=""></option>
 <option value="usd_wire">USD wire transfer</option>
 <option value="cny">CNY</option>
-<option value="usdt">USDT (address provided separately in writing)</option>
 <option value="written">To be confirmed in writing</option>
 </select></div>
 </div>
@@ -237,7 +236,7 @@ m.textContent="Your mail app should open — remember to attach the signed PDF b
 });
 
 // ---- special terms and local draft ----
-var SETTLE={usd_wire:"USD wire transfer",cny:"CNY",usdt:"USDT (address provided separately in writing)",written:"To be confirmed by both parties in writing"};
+var SETTLE={usd_wire:"USD wire transfer",cny:"CNY",written:"To be confirmed by both parties in writing"};
 var EXTRA=["purpose","models","settle","special"];
 function renderSpecial(){
  var any=false;
