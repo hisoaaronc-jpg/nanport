@@ -1,55 +1,56 @@
-// Shared zh/EN toggle for all pages. Choice persists in localStorage "lang".
-// Each page may define window.I18N = { key: ["中文", "English"], _title: ["…","…"] }
-// before loading this file. Elements opt in with data-i="key" (innerHTML),
-// data-i-ph="key" (placeholder) or data-i-alt="key" (alt).
+// English-only site. Kept as a compatibility shim for pages that still
+// define window.I18N before loading this file and use data-i (innerHTML),
+// data-i-ph (placeholder), data-i-alt (alt), _title, window.t,
+// window.lang() or window.applyLang().
+// I18N values may be a plain English string or a legacy [zh, en] pair;
+// the English entry is always used. There is no language switcher.
 (function () {
   var COMMON = {
-    brand: ["南海数港", "Nanhai Data Port"],
-    brand_sub: ["Nanhai Data Port · Token", "南海数港 · Token"],
-    login_reg: ["登录 / 注册", "Sign in / Register"],
-    privacy: ["隐私政策", "Privacy Policy"],
-    terms: ["服务条款", "Terms of Service"],
-    contract: ["合同签约", "Contract"],
-    support: ["技术支持", "Support"],
-    support_title: ["技术支持", "Technical support"],
-    support_scan: ["WeChat: scan to add us", "WeChat: scan to add us"],
-    no_wechat: ["No WeChat: ", "No WeChat: "],
-    close: ["关闭", "Close"],
-    home: ["返回首页", "Back to home"]
+    brand: "Nanhai Data Port",
+    brand_sub: "Token Gateway",
+    login_reg: "Sign in / Register",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    contract: "Contract",
+    support: "Support",
+    support_title: "Technical support",
+    support_scan: "WeChat: scan to add us",
+    no_wechat: "No WeChat: ",
+    close: "Close",
+    home: "Back to home"
   };
   var dict = Object.assign({}, COMMON, window.I18N || {});
-  function current() {
-    try { return localStorage.getItem("lang") === "en" ? "en" : "zh"; }
-    catch (e) { return "zh"; }
+  function pick(v) {
+    if (Array.isArray(v)) return v[1] != null ? v[1] : v[0];
+    return v;
   }
   window.t = function (key) {
-    var v = dict[key];
-    return v ? v[current() === "en" ? 1 : 0] : key;
+    var v = pick(dict[key]);
+    return v != null ? v : key;
   };
-  window.lang = current;
+  window.lang = function () { return "en"; };
   function apply() {
-    var l = current(), i = l === "en" ? 1 : 0;
-    document.documentElement.lang = l === "en" ? "en" : "zh-CN";
-    document.documentElement.setAttribute("data-lang", l);
+    try { localStorage.setItem("lang", "en"); } catch (e) {}
+    document.documentElement.lang = "en";
+    document.documentElement.setAttribute("data-lang", "en");
     document.querySelectorAll("[data-i]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i")]; if (v) el.innerHTML = v[i];
+      var v = pick(dict[el.getAttribute("data-i")]);
+      if (v != null) el.innerHTML = v;
     });
     document.querySelectorAll("[data-i-ph]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i-ph")]; if (v) el.placeholder = v[i];
+      var v = pick(dict[el.getAttribute("data-i-ph")]);
+      if (v != null) el.placeholder = v;
     });
     document.querySelectorAll("[data-i-alt]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i-alt")]; if (v) el.alt = v[i];
+      var v = pick(dict[el.getAttribute("data-i-alt")]);
+      if (v != null) el.alt = v;
     });
-    if (dict._title) document.title = dict._title[i];
+    var title = pick(dict._title);
+    if (title != null) document.title = title;
     var b = document.getElementById("langBtn");
-    if (b) b.textContent = l === "en" ? "中文" : "EN";
-    document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: l } }));
+    if (b) b.remove();
+    document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: "en" } }));
   }
   window.applyLang = apply;
-  var b = document.getElementById("langBtn");
-  if (b) b.addEventListener("click", function () {
-    try { localStorage.setItem("lang", current() === "en" ? "zh" : "en"); } catch (e) {}
-    apply();
-  });
   apply();
 })();

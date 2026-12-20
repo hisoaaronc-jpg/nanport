@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>南海数港 · 对账单</title>
+<title>Statement · Nanhai Data Port</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 <style>
@@ -11,111 +11,138 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="m">港</span><span><span data-i="brand">南海数港</span><small data-i="stmt_sub">对账单 · Statement</small></span></a>
+<a class="brand" href="/"><span class="m">N</span><span><span data-i="brand">Nanhai Data Port</span><small data-i="stmt_sub">Statement</small></span></a>
 <span class="sp"></span>
 <span id="who" class="hide-m" style="color:var(--mut);font-size:14px"></span>
-<a href="/account/" style="color:var(--gold);font-weight:700;font-size:14px" data-i="my_account">我的账户</a>
-<button class="lang" id="langBtn" type="button">EN</button>
-<button class="btn ghost sm" id="logout" style="display:none" data-i="logout">退出</button>
+<a href="/account/" style="color:var(--gold);font-weight:700;font-size:14px" data-i="my_account">My account</a>
+<button class="btn ghost sm" id="logout" style="display:none" data-i="logout">Sign out</button>
 </div></header>
 
 <main class="wrap">
 <div id="authBox" class="auth" style="display:none">
-<h2 data-i="login_first">登录后查看对账单</h2>
-<label><span data-i="email">邮箱</span><input id="email" type="email" autocomplete="email" inputmode="email"></label>
-<label><span data-i="password">密码</span><input id="pw" type="password" autocomplete="current-password"></label>
-<button class="btn" id="go" style="width:100%;margin-top:18px" data-i="login">登录</button>
+<h2 data-i="login_first">Sign in to view your statement</h2>
+<label><span data-i="email">Email</span><input id="email" type="email" autocomplete="email" inputmode="email"></label>
+<label><span data-i="password">Password</span><input id="pw" type="password" autocomplete="current-password"></label>
+<button class="btn" id="go" style="width:100%;margin-top:18px" data-i="login">Sign in</button>
 <div class="msg" id="authMsg"></div>
-<p class="sub" style="font-size:13.5px"><span data-i="no_account">还没有账户？</span><a href="/account/#register" data-i="register">注册</a></p>
+<p class="sub" style="font-size:13.5px"><span data-i="no_account">No account yet? </span><a href="/account/#register" data-i="register">Register</a></p>
 </div>
 
 <div id="dash" style="display:none;padding:28px 0 60px">
-<div class="row" style="align-items:center"><h2 style="margin:0" data-i="statement">对账单</h2><span class="sp"></span>
-<button class="btn ghost sm noprint" id="csv" data-i="download_csv">下载 CSV</button>
-<button class="btn ghost sm noprint" onclick="window.print()" data-i="print">打印</button></div>
+<div class="row" style="align-items:center"><h2 style="margin:0" data-i="statement">Statement</h2><span class="sp"></span>
+<button class="btn ghost sm noprint" id="csv" data-i="download_csv">Download CSV</button>
+<button class="btn ghost sm noprint" onclick="window.print()" data-i="print">Print</button></div>
 <p class="sub" id="asOf" style="margin-top:8px"></p>
 
 <div class="stats">
-<div class="stat"><span data-i="balance_usd">余额（美元）</span><b id="usd">–</b></div>
-<div class="stat"><span data-i="balance_calls">剩余额度（次）</span><b id="bal">–</b></div>
-<div class="stat"><span data-i="used_calls">已用（次）</span><b id="used">–</b></div>
-<div class="stat"><span data-i="total_topup">累计充值（美元）</span><b id="topupTotal">–</b></div>
+<div class="stat"><span data-i="balance_usd">Balance (USD)</span><b id="usd">–</b></div>
+<div class="stat"><span data-i="balance_calls">Remaining calls</span><b id="bal">–</b></div>
+<div class="stat"><span data-i="used_calls">Used calls</span><b id="used">–</b></div>
+<div class="stat"><span data-i="total_topup">Total top-ups (USD)</span><b id="topupTotal">–</b></div>
 </div>
 
 <section style="border:0;padding-top:30px">
-<h2 data-i="by_model">用量用在哪里</h2>
-<p class="sub" data-i="by_model_sub">按最近调用记录统计每个模型的调用次数。</p>
-<table><thead><tr><th data-i="th_model">模型</th><th data-i="th_calls">调用（次）</th><th data-i="th_last">最近一次</th></tr></thead><tbody id="byModel"></tbody></table>
+<h2 data-i="by_model">Where your usage went</h2>
+<p class="sub" data-i="by_model_sub">Calls per model, from your recent call records.</p>
+<table><thead><tr><th data-i="th_model">Model</th><th data-i="th_calls">Calls</th><th data-i="th_last">Last call</th></tr></thead><tbody id="byModel"></tbody></table>
 </section>
 
 <section style="border:0;padding-top:30px">
-<h2 data-i="recent_calls">调用明细</h2>
-<table><thead><tr><th data-i="th_time">时间</th><th data-i="th_model">模型</th><th data-i="th_status">状态</th><th id="thCharge" style="display:none" data-i="th_charge">扣费</th></tr></thead><tbody id="logs"></tbody></table>
+<h2 data-i="recent_calls">Call details</h2>
+<table><thead><tr><th data-i="th_time">Time</th><th data-i="th_model">Model</th><th data-i="th_status">Status</th><th id="thCharge" style="display:none" data-i="th_charge">Charge</th></tr></thead><tbody id="logs"></tbody></table>
 <p class="sub" id="chargeNote" style="margin-top:12px;font-size:13.5px"></p>
 </section>
 
 <section style="border:0;padding-top:30px">
-<h2 data-i="payments">充值与退款记录</h2>
-<table><thead><tr><th data-i="th_time">时间</th><th data-i="th_amount">金额</th><th data-i="th_status">状态</th></tr></thead><tbody id="pays"></tbody></table>
-<p class="sub" style="margin-top:14px" data-i="usd_note">美元结算：签约后出具美元账单（Invoice），企业电汇付款，收款账户信息随账单提供。需要月度正式对账单，邮件 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>，注明注册邮箱。</p>
+<h2 data-i="payments">Top-ups and refunds</h2>
+<table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table>
+<p class="sub" style="margin-top:14px" data-i="usd_note">USD settlement: a USD invoice is issued after signing and paid by company wire transfer; receiving account details are provided with the invoice. For a formal monthly statement, email <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> with your registered email.</p>
 </section>
 </div>
 </main>
-<footer><div class="wrap"><span data-i="support_refunds">支持与退款：</span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/" data-i="privacy">隐私政策</a> · <a href="/terms/" data-i="terms">服务条款</a> · <a href="/contract/" data-i="contract">合同签约</a></div></footer>
+<footer><div class="wrap"><span data-i="support_refunds">Support and refunds: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/" data-i="privacy">Privacy Policy</a> · <a href="/terms/" data-i="terms">Terms of Service</a> · <a href="/contract/" data-i="contract">Contract</a></div></footer>
 
 <script>
 window.I18N={
-_title:["南海数港 · 对账单","Statement · Nanhai Data Port"],
-stmt_sub:["对账单 · Statement","Statement · 南海数港"],
-my_account:["我的账户","My account"],
-logout:["退出","Sign out"],login:["登录","Sign in"],register:["注册","Register"],
-login_first:["登录后查看对账单","Sign in to view your statement"],
-email:["邮箱","Email"],password:["密码","Password"],
-no_account:["还没有账户？","No account yet? "],
-statement:["对账单","Statement"],
-download_csv:["下载 CSV","Download CSV"],print:["打印","Print"],
-balance_usd:["余额（美元）","Balance (USD)"],balance_calls:["剩余额度（次）","Remaining calls"],
-used_calls:["已用（次）","Used calls"],total_topup:["累计充值（美元）","Total top-ups (USD)"],
-by_model:["用量用在哪里","Where your usage went"],
-by_model_sub:["按最近调用记录统计每个模型的调用次数。","Calls per model, from your recent call records."],
-th_model:["模型","Model"],th_calls:["调用（次）","Calls"],th_last:["最近一次","Last call"],
-th_time:["时间","Time"],th_status:["状态","Status"],th_amount:["金额","Amount"],th_charge:["扣费","Charge"],
-recent_calls:["调用明细","Call details"],payments:["充值与退款记录","Top-ups and refunds"],
-usd_note:["美元结算：签约后出具美元账单（Invoice），企业电汇付款，收款账户信息随账单提供。需要月度正式对账单，邮件 <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>，注明注册邮箱。","USD settlement: a USD invoice is issued after signing and paid by company wire transfer; receiving account details are provided with the invoice. For a formal monthly statement, email <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a> with your registered email."],
-support_refunds:["支持与退款：","Support and refunds: "],
-error:["错误 ","Error "],refunded:["已退款","Refunded"],received:["已到账","Received"],
-no_payments:["暂无充值记录","No top-up records yet"],no_logs:["暂无调用","No calls yet"],
-charge_missing:["在线明细目前显示调用时间、模型与状态，逐笔扣费金额暂未提供；余额、剩余额度与充值记录以上方数字为准。需要带金额的月度对账单，邮件 hisoaaronc@gmail.com 索取。","Online details currently show call time, model and status; per-call charge amounts are not yet provided. Your balance, remaining calls and top-up records above are the figures of record. Email hisoaaronc@gmail.com for a monthly statement with amounts."],
-as_of:["截至 ","As of "]
+ "brand": "Nanhai Data Port",
+ "brand_sub": "Token Gateway",
+ "login_reg": "Sign in / Register",
+ "privacy": "Privacy Policy",
+ "terms": "Terms of Service",
+ "contract": "Contract",
+ "support": "Support",
+ "support_title": "Technical support",
+ "support_scan": "WeChat: scan to add us",
+ "no_wechat": "No WeChat: ",
+ "close": "Close",
+ "home": "Back to home",
+ "_title": "Statement · Nanhai Data Port",
+ "stmt_sub": "Statement",
+ "my_account": "My account",
+ "logout": "Sign out",
+ "login": "Sign in",
+ "register": "Register",
+ "login_first": "Sign in to view your statement",
+ "email": "Email",
+ "password": "Password",
+ "no_account": "No account yet? ",
+ "statement": "Statement",
+ "download_csv": "Download CSV",
+ "print": "Print",
+ "balance_usd": "Balance (USD)",
+ "balance_calls": "Remaining calls",
+ "used_calls": "Used calls",
+ "total_topup": "Total top-ups (USD)",
+ "by_model": "Where your usage went",
+ "by_model_sub": "Calls per model, from your recent call records.",
+ "th_model": "Model",
+ "th_calls": "Calls",
+ "th_last": "Last call",
+ "th_time": "Time",
+ "th_status": "Status",
+ "th_amount": "Amount",
+ "th_charge": "Charge",
+ "recent_calls": "Call details",
+ "payments": "Top-ups and refunds",
+ "usd_note": "USD settlement: a USD invoice is issued after signing and paid by company wire transfer; receiving account details are provided with the invoice. For a formal monthly statement, email <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a> with your registered email.",
+ "support_refunds": "Support and refunds: ",
+ "error": "Error ",
+ "refunded": "Refunded",
+ "received": "Received",
+ "no_payments": "No top-up records yet",
+ "no_logs": "No calls yet",
+ "charge_missing": "Online details currently show call time, model and status; per-call charge amounts are not yet provided. Your balance, remaining calls and top-up records above are the figures of record. Email hisoaaronc@gmail.com for a monthly statement with amounts.",
+ "as_of": "As of "
 };
 </script>
 <script src="/lang.js"></script>
 <script>
 const API="https://api.aaronalphax.com";const $=id=>document.getElementById(id);
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const noCJK=s=>/[\u3400-\u9fff\uf900-\ufaff]/.test(String(s||""))?"":String(s||"");const safeErr=e=>noCJK(e&&e.message)||"Something went wrong. Please try again.";
 let tok=localStorage.getItem("np_tok");let lastData=null;
-async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{}),...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&!path.endsWith("login"))logout();throw new Error(d.error?.message||(t("error")+r.status))}return d}
+async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{}),...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&!path.endsWith("login"))logout();throw new Error(noCJK(d.error?.message)||(t("error")+r.status+". Please check your details and try again."))}return d}
 $("go").onclick=async()=>{const m=$("authMsg");m.className="msg";$("go").disabled=true;
-try{const d=await call("/api/user/login",{method:"POST",body:JSON.stringify({email:$("email").value.trim(),password:$("pw").value})});tok=d.token;localStorage.setItem("np_tok",tok);show()}catch(e){m.className="msg bad";m.textContent=e.message}finally{$("go").disabled=false}};
+try{const d=await call("/api/user/login",{method:"POST",body:JSON.stringify({email:$("email").value.trim(),password:$("pw").value})});tok=d.token;localStorage.setItem("np_tok",tok);show()}catch(e){m.className="msg bad";m.textContent=safeErr(e)}finally{$("go").disabled=false}};
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
 function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
-// 扣费字段只在接口真返回时才显示，绝不推算/编造
+// Charge is shown only when the API actually returns it; never estimated or invented
 function chargeCents(l){for(const k of ["cost_cents","charge_cents","amount_cents","billed_cents"])if(Number.isFinite(l[k]))return l[k];return null}
 function render(){const d=lastData;if(!d)return;const u=d.user,logs=d.logs||[],pays=d.payments||[];
 $("who").textContent=u.email;
-$("asOf").textContent=t("as_of")+new Date().toLocaleString()+" · "+u.email;
+$("asOf").textContent=t("as_of")+new Date().toLocaleString("en-US")+" · "+u.email;
 $("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
 $("bal").textContent=u.balance_calls??"–";$("used").textContent=u.used_calls??"–";
 $("topupTotal").textContent="$"+(pays.filter(x=>x.amount_cents>0).reduce((s,x)=>s+x.amount_cents,0)/100).toFixed(2);
 const agg={};logs.forEach(l=>{const m=l.model||l.path||"—";agg[m]=agg[m]||{n:0,last:l.at};agg[m].n++;if(new Date(l.at)>new Date(agg[m].last))agg[m].last=l.at});
 const rows=Object.entries(agg).sort((a,b)=>b[1].n-a[1].n);
-$("byModel").innerHTML=rows.length?rows.map(([m,v])=>`<tr><td>${E(m)}</td><td>${v.n}</td><td>${new Date(v.last).toLocaleString()}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_logs")}</td></tr>`;
+$("byModel").innerHTML=rows.length?rows.map(([m,v])=>`<tr><td>${E(m)}</td><td>${v.n}</td><td>${new Date(v.last).toLocaleString("en-US")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_logs")}</td></tr>`;
 const hasCharge=logs.some(l=>chargeCents(l)!==null);
 $("thCharge").style.display=hasCharge?"":"none";
 $("chargeNote").textContent=hasCharge?"":t("charge_missing");
-$("logs").innerHTML=logs.length?logs.map(l=>{const c=chargeCents(l);return `<tr><td>${new Date(l.at).toLocaleString()}</td><td>${E(l.model||l.path)}</td><td>${E(l.status)}</td>${hasCharge?`<td>${c===null?"—":"$"+(c/100).toFixed(4)}</td>`:""}</tr>`}).join(""):`<tr><td colspan="${hasCharge?4:3}" style="color:var(--mut)">${t("no_logs")}</td></tr>`;
-$("pays").innerHTML=pays.length?pays.map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${t(x.status==="refund"?"refunded":"received")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`}
+$("logs").innerHTML=logs.length?logs.map(l=>{const c=chargeCents(l);return `<tr><td>${new Date(l.at).toLocaleString("en-US")}</td><td>${E(l.model||l.path)}</td><td>${E(l.status)}</td>${hasCharge?`<td>${c===null?"—":"$"+(c/100).toFixed(4)}</td>`:""}</tr>`}).join(""):`<tr><td colspan="${hasCharge?4:3}" style="color:var(--mut)">${t("no_logs")}</td></tr>`;
+$("pays").innerHTML=pays.length?pays.map(x=>`<tr><td>${new Date(x.at).toLocaleString("en-US")}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${t(x.status==="refund"?"refunded":"received")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`}
 $("csv").onclick=()=>{if(!lastData)return;const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
 const lines=[["type","time","model","status","amount_usd"].join(",")];
 (lastData.logs||[]).forEach(l=>{const c=chargeCents(l);lines.push(["call",q(new Date(l.at).toISOString()),q(l.model||l.path),q(l.status),c===null?"":(c/100).toFixed(4)].join(","))});

@@ -1,130 +1,91 @@
 <!doctype html>
-<html lang="zh-CN" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>南海数港 · Token 通道 — Nanhai Data Port</title>
-<meta name="description" content="南海数港 Token 通道：OpenAI 兼容接口，注册即得 API Key，一个 Key 调用多家大模型。Nanhai Data Port: one OpenAI-compatible API key for Chinese models.">
+<meta name="color-scheme" content="dark">
+<title>Nanhai Data Port · Token Gateway</title>
+<meta name="description" content="Nanhai Data Port: one OpenAI-compatible API key for Chinese models. Register to get an API key and call multiple model families through a single interface.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="m">港</span><span><span data-i="brand">南海数港</span><small data-i="brand_sub">Nanhai Data Port · Token</small></span></a>
+<a class="brand" href="/"><span class="m">N</span><span><span>Nanhai Data Port</span><small>Token Gateway</small></span></a>
 <span class="sp"></span>
-<a class="hide-m" href="#models" style="color:var(--mut)" data-i="nav_models">模型</a>
-<a class="hide-m" href="#start" style="color:var(--mut)" data-i="nav_start">接入</a>
-<a class="hide-m" href="#pricing" style="color:var(--mut)" data-i="nav_pricing">计价</a>
-<a class="hide-m" href="#pay" style="color:var(--mut)" data-i="nav_pay">结算</a>
-<button class="lang" id="langBtn" type="button">EN</button>
-<a class="btn sm" href="/account/" data-i="login_reg">登录 / 注册</a>
+<a class="hide-m" href="#models" style="color:var(--mut)">Models</a>
+<a class="hide-m" href="#start" style="color:var(--mut)">Quick start</a>
+<a class="hide-m" href="#pricing" style="color:var(--mut)">Pricing</a>
+<a class="hide-m" href="#pay" style="color:var(--mut)">Settlement</a>
+<a class="btn sm" href="/account/">Sign in / Register</a>
 </div></header>
 <main class="wrap">
 <div class="hero">
-<h1 data-i="h1">一个 Key，<br>接入<em>多家大模型</em>。</h1>
-<p class="lede" data-i="lede">OpenAI 兼容接口。注册账号，在「我的账户」生成 API Key，把 base_url 换成我们的地址就能调用。用量与余额都在我的账户里看得见。</p>
-<div class="facts"><span data-i="f1"><b>OpenAI 兼容</b>改 base_url 即可</span><span data-i="f2"><b>自助发 Key</b>注册即用</span><span data-i="f3"><b>企业年约</b>按月预付</span><span data-i="f4"><b>中 / EN</b>技术支持</span></div>
+<h1>One key.<br><em>Many Chinese models.</em></h1>
+<p class="lede">An OpenAI-compatible API. Register, generate an API key in your account, point base_url at us, and call. Usage and balance are visible in your account.</p>
+<div class="facts"><span><b>OpenAI-compatible</b>Just change base_url</span><span><b>Self-serve keys</b>Register and go</span><span><b>Enterprise annual plan</b>Prepaid monthly</span><span><b>EN / Chinese</b>Technical support</span></div>
 </div>
 
 <section id="models">
-<div class="kick" data-i="models_kick">Models · 中国模型</div>
-<h2 data-i="models_h">阿里万相与中国电信星辰系列</h2>
-<p class="sub" data-i="models_sub">阿里万相 Wan3.0 视频与 2.7 图像模型，同时接入中国电信星辰系列的视频、文本和多模态模型。模型清单以接口 /v1/models 返回为准，签约预付后调用。</p>
+<div class="kick">Models</div>
+<h2>Alibaba Wan and China Telecom Xing</h2>
+<p class="sub">Alibaba Wan 3.0 video and 2.7 image models, plus China Telecom Xing video, text and multimodal models. The authoritative list is what /v1/models returns; access follows contract and prepayment.</p>
 <div class="grid" id="modelGrid"></div>
 </section>
 
 <section id="start">
-<div class="kick" data-i="start_kick">Quick start · 接入</div>
-<h2 data-i="start_h">三步接上</h2>
+<div class="kick">Quick start</div>
+<h2>Live in three steps</h2>
 <div class="grid">
-<div class="card"><h3 data-i="s1h">1 · 注册登录</h3><p data-i="s1">用邮箱注册，进入我的账户。</p></div>
-<div class="card"><h3 data-i="s2h">2 · 生成 Key</h3><p data-i="s2">「我的账户」一键生成 API Key，最多 10 个。</p></div>
-<div class="card"><h3 data-i="s3h">3 · 签约预付</h3><p data-i="s3">企业年约，每月 $20,000 起，按月预付后开通额度。</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">在线生成合同</a></p></div>
+<div class="card"><h3>1 · Register</h3><p>Register with your email and open your account.</p></div>
+<div class="card"><h3>2 · Generate a key</h3><p>Generate API keys in your account, up to 10.</p></div>
+<div class="card"><h3>3 · Contract and prepay</h3><p>Enterprise annual plan from US$20,000 per month, prepaid monthly; quota is activated after payment.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/">Generate contract online</a></p></div>
 </div>
 <pre>curl https://api.aaronalphax.com/v1/chat/completions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"TeleChat3-438B-A24B","messages":[{"role":"user","content":"Hello"}]}'</pre>
-<p class="sub" style="margin-top:12px">Base URL：<code>https://api.aaronalphax.com/v1</code></p>
+<p class="sub" style="margin-top:12px">Base URL: <code>https://api.aaronalphax.com/v1</code></p>
 </section>
 
 <section id="pricing">
-<div class="kick" data-i="pricing_kick">Pricing · 计价</div>
-<h2 data-i="pricing_h">企业年约</h2>
-<p class="sub" data-i="pricing_sub">面向企业客户：每月 $20,000 起，签约一年，按月预付，额度所有 Key 共用；当月没用完的部分，下个月原路退回。合作洽谈请邮件 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p>
+<div class="kick">Pricing</div>
+<h2>Enterprise annual plan</h2>
+<p class="sub">For enterprise customers: from US$20,000 per month on a 12-month term, prepaid monthly, quota shared across all your keys; unused balance is refunded the following month. To talk, email <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p>
 </section>
 
 <section class="faq" id="faq">
 <div class="kick">FAQ</div>
-<h2 data-i="faq_h">常见问题</h2>
-<details><summary data-i="q1">需要中国手机号或实名吗？</summary><p data-i="a1">不需要。邮箱注册即可。</p></details>
-<details><summary data-i="q2">能直接用 OpenAI 的 SDK 吗？</summary><p data-i="a2">可以。把 base_url 设为 https://api.aaronalphax.com/v1，api_key 填「我的账户」里生成的 Key。</p></details>
-<details><summary data-i="q3">Key 丢了怎么办？</summary><p data-i="a3">Key 只在生成时完整显示一次。丢了就在「我的账户」删掉旧的、生成新的。</p></details>
-<details><summary data-i="q4">怎么联系？</summary><p data-i="a4">点右下角「技术支持」扫码加 WeChat，或邮件 hisoaaronc@gmail.com，中文或英文都可以。</p></details>
+<h2>FAQ</h2>
+<details><summary>Do I need a Chinese phone number or real-name verification?</summary><p>No. Email registration is enough.</p></details>
+<details><summary>Can I use the OpenAI SDK directly?</summary><p>Yes. Set base_url to https://api.aaronalphax.com/v1 and api_key to a key generated in your account.</p></details>
+<details><summary>What if I lose a key?</summary><p>A key is shown in full only once. Delete it in your account and generate a new one.</p></details>
+<details><summary>How do I reach you?</summary><p>Tap Support at the bottom right to add us on WeChat, or email hisoaaronc@gmail.com, in Chinese or English.</p></details>
 </section>
 
 <section id="pay">
-<div class="kick" data-i="pay_kick">Settlement · 结算方式</div>
-<h2 data-i="pay_h">付款与结算</h2>
-<p class="sub" data-i="pay_sub">企业年约：每月 $20,000 起，合同期一年，按月预付，额度全部 API Key 共用；当月未用完的额度，于次月原路退回。到账后当天开通账号额度与 API Key。</p>
+<div class="kick">Settlement</div>
+<h2>Payment and settlement</h2>
+<p class="sub">Enterprise annual plan from US$20,000 per month, 12-month term, billed monthly in advance, quota shared across all API keys. Unused balance is refunded the following month. Accounts are activated the same day payment is received.</p>
 <div class="grid">
-<div class="card"><h3 data-i="cny_h">人民币</h3><p data-i="cny">WeChat 扫码付款，付款后点右下角「技术支持」发送付款截图，即时确认。</p></div>
-<div class="card"><h3 data-i="usd_h">美元 · USD</h3><p data-i="usd">签约后出具美元账单（Invoice），企业电汇付款，收款账户信息随账单提供。联系 <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>。</p></div>
-<div class="card"><h3>USDT</h3><p data-i="usdt">支持 USDT 结算，收款地址随合同提供。</p></div>
+<div class="card"><h3>CNY</h3><p>Pay by WeChat QR code, then send the payment screenshot via Support for confirmation.</p></div>
+<div class="card"><h3>USD</h3><p>A USD invoice is issued after signing and paid by company wire transfer; receiving account details are provided with the invoice. Contact <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p></div>
+<div class="card"><h3>USDT</h3><p>USDT settlement supported; wallet address provided with the contract.</p></div>
 </div>
-<div class="row" style="margin-top:20px"><a class="btn gold" href="/contract/" data-i="cta_contract2">填资料，在线生成并签署合同</a></div>
-<p class="sub" style="margin-top:18px"><b data-i="qr_label">WeChat Pay QR code</b></p>
-<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" data-i-alt="qr_label" style="width:240px;max-width:100%;border-radius:12px;margin-top:8px;display:block;background:#fff">
+<div class="row" style="margin-top:20px"><a class="btn gold" href="/contract/">Fill in, generate and sign the contract online</a></div>
+<p class="sub" style="margin-top:18px"><b>WeChat Pay QR code</b></p>
+<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" style="width:240px;max-width:100%;border-radius:12px;margin-top:8px;display:block;background:#fff">
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 <span data-i="brand">南海数港</span> Nanhai Data Port · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/" data-i="privacy">隐私政策</a> · <a href="/terms/" data-i="terms">服务条款</a> · <a href="/contract/" data-i="contract">合同签约</a></div></footer>
+<footer><div class="wrap">© 2026 Nanhai Data Port · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/contract/">Contract</a></div></footer>
 
-<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)" data-i="support">技术支持</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#fff;color:#111;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b data-i="support_title">技术支持</b><p style="font-size:13px;margin:8px 0" data-i="support_scan">WeChat: scan to add us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px"><p style="font-size:12px;margin-top:8px"><span data-i="no_wechat">No WeChat: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#666" data-i="close">关闭</button></div></div></div>
+<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)">Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#0e1d38;color:#edf3fc;border:1px solid #1e3357;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b>Technical support</b><p style="font-size:13px;margin:8px 0">WeChat: scan to add us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px;background:#fff;border-radius:8px"><p style="font-size:12px;margin-top:8px"><span>No WeChat: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#9db1cf;cursor:pointer">Close</button></div></div></div>
 
-<script>
-window.I18N={
-_title:["南海数港 · Token 通道 — Nanhai Data Port","Nanhai Data Port · Token Gateway — 南海数港"],
-nav_models:["模型","Models"],nav_start:["接入","Quick start"],nav_pricing:["计价","Pricing"],nav_pay:["结算","Settlement"],
-h1:["一个 Key，<br>接入<em>多家大模型</em>。","One key.<br><em>Many Chinese models.</em>"],
-lede:["OpenAI 兼容接口。注册账号，在「我的账户」生成 API Key，把 base_url 换成我们的地址就能调用。用量与余额都在我的账户里看得见。","An OpenAI-compatible API. Register, generate an API key in your account, point base_url at us, and call. Usage and balance are visible in your account."],
-cta_pay:["付款开通","Pay to activate"],cta_contract:["在线生成合同","Generate contract online"],cta_contract2:["填资料，在线生成并签署合同","Fill in, generate and sign the contract online"],cta_support:["联系技术支持","Contact support"],
-f1:["<b>OpenAI 兼容</b>改 base_url 即可","<b>OpenAI-compatible</b>Just change base_url"],
-f2:["<b>自助发 Key</b>注册即用","<b>Self-serve keys</b>Register and go"],
-f3:["<b>企业年约</b>按月预付","<b>Enterprise annual plan</b>Prepaid monthly"],
-f4:["<b>中 / EN</b>技术支持","<b>中文 / EN</b>Technical support"],
-models_kick:["Models · 中国模型","Models"],
-models_h:["阿里万相与中国电信星辰系列","Alibaba Wan and China Telecom Xing"],
-models_sub:["阿里万相 Wan3.0 视频与 2.7 图像模型，同时接入中国电信星辰系列的视频、文本和多模态模型。模型清单以接口 /v1/models 返回为准，签约预付后调用。","Alibaba Wan 3.0 video and 2.7 image models, plus China Telecom Xing video, text and multimodal models. The authoritative list is what /v1/models returns; access follows contract and prepayment."],
-start_kick:["Quick start · 接入","Quick start"],start_h:["三步接上","Live in three steps"],
-s1h:["1 · 注册登录","1 · Register"],s1:["用邮箱注册，进入我的账户。","Register with your email and open your account."],
-s2h:["2 · 生成 Key","2 · Generate a key"],s2:["「我的账户」一键生成 API Key，最多 10 个。","Generate API keys in your account, up to 10."],
-s3h:["3 · 签约预付","3 · Contract and prepay"],s3:["企业年约，每月 $20,000 起，按月预付后开通额度。","Enterprise annual plan from US$20,000 per month, prepaid monthly; quota is activated after payment."],
-pricing_kick:["Pricing · 计价","Pricing"],pricing_h:["企业年约","Enterprise annual plan"],
-pricing_sub:["面向企业客户：每月 $20,000 起，签约一年，按月预付，额度所有 Key 共用；当月没用完的部分，下个月原路退回。合作洽谈请邮件 <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>。","For enterprise customers: from US$20,000 per month on a 12-month term, prepaid monthly, quota shared across all your keys; unused balance is refunded the following month. To talk, email <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>."],
-faq_h:["常见问题","FAQ"],
-q1:["需要中国手机号或实名吗？","Do I need a Chinese phone number or real-name verification?"],
-a1:["不需要。邮箱注册即可。","No. Email registration is enough."],
-q2:["能直接用 OpenAI 的 SDK 吗？","Can I use the OpenAI SDK directly?"],
-a2:["可以。把 base_url 设为 https://api.aaronalphax.com/v1，api_key 填「我的账户」里生成的 Key。","Yes. Set base_url to https://api.aaronalphax.com/v1 and api_key to a key generated in your account."],
-q3:["Key 丢了怎么办？","What if I lose a key?"],
-a3:["Key 只在生成时完整显示一次。丢了就在「我的账户」删掉旧的、生成新的。","A key is shown in full only once. Delete it in your account and generate a new one."],
-q4:["怎么联系？","How do I reach you?"],
-a4:["点右下角「技术支持」扫码加 WeChat，或邮件 hisoaaronc@gmail.com，中文或英文都可以。","Tap Support at the bottom right to add us on WeChat, or email hisoaaronc@gmail.com, in Chinese or English."],
-pay_kick:["Settlement · 结算方式","Settlement"],pay_h:["付款与结算","Payment and settlement"],
-pay_sub:["企业年约：每月 $20,000 起，合同期一年，按月预付，额度全部 API Key 共用；当月未用完的额度，于次月原路退回。到账后当天开通账号额度与 API Key。","Enterprise annual plan from US$20,000 per month, 12-month term, billed monthly in advance, quota shared across all API keys. Unused balance is refunded the following month. Accounts are activated the same day payment is received."],
-cny_h:["人民币","CNY"],cny:["WeChat 扫码付款，付款后点右下角「技术支持」发送付款截图，即时确认。","Pay by WeChat QR code, then send the payment screenshot via Support for confirmation."],
-usd_h:["美元 · USD","USD"],usd:["签约后出具美元账单（Invoice），企业电汇付款，收款账户信息随账单提供。联系 <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>。","A USD invoice is issued after signing and paid by company wire transfer; receiving account details are provided with the invoice. Contact <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a>."],
-usdt:["支持 USDT 结算，收款地址随合同提供。","USDT settlement supported; wallet address provided with the contract."],
-qr_label:["WeChat Pay QR code","WeChat Pay QR code"]
-};
-</script>
 <script src="/models.js"></script>
 <script src="/lang.js"></script>
 <script>
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let modelList=window.NP_MODELS;
-function renderModels(){document.getElementById("modelGrid").innerHTML=modelList.map(m=>`<div class="card"><h3>${E(m.id)}</h3><p>${E(window.lang()==="en"?m.en:m.zh)}</p></div>`).join("")}
-window.npLoadModels(list=>{modelList=list;renderModels()});
-document.addEventListener("langchange",renderModels);
+function renderModels(list){document.getElementById("modelGrid").innerHTML=list.map(m=>`<div class="card"><h3>${E(m.id)}</h3><p>${E(m.en||"")}</p></div>`).join("")}
+window.npLoadModels(renderModels);
 </script>
 </body></html>
