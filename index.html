@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en" data-lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wan 3.0 &amp; Chinese Video Model API — Nanhai Data Port</title>
 <!-- seo:start -->
 <meta name="description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and China Telecom Xing, for teams in Southeast Asia and Thailand. Access follows contract and prepayment.">
@@ -19,100 +19,269 @@
 <meta name="twitter:description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and China Telecom Xing, for teams in Southeast Asia and Thailand. Access follows contract and prepayment.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aaronalphax.com/#org", "name": "Nanhai Data Port", "alternateName": "Nanhai Data Port Token Exchange", "url": "https://aaronalphax.com/", "email": "hisoaaronc@gmail.com", "description": "API gateway giving overseas teams one OpenAI-compatible key for Chinese video and AI models, with English and Chinese technical support."}, {"@type": "WebSite", "@id": "https://aaronalphax.com/#site", "name": "Nanhai Data Port", "url": "https://aaronalphax.com/", "publisher": {"@id": "https://aaronalphax.com/#org"}, "inLanguage": "en"}, {"@type": "Service", "name": "Chinese Video and AI Model API Access", "provider": {"@id": "https://aaronalphax.com/#org"}, "serviceType": "AI model API gateway", "url": "https://aaronalphax.com/", "areaServed": [{"@type": "Place", "name": "Southeast Asia"}, {"@type": "Country", "name": "Thailand"}], "audience": {"@type": "BusinessAudience", "name": "Enterprise and product teams building with video and image generation"}, "description": "One OpenAI-compatible API key for Chinese models including Wan 3.0 video, Wan 2.7 image and China Telecom Xing video, text and multimodal models. No Chinese phone number or real-name verification is needed to register; model access follows contract and prepayment, and the authoritative model list is returned by the /v1/models endpoint."}]}</script>
 <!-- seo:end -->
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="/style.css">
+<style>
+:root{
+  --sea:#070b12; --sea2:#0b111b; --raise:#0e1622; --deep:#05080d;
+  --ink:#f0ece3; --muted:#93a1b3; --faint:#5d6b7d;
+  --line:rgba(240,236,227,.10); --warm:#e8b36a; --live:#7fc98f;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+
+body{background:var(--sea);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+section{padding:150px 0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:560;letter-spacing:-.025em;line-height:1.12;margin:22px 0 20px;max-width:18ch}
+.lede{color:var(--muted);max-width:56ch;font-size:18px}
+.mono{font-family:var(--mono)}
+/* nav */
+nav{position:absolute;inset:0 0 auto;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:36px;padding-top:30px;padding-bottom:30px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.brand .cn{font-family:var(--serif);font-weight:400;color:var(--muted);font-size:14px;letter-spacing:.35em}
+nav .links{margin-left:auto;display:flex;gap:32px;font-size:14px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:720px){nav .links a:not(:last-child){display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:170px 0 120px}
+.hero svg.sea{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:540;letter-spacing:-.032em;line-height:1.05;max-width:15ch;margin:28px 0 28px}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero p{color:var(--muted);font-size:19px;max-width:50ch}
+.actions{display:flex;align-items:center;gap:28px;margin-top:48px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#0a0f16;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px}
+.btn:hover{background:var(--warm)}
+.quiet{color:var(--muted);font-size:15px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.quiet:hover{color:var(--ink)}
+.route{stroke-dasharray:3 9;animation:sail 60s linear infinite}
+@keyframes sail{to{stroke-dashoffset:-720}}
+.beam{transform-origin:1130px 588px;animation:sweep 26s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.glow{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* film */
+.film{padding-top:40px}
+.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 120px rgba(232,179,106,.07)}
+.frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.caption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
+.caption b{color:var(--muted);font-weight:400}
+/* rows */
+.rows{margin-top:70px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding:42px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:20px;font-weight:560;letter-spacing:-.015em}
+.row p{color:var(--muted);max-width:52ch}
+@media(max-width:720px){.row{grid-template-columns:1fr;gap:10px}section{padding:100px 0}}
+/* code + ledger */
+.panel{background:var(--sea2);border:1px solid var(--line);border-radius:14px;padding:36px;margin-top:64px;overflow-x:auto}
+.panel pre{font-family:var(--mono);font-size:13.5px;line-height:2;color:var(--muted);white-space:pre}
+.panel .k{color:var(--ink)} .panel .w{color:var(--warm)} .panel .c{color:var(--faint)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;min-width:560px}
+th{font-weight:400;color:var(--faint);text-align:left;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;padding:0 16px 16px 0}
+td{padding:18px 16px 18px 0;border-top:1px solid var(--line);color:var(--muted)}
+td:first-child{color:var(--ink)}
+.status{font-family:var(--mono);font-size:12px}
+.live{color:var(--live)} .soon{color:var(--faint)}
+.models{margin-top:64px;border-top:1px solid var(--line)}
+.model{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.model .name{font-family:var(--mono);font-size:15px}
+.model .what{color:var(--muted);font-size:15px;flex:1;min-width:200px}
+/* serif band */
+.band{background:var(--deep);text-align:center;padding:190px 0}
+.band .dot{width:7px;height:7px;border-radius:50%;background:var(--warm);margin:0 auto 56px;box-shadow:0 0 34px 10px rgba(232,179,106,.35)}
+.band blockquote{font-family:var(--serif);font-size:clamp(26px,4vw,40px);line-height:1.4;font-weight:400;max-width:26ch;margin:0 auto;letter-spacing:-.01em}
+.band .who{margin-top:44px;color:var(--faint);font-size:14px;letter-spacing:.06em}
+/* price */
+.price{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;margin-top:20px}
+@media(max-width:800px){.price{grid-template-columns:1fr;gap:48px}}
+.amount{font-size:clamp(38px,5vw,58px);font-weight:540;letter-spacing:-.03em;line-height:1.05}
+.amount small{font-size:16px;color:var(--muted);letter-spacing:0;font-weight:400}
+.settle div{padding:26px 0;border-top:1px solid var(--line)}
+.settle h3{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--faint);font-weight:400;margin-bottom:8px}
+.settle p{color:var(--muted);font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:70px 0 60px;color:var(--faint);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}
+
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="m">N</span><span><span>Nanhai Data Port</span><small>Token Gateway</small></span></a>
-<span class="sp"></span>
-<a class="hide-m" href="#models" style="color:var(--mut)">Models</a>
-<a class="hide-m" href="/demo/" style="color:var(--mut)">Demo</a>
-<a class="hide-m" href="#start" style="color:var(--mut)">Quick start</a>
-<a class="hide-m" href="#pricing" style="color:var(--mut)">Pricing</a>
-<a class="hide-m" href="#pay" style="color:var(--mut)">Settlement</a>
-<a class="btn sm" href="/account/">Sign in / Register</a>
-</div></header>
-<main class="wrap">
-<div class="hero">
-<h1>One key.<br><em>Many Chinese models.</em></h1>
-<p class="lede">An OpenAI-compatible API. Register, generate an API key in your account, point base_url at us, and call. Usage and balance are visible in your account.</p>
-<div class="facts"><span><b>OpenAI-compatible</b>Just change base_url</span><span><b>Self-serve keys</b>Register and go</span><span><b>Enterprise annual plan</b>Prepaid monthly</span><span><b>EN / Chinese</b>Technical support</span></div>
+
+<nav><div class="wrap">
+  <a class="brand" href="/">Nanhai Data Port <span class="cn">南海数港</span></a>
+  <div class="links">
+    <a href="#film">Film</a><a href="#channel">Channel</a><a href="/demo/">Demo</a><a href="#pricing">Pricing</a><a href="/contract/">Contract</a>
+    <a href="/account/">Sign in / Register</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+<svg class="sea" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8b36a" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#e8b36a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beamg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8b36a" stop-opacity=".20"/>
+      <stop offset="100%" stop-color="#e8b36a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- depth contours, kept sparse -->
+  <g fill="none" stroke="#f0ece3" stroke-opacity=".05">
+    <path d="M-60 210 C 300 150, 620 260, 980 200 S 1400 150, 1520 190"/>
+    <path d="M-60 360 C 280 300, 640 420, 1000 350 S 1400 300, 1520 340"/>
+    <path d="M-60 540 C 260 480, 600 600, 960 530 S 1400 470, 1520 520"/>
+    <path d="M-60 720 C 300 660, 640 770, 1000 700 S 1400 650, 1520 690"/>
+  </g>
+  <g stroke="#f0ece3" stroke-opacity=".035">
+    <path d="M360 0 V900"/><path d="M720 0 V900"/><path d="M1080 0 V900"/>
+  </g>
+  <!-- one route, south -->
+  <path class="route" d="M150 120 C 560 70, 880 140, 985 310 C 1065 440, 1085 525, 1122 584"
+        fill="none" stroke="#e8b36a" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+  <circle cx="150" cy="120" r="3" fill="#f0ece3" opacity=".7"/>
+  <text x="150" y="96" fill="#5d6b7d" font-family="ui-monospace,monospace" font-size="11" letter-spacing="3">CHAOSHAN</text>
+  <!-- three ships, small and far -->
+  <g fill="#c9d2de" opacity=".75">
+    <g transform="translate(760 128) rotate(12)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
+    <g transform="translate(990 322) rotate(48) scale(.8)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
+    <g transform="translate(1072 492) rotate(38) scale(.65)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
+  </g>
+  <!-- lighthouse -->
+  <g class="beam"><path d="M1130 588 L860 540 L860 640 Z" fill="url(#beamg)" transform="rotate(180 995 588)"/></g>
+  <circle class="glow" cx="1130" cy="588" r="95" fill="url(#lamp)"/>
+  <g>
+    <path d="M1122 700 L1126 596 L1134 596 L1138 700 Z" fill="#1a2432"/>
+    <rect x="1123" y="580" width="14" height="14" fill="#232f40"/>
+    <circle cx="1130" cy="588" r="4.5" fill="#f3cd8d"/>
+    <path d="M1120 580 L1130 568 L1140 580 Z" fill="#1a2432"/>
+  </g>
+  <text x="1160" y="592" fill="#5d6b7d" font-family="ui-monospace,monospace" font-size="11" letter-spacing="3">SOUTHEAST ASIA</text>
+  <!-- quay, one dark silhouette -->
+  <path d="M0 900 L0 846 C 240 828, 420 852, 700 838 C 900 828, 1030 760, 1130 702 C 1220 760, 1330 800, 1440 812 L1440 900 Z" fill="#0a0f17"/>
+</svg>
+<div class="wrap">
+  <div class="label">Nanhai Data Port · Token Exchange</div>
+  <h1>China's AI models, delivered to Southeast Asia through <em>one accountable channel.</em></h1>
+  <p>One key. Chinese video models, support in Chinese and English, and a statement for every call.</p>
+  <div class="actions">
+    <a class="btn" href="#film">Watch the film</a>
+    <a class="quiet" href="#pricing">Contract and pricing</a>
+  </div>
 </div>
+</header>
 
-<section id="models">
-<div class="kick">Models</div>
-<h2>Alibaba Wan and China Telecom Xing</h2>
-<p class="sub">Alibaba Wan 3.0 video and 2.7 image models, plus China Telecom Xing video, text and multimodal models. The authoritative list is what /v1/models returns; access follows contract and prepayment.</p>
-<div class="grid" id="modelGrid"></div>
-</section>
+<section class="film" id="film"><div class="wrap reveal">
+  <div class="frame">
+    <video data-gateway-clip autoplay muted loop playsinline controls preload="metadata" aria-label="Real Wan 3.0 output generated through the Nanhai Data Port gateway"></video>
+  </div>
+  <div class="caption">
+    <span><b>wan3.0-video</b> · generated through the Nanhai gateway</span>
+    <span>4s · 720p · 20 Dec 2026 · not a mock-up</span>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="label">The problem</div>
+  <h2>The models are not the hard part.</h2>
+  <p class="lede">Getting to them from outside China is.</p>
+  <div class="rows">
+    <div class="row"><h3>Accounts you cannot open</h3>
+      <p>Chinese real-name verification, a Chinese phone number, payment in renminbi. For a team in Bangkok or Ho Chi Minh City, the door is closed before the first call.</p></div>
+    <div class="row"><h3>A harbour full of contracts</h3>
+      <p>Every model its own account, its own balance, its own invoice. Nobody to call when a job fails at midnight.</p></div>
+    <div class="row"><h3>Money you cannot trace</h3>
+      <p>Credits disappear into dashboards you do not control. Which model actually ran, and what it cost, should never be a guess.</p></div>
+  </div>
+</div></section>
+
+<section id="channel"><div class="wrap reveal">
+  <div class="label">One channel</div>
+  <h2>Sign. Prepay. Call.</h2>
+  <p class="lede">We hold the Chinese accounts, properly opened by a Chinese company. You hold one key, one contract, and one ledger. OpenAI-compatible, so your existing code changes by one line.</p>
+  <div class="panel"><pre><span class="c"># base_url</span>   <span class="k">https://api.aaronalphax.com/v1</span>
+
+<span class="w">POST</span>  <span class="k">/v1/videos</span>              <span class="c">model: wan3.0-video</span>
+<span class="w">GET</span>   <span class="k">/v1/videos/{id}</span>         <span class="c">poll until completed</span>
+<span class="w">GET</span>   <span class="k">/v1/videos/{id}/content</span> <span class="c">the finished film</span></pre></div>
+
+  <p style="margin-top:28px;color:var(--muted);font-size:15.5px">Register with your email — no Chinese phone number, no real-name verification — generate your keys in the console, and quota is activated after contract and payment. &nbsp;<a class="quiet" href="/account/">Open the console</a></p>
+
+  <div class="models">
+    <div class="model"><span class="name">wan3.0-video</span><span class="what">Video generation, 720p and 1080p</span><span class="status live">● Live</span></div>
+    <div class="model"><span class="name">wan3.0-video-prime</span><span class="what">Video generation, prime tier</span><span class="status soon">Onboarding</span></div>
+    <div class="model"><span class="name">wan2.7-image · pro</span><span class="what">Image generation</span><span class="status soon">Onboarding</span></div>
+    <div class="model"><span class="name">Xing · TeleChat</span><span class="what">China Telecom video, text and multimodal</span><span class="status soon">Onboarding</span></div>
+  </div>
+  <p style="margin-top:26px;color:var(--faint);font-size:14px">Status is stated as it is. A model is marked live only after it has run, end to end, through this gateway.</p>
+</div></section>
+
+<section id="ledger"><div class="wrap reveal">
+  <div class="label">The ledger</div>
+  <h2>The model you buy is the model that runs.</h2>
+  <p class="lede">No quiet substitutions. No credits skimmed in the dark. Every call lands on a statement you can read — this one is real, from the film above.</p>
+  <div class="panel">
+    <table>
+      <tr><th>Model</th><th>Job</th><th>Charged</th><th>Balance</th><th>Date</th></tr>
+      <tr><td>wan3.0-video</td><td>4s · 720p · 16:9 · completed</td><td>1 credit</td><td>3 → 2</td><td>20 Dec 2026</td></tr>
+    </table>
+  </div>
+  <p style="margin-top:26px"><a class="quiet" href="/statement/">See how statements work</a></p>
+</div></section>
+
+<section class="band" id="founder"><div class="wrap reveal">
+  <div class="dot"></div>
+  <div class="label" style="margin-bottom:36px">The founder</div>
+  <blockquote>For centuries, people from Chaoshan sailed south with cargo and craft. My generation sails south with AI.</blockquote>
+  <div class="who" style="color:var(--ink);font-size:16px;letter-spacing:.04em">Miss Aaron Huang</div>
+  <div class="who" style="margin-top:8px">FOUNDER, NANHAI DATA PORT</div>
+  <p style="color:var(--muted);max-width:62ch;margin:44px auto 0;font-size:16.5px;text-align:left">Miss Huang is a Chaoshan native building the channel she could not find: one accountable route from China's AI models to the teams of Southeast Asia. Trained in law at Peking University, she spent seven years in provincial maritime administration before moving into technology — a career spent where rules, ports and trade meet. That is the discipline behind this harbour: contracts that say what they mean, accounts opened properly, and a ledger that can be checked line by line.</p>
+  <p style="color:var(--muted);max-width:62ch;margin:22px auto 0;font-size:16.5px;text-align:left">She works in Chinese and English, tells the story of this trade herself, and answers for the channel personally. When you sign with Nanhai Data Port, you know exactly who is standing on the quay.</p>
+</div></section>
+
+<section id="pricing"><div class="wrap reveal">
+  <div class="label">Pricing and contract</div>
+  <div class="price" style="margin-top:40px">
+    <div>
+      <div class="amount">US$20,000 <small>/ month, from</small></div>
+      <p class="lede" style="margin-top:24px">Enterprise annual plan, twelve-month term, prepaid monthly. Quota is shared across all your keys; unused balance is refunded the following month. Quota is activated once payment is received.</p>
+      <div class="actions">
+        <a class="btn" href="/contract/">Generate the contract</a>
+        <a class="quiet" href="mailto:hisoaaronc@gmail.com">Talk to us first</a>
+      </div>
+    </div>
+    <div class="settle">
+      <div><h3>CNY · WECHAT PAY</h3>
+        <p>CNY-denominated invoices may be settled via WeChat Pay using the QR code below. Please quote the invoice number or your registered email in the payment note, then send the payment receipt to <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> for reconciliation. Credit is applied once receipt of funds is confirmed.</p>
+        <img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" width="200" style="max-width:100%;border-radius:12px;margin-top:18px;display:block;background:#fff"></div>
+      <div><h3>USD · CORPORATE WIRE</h3>
+        <p>Our USD corporate account is currently completing onboarding and compliance review. USD settlement by corporate wire transfer will be available upon activation, with verified beneficiary details provided only on the signed invoice. Please do not remit USD before an invoice bearing those details has been issued.</p></div>
+      <div><h3>RECONCILIATION</h3>
+        <p>Every payment is matched to a signed contract or invoice and recorded on your <a href="/statement/">account statement</a>. Payment details are never changed by chat or social media; if details ever change, we reissue the invoice.</p></div>
+      <div><h3>SUPPORT</h3>
+        <p>Chinese and English, from the people who run the channel — not a ticket queue.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Nanhai Data Port <span style="letter-spacing:.3em">南海数港</span><br>12000 Southwest 49th Avenue</div>
+  <div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a><br>
+  <a href="/demo/">Demo</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="/account/">Console</a><br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
+  <div class="mono" style="font-size:12px">© 2026 · the route ends in harbour</div>
+</div></footer>
 
 
-<section id="output">
-<div class="kick">Live output</div>
-<h2>Real Wan 3.0 output, through our gateway</h2>
-<p class="sub">Rendered end to end via api.aaronalphax.com — account, key, POST /v1/videos, 720p. Not a stock clip, not a mockup.</p>
-<video controls playsinline preload="metadata" data-gateway-clip style="width:100%;max-width:854px;border-radius:12px;margin-top:16px"></video>
-<p class="sub" style="margin-top:10px">wan3.0-video · text to video · 720p · <a href="/demo/">More on the demo page</a></p>
-</section>
-
-<section id="start">
-<div class="kick">Quick start</div>
-<h2>Live in three steps</h2>
-<div class="grid">
-<div class="card"><h3>1 · Register</h3><p>Register with your email and open your account.</p></div>
-<div class="card"><h3>2 · Generate a key</h3><p>Generate API keys in your account, up to 10.</p></div>
-<div class="card"><h3>3 · Contract and prepay</h3><p>Enterprise annual plan from US$20,000 per month, prepaid monthly; quota is activated after payment.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/">Generate contract online</a></p></div>
-</div>
-<pre>curl https://api.aaronalphax.com/v1/videos \
-  -H "Authorization: Bearer YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"wan3.0-video","prompt":"A lighthouse at dusk, ships on a calm sea","duration":4,"resolution":"720p","aspect_ratio":"16:9"}'
-
-# then poll until completed, and download the clip
-curl https://api.aaronalphax.com/v1/videos/JOB_ID -H "Authorization: Bearer YOUR_API_KEY"</pre>
-<p class="sub" style="margin-top:12px">Base URL: <code>https://api.aaronalphax.com/v1</code></p>
-</section>
-
-<section id="pricing">
-<div class="kick">Pricing</div>
-<h2>Enterprise annual plan</h2>
-<p class="sub">For enterprise customers: from US$20,000 per month on a 12-month term, prepaid monthly, quota shared across all your keys; unused balance is refunded the following month. To talk, email <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p>
-</section>
-
-<section class="faq" id="faq">
-<div class="kick">FAQ</div>
-<h2>FAQ</h2>
-<details><summary>Do I need a Chinese phone number or real-name verification?</summary><p>No. Email registration is enough.</p></details>
-<details><summary>Can I use the OpenAI SDK directly?</summary><p>Yes. Set base_url to https://api.aaronalphax.com/v1 and api_key to a key generated in your account.</p></details>
-<details><summary>What if I lose a key?</summary><p>A key is shown in full only once. Delete it in your account and generate a new one.</p></details>
-<details><summary>How do I reach you?</summary><p>Tap Support at the bottom right to add us on WeChat, or email hisoaaronc@gmail.com, in Chinese or English.</p></details>
-</section>
-
-<section id="pay">
-<div class="kick">Settlement</div>
-<h2>Payment and settlement</h2>
-<p class="sub">Enterprise annual plan from US$20,000 per month, 12-month term, billed monthly in advance, quota shared across all API keys. Unused balance is refunded the following month. Accounts are activated the same day payment is received.</p>
-<div class="grid">
-<div class="card"><h3>CNY · WeChat Pay</h3><p>CNY-denominated invoices may be settled via WeChat Pay using the QR code below. Please quote the invoice number or your registered email in the payment note, then send the payment receipt to <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> for reconciliation. Credit is applied once receipt of funds is confirmed.</p></div>
-<div class="card"><h3>USD · Corporate wire</h3><p>Our USD corporate account is currently completing onboarding and compliance review. USD settlement by corporate wire transfer will be available upon activation, with verified beneficiary details provided only on the signed invoice. Please do not remit USD before an invoice bearing those details has been issued.</p></div>
-<div class="card"><h3>Reconciliation</h3><p>Every payment is matched to a signed contract or invoice and recorded on your account statement. Payment details are never changed by chat or social media; if details ever change, we reissue the invoice.</p></div>
-</div>
-<div class="row" style="margin-top:20px"><a class="btn gold" href="/contract/">Fill in, generate and sign the contract online</a></div>
-<p class="sub" style="margin-top:18px"><b>WeChat Pay QR code</b></p>
-<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" style="width:240px;max-width:100%;border-radius:12px;margin-top:8px;display:block;background:#fff">
-</section>
-</main>
-
-<footer><div class="wrap">© 2026 Nanhai Data Port · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/contract/">Contract</a></div></footer>
-
-<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#c9a24a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)">Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#0e1d38;color:#edf3fc;border:1px solid #1e3357;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b>Technical support</b><p style="font-size:13px;margin:8px 0">WeChat: scan to add us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px;background:#fff;border-radius:8px"><p style="font-size:12px;margin-top:8px"><span>No WeChat: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#9db1cf;cursor:pointer">Close</button></div></div></div>
-
-<script src="/models.js"></script>
-<script src="/lang.js"></script>
-<script>
-const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function renderModels(list){document.getElementById("modelGrid").innerHTML=list.map(m=>`<div class="card"><h3>${E(m.id)}</h3><p>${E(m.en||"")}</p></div>`).join("")}
-window.npLoadModels(renderModels);
-</script>
-<script src="/demo/wan3-gateway.js"></script></body></html>
+<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:1px solid rgba(240,236,227,.18);background:#0e1622;color:#f0ece3;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.4);cursor:pointer">Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);align-items:center;justify-content:center"><div style="background:#0b111b;color:#f0ece3;border:1px solid rgba(240,236,227,.12);border-radius:16px;padding:22px;max-width:300px;text-align:center"><b>Technical support</b><p style="font-size:13px;margin:8px 0;color:#93a1b3">WeChat: scan to add us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px;background:#fff;border-radius:8px"><p style="font-size:12px;margin-top:8px"><span>No WeChat: </span><a href="mailto:hisoaaronc@gmail.com" style="color:#e8b36a">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#93a1b3;cursor:pointer">Close</button></div></div></div>
+<script src="/demo/wan3-gateway.js"></script>
+</body>
+</html>
