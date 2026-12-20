@@ -47,6 +47,15 @@
 <div class="grid" id="modelGrid"></div>
 </section>
 
+
+<section id="output">
+<div class="kick">Live output</div>
+<h2>Real Wan 3.0 output, through our gateway</h2>
+<p class="sub">Rendered end to end via api.aaronalphax.com — account, key, POST /v1/videos, 720p. Not a stock clip, not a mockup.</p>
+<video controls playsinline preload="metadata" data-gateway-clip style="width:100%;max-width:854px;border-radius:12px;margin-top:16px"></video>
+<p class="sub" style="margin-top:10px">wan3.0-video · text to video · 720p · <a href="/demo/">More on the demo page</a></p>
+</section>
+
 <section id="start">
 <div class="kick">Quick start</div>
 <h2>Live in three steps</h2>
@@ -55,10 +64,13 @@
 <div class="card"><h3>2 · Generate a key</h3><p>Generate API keys in your account, up to 10.</p></div>
 <div class="card"><h3>3 · Contract and prepay</h3><p>Enterprise annual plan from US$20,000 per month, prepaid monthly; quota is activated after payment.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/">Generate contract online</a></p></div>
 </div>
-<pre>curl https://api.aaronalphax.com/v1/chat/completions \
+<pre>curl https://api.aaronalphax.com/v1/videos \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"TeleChat3-438B-A24B","messages":[{"role":"user","content":"Hello"}]}'</pre>
+  -d '{"model":"wan3.0-video","prompt":"A lighthouse at dusk, ships on a calm sea","duration":4,"resolution":"720p","aspect_ratio":"16:9"}'
+
+# then poll until completed, and download the clip
+curl https://api.aaronalphax.com/v1/videos/JOB_ID -H "Authorization: Bearer YOUR_API_KEY"</pre>
 <p class="sub" style="margin-top:12px">Base URL: <code>https://api.aaronalphax.com/v1</code></p>
 </section>
 
@@ -82,9 +94,9 @@
 <h2>Payment and settlement</h2>
 <p class="sub">Enterprise annual plan from US$20,000 per month, 12-month term, billed monthly in advance, quota shared across all API keys. Unused balance is refunded the following month. Accounts are activated the same day payment is received.</p>
 <div class="grid">
-<div class="card"><h3>CNY</h3><p>Pay by WeChat QR code, then send the payment screenshot via Support for confirmation.</p></div>
-<div class="card"><h3>USD</h3><p>A USD invoice is issued after signing and paid by company wire transfer; receiving account details are provided with the invoice. Contact <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p></div>
-<div class="card"><h3>USDT</h3><p>USDT settlement supported; wallet address provided with the contract.</p></div>
+<div class="card"><h3>CNY · WeChat Pay</h3><p>CNY-denominated invoices may be settled via WeChat Pay using the QR code below. Please quote the invoice number or your registered email in the payment note, then send the payment receipt to <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> for reconciliation. Credit is applied once receipt of funds is confirmed.</p></div>
+<div class="card"><h3>USD · Corporate wire</h3><p>Our USD corporate account is currently completing onboarding and compliance review. USD settlement by corporate wire transfer will be available upon activation, with verified beneficiary details provided only on the signed invoice. Please do not remit USD before an invoice bearing those details has been issued.</p></div>
+<div class="card"><h3>Reconciliation</h3><p>Every payment is matched to a signed contract or invoice and recorded on your account statement. Payment details are never changed by chat or social media; if details ever change, we reissue the invoice.</p></div>
 </div>
 <div class="row" style="margin-top:20px"><a class="btn gold" href="/contract/">Fill in, generate and sign the contract online</a></div>
 <p class="sub" style="margin-top:18px"><b>WeChat Pay QR code</b></p>
@@ -103,4 +115,4 @@ const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 function renderModels(list){document.getElementById("modelGrid").innerHTML=list.map(m=>`<div class="card"><h3>${E(m.id)}</h3><p>${E(m.en||"")}</p></div>`).join("")}
 window.npLoadModels(renderModels);
 </script>
-</body></html>
+<script src="/demo/wan3-gateway.js"></script></body></html>
