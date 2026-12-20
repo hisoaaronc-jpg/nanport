@@ -5,14 +5,14 @@
 // English only. The legacy "zh" field name is kept (with an English value)
 // so older render code that reads m.zh does not break.
 window.NP_MODELS = [
-  { id: "wan3.0-video", zh: "Alibaba Wan 3.0 video model", en: "Alibaba Wan 3.0 video model" },
-  { id: "wan3.0-video-prime", zh: "Alibaba Wan 3.0 video model, Prime", en: "Alibaba Wan 3.0 video model, Prime" },
-  { id: "wan2.7-image-pro", zh: "Alibaba Wan 2.7 image model, Pro", en: "Alibaba Wan 2.7 image model, Pro" },
-  { id: "wan2.7-image", zh: "Alibaba Wan 2.7 image model", en: "Alibaba Wan 2.7 image model" },
-  { id: "Xing-Video2.0", zh: "China Telecom Xing video model", en: "China Telecom Xing video model" },
-  { id: "Xing4.1-Preview", zh: "China Telecom Xing model, Preview", en: "China Telecom Xing model, Preview" },
-  { id: "TeleChat3-438B-A24B", zh: "China Telecom TeleChat3 text chat model", en: "China Telecom TeleChat3 text chat model" },
-  { id: "Xing-VL2.0", zh: "China Telecom Xing multimodal model", en: "China Telecom Xing multimodal model" }
+  { id: "wan3.0-video", zh: "Wan 3.0 video model", en: "Wan 3.0 video model" },
+  { id: "wan3.0-video-prime", zh: "Wan 3.0 video model, Prime", en: "Wan 3.0 video model, Prime" },
+  { id: "wan2.7-image-pro", zh: "Wan 2.7 image model, Pro", en: "Wan 2.7 image model, Pro" },
+  { id: "wan2.7-image", zh: "Wan 2.7 image model", en: "Wan 2.7 image model" },
+  { id: "Xing-Video2.0", zh: "Xing video model", en: "Xing video model" },
+  { id: "Xing4.1-Preview", zh: "Xing model, Preview", en: "Xing model, Preview" },
+  { id: "TeleChat3-438B-A24B", zh: "TeleChat3 text chat model", en: "TeleChat3 text chat model" },
+  { id: "Xing-VL2.0", zh: "Xing multimodal model", en: "Xing multimodal model" }
 ];
 // Calls render(list) now with the static list, and again only if the API
 // returns a non-empty list (known descriptions are kept by ID).
