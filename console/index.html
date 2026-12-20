@@ -11,6 +11,7 @@
 <a class="brand" href="/"><span class="m">港</span><span><span data-i="brand">南海数港</span><small data-i="account_sub">我的账户 · Account</small></span></a>
 <span class="sp"></span>
 <span id="who" class="hide-m" style="color:var(--mut);font-size:14px"></span>
+<a href="/statement/" style="color:var(--gold);font-weight:700;font-size:14px" data-i="statement_link">对账单</a>
 <a href="/contract/" style="color:var(--gold);font-weight:700;font-size:14px" data-i="contract">合同签约</a>
 <button class="lang" id="langBtn" type="button">EN</button>
 <button class="btn ghost sm" id="logout" style="display:none" data-i="logout">退出</button>
@@ -35,6 +36,7 @@
 <div class="stat"><span>API Key</span><b id="kcount">–</b></div>
 </div>
 <p class="sub" id="topupNote" style="margin-top:14px"></p>
+<p style="margin-top:12px"><a class="btn ghost sm" href="/statement/" data-i="statement_link">对账单</a></p>
 <div class="card" style="margin-top:18px"><h3 data-i="contract_h">企业合同</h3><p data-i="contract_sub">填企业资料与补充约定，在线生成中英文协议，手写签署后发回确认。</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">在线生成合同</a></p></div>
 <section style="border:0;padding-top:24px" id="topup">
 <h2 data-i="topup">充值</h2>
@@ -73,6 +75,7 @@
 
 <script>
 window.I18N={
+statement_link:["对账单","Statement"],
 contract_h:["企业合同","Enterprise contract"],contract_sub:["填企业资料与补充约定，在线生成中英文协议，手写签署后发回确认。","Enter your company details and any special terms to generate the Chinese or English agreement online, sign by hand and send it back for confirmation."],cta_contract:["在线生成合同","Generate contract online"],
 _title:["南海数港 · 我的账户","My account · Nanhai Data Port"],
 account_sub:["我的账户 · Account","Account · 南海数港"],
