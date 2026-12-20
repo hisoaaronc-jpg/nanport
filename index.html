@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wan 3.0 &amp; Chinese Video Model API — Nanhai Data Port">
 <meta name="twitter:description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and China Telecom Xing, for teams in Southeast Asia and Thailand. Access follows contract and prepayment.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aaronalphax.com/#org", "name": "Nanhai Data Port", "alternateName": "Nanhai Data Port Token Exchange", "url": "https://aaronalphax.com/", "email": "hisoaaronc@gmail.com", "description": "API gateway giving overseas teams one OpenAI-compatible key for Chinese video and AI models, with English and Chinese technical support."}, {"@type": "WebSite", "@id": "https://aaronalphax.com/#site", "name": "Nanhai Data Port", "url": "https://aaronalphax.com/", "publisher": {"@id": "https://aaronalphax.com/#org"}, "inLanguage": "en"}, {"@type": "Service", "name": "Chinese Video and AI Model API Access", "provider": {"@id": "https://aaronalphax.com/#org"}, "serviceType": "AI model API gateway", "url": "https://aaronalphax.com/", "areaServed": [{"@type": "Place", "name": "Southeast Asia"}, {"@type": "Country", "name": "Thailand"}], "audience": {"@type": "BusinessAudience", "name": "Enterprise and product teams building with video and image generation"}, "description": "One OpenAI-compatible API key for Chinese models including Wan 3.0 video, Wan 2.7 image and China Telecom Xing video, text and multimodal models. No Chinese phone number or real-name verification is needed to register; model access follows contract and prepayment, and the authoritative model list is returned by the /v1/models endpoint."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aaronalphax.com/#org", "name": "Nanhai Data Port", "alternateName": "Nanhai Data Port Token Exchange", "url": "https://aaronalphax.com/", "email": "hisoaaronc@gmail.com", "description": "API gateway giving overseas teams one OpenAI-compatible key for Chinese video and AI models."}, {"@type": "WebSite", "@id": "https://aaronalphax.com/#site", "name": "Nanhai Data Port", "url": "https://aaronalphax.com/", "publisher": {"@id": "https://aaronalphax.com/#org"}, "inLanguage": "en"}, {"@type": "Service", "name": "Chinese Video and AI Model API Access", "provider": {"@id": "https://aaronalphax.com/#org"}, "serviceType": "AI model API gateway", "url": "https://aaronalphax.com/", "areaServed": [{"@type": "Place", "name": "Southeast Asia"}, {"@type": "Country", "name": "Thailand"}], "audience": {"@type": "BusinessAudience", "name": "Enterprise and product teams building with video and image generation"}, "description": "One OpenAI-compatible API key for Chinese models including Wan 3.0 video, Wan 2.7 image and China Telecom Xing video, text and multimodal models. No Chinese phone number or real-name verification is needed to register; model access follows contract and prepayment, and the authoritative model list is returned by the /v1/models endpoint."}]}</script>
 <!-- seo:end -->
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
@@ -44,7 +44,6 @@ h2{font-size:clamp(30px,4.4vw,46px);font-weight:560;letter-spacing:-.025em;line-
 nav{position:absolute;inset:0 0 auto;z-index:5}
 nav .wrap{display:flex;align-items:center;gap:36px;padding-top:30px;padding-bottom:30px}
 .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
-.brand .cn{font-family:var(--serif);font-weight:400;color:var(--muted);font-size:14px;letter-spacing:.35em}
 nav .links{margin-left:auto;display:flex;gap:32px;font-size:14px;color:var(--muted)}
 nav .links a{text-decoration:none}
 nav .links a:hover{color:var(--ink)}
@@ -99,6 +98,21 @@ td:first-child{color:var(--ink)}
 .band .dot{width:7px;height:7px;border-radius:50%;background:var(--warm);margin:0 auto 56px;box-shadow:0 0 34px 10px rgba(232,179,106,.35)}
 .band blockquote{font-family:var(--serif);font-size:clamp(26px,4vw,40px);line-height:1.4;font-weight:400;max-width:26ch;margin:0 auto;letter-spacing:-.01em}
 .band .who{margin-top:44px;color:var(--faint);font-size:14px;letter-spacing:.06em}
+
+/* founder */
+.band .stem{width:1px;height:72px;margin:0 auto 0;background:linear-gradient(var(--warm),transparent);opacity:.55}
+.band .name{font-family:var(--serif);font-size:24px;letter-spacing:.02em;margin-top:52px}
+.band .role{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--faint);margin-top:12px;text-transform:uppercase}
+.band .rule{width:56px;height:1px;background:var(--warm);opacity:.6;margin:52px auto}
+.band .bio{color:var(--muted);max-width:58ch;margin:0 auto;font-size:17px;line-height:1.85;text-align:center}
+.band .bio b{color:var(--ink);font-weight:500}
+/* principles */
+.principles .rows{margin-top:80px}
+.prow{display:grid;grid-template-columns:72px 1fr 1.35fr;gap:40px;padding:38px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prow .no{font-family:var(--mono);font-size:12px;color:var(--warm);letter-spacing:.18em;opacity:.85}
+.prow h3{font-size:20px;font-weight:560;letter-spacing:-.015em}
+.prow p{color:var(--muted);max-width:50ch}
+@media(max-width:720px){.prow{grid-template-columns:44px 1fr;gap:8px 16px}.prow p{grid-column:2}}
 /* price */
 .price{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;margin-top:20px}
 @media(max-width:800px){.price{grid-template-columns:1fr;gap:48px}}
@@ -116,7 +130,7 @@ footer a{color:var(--muted);text-decoration:none}
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="/">Nanhai Data Port <span class="cn">南海数港</span></a>
+  <a class="brand" href="/">Nanhai Data Port</a>
   <div class="links">
     <a href="#film">Film</a><a href="#channel">Channel</a><a href="/demo/">Demo</a><a href="#pricing">Pricing</a><a href="/contract/">Contract</a>
     <a href="/account/">Sign in / Register</a>
@@ -172,7 +186,7 @@ footer a{color:var(--muted);text-decoration:none}
 <div class="wrap">
   <div class="label">Nanhai Data Port · Token Exchange</div>
   <h1>China's AI models, delivered to Southeast Asia through <em>one accountable channel.</em></h1>
-  <p>One key. Chinese video models, support in Chinese and English, and a statement for every call.</p>
+  <p>One key. China's video models. A statement for every call.</p>
   <div class="actions">
     <a class="btn" href="#film">Watch the film</a>
     <a class="quiet" href="#pricing">Contract and pricing</a>
@@ -190,31 +204,18 @@ footer a{color:var(--muted);text-decoration:none}
   </div>
 </div></section>
 
-<section><div class="wrap reveal">
-  <div class="label">The problem</div>
-  <h2>The models are not the hard part.</h2>
-  <p class="lede">Getting to them from outside China is.</p>
-  <div class="rows">
-    <div class="row"><h3>Accounts you cannot open</h3>
-      <p>Chinese real-name verification, a Chinese phone number, payment in renminbi. For a team in Bangkok or Ho Chi Minh City, the door is closed before the first call.</p></div>
-    <div class="row"><h3>A harbour full of contracts</h3>
-      <p>Every model its own account, its own balance, its own invoice. Nobody to call when a job fails at midnight.</p></div>
-    <div class="row"><h3>Money you cannot trace</h3>
-      <p>Credits disappear into dashboards you do not control. Which model actually ran, and what it cost, should never be a guess.</p></div>
-  </div>
-</div></section>
 
 <section id="channel"><div class="wrap reveal">
   <div class="label">One channel</div>
   <h2>Sign. Prepay. Call.</h2>
-  <p class="lede">We hold the Chinese accounts, properly opened by a Chinese company. You hold one key, one contract, and one ledger. OpenAI-compatible, so your existing code changes by one line.</p>
+  <p class="lede">We hold the Chinese accounts, properly opened. You hold one key, one contract, one ledger. OpenAI-compatible.</p>
   <div class="panel"><pre><span class="c"># base_url</span>   <span class="k">https://api.aaronalphax.com/v1</span>
 
 <span class="w">POST</span>  <span class="k">/v1/videos</span>              <span class="c">model: wan3.0-video</span>
 <span class="w">GET</span>   <span class="k">/v1/videos/{id}</span>         <span class="c">poll until completed</span>
 <span class="w">GET</span>   <span class="k">/v1/videos/{id}/content</span> <span class="c">the finished film</span></pre></div>
 
-  <p style="margin-top:28px;color:var(--muted);font-size:15.5px">Register with your email — no Chinese phone number, no real-name verification — generate your keys in the console, and quota is activated after contract and payment. &nbsp;<a class="quiet" href="/account/">Open the console</a></p>
+  <p style="margin-top:28px"><a class="quiet" href="/account/">Open the console</a></p>
 
   <div class="models">
     <div class="model"><span class="name">wan3.0-video</span><span class="what">Video generation, 720p and 1080p</span><span class="status live">● Live</span></div>
@@ -222,13 +223,13 @@ footer a{color:var(--muted);text-decoration:none}
     <div class="model"><span class="name">wan2.7-image · pro</span><span class="what">Image generation</span><span class="status soon">Onboarding</span></div>
     <div class="model"><span class="name">Xing · TeleChat</span><span class="what">China Telecom video, text and multimodal</span><span class="status soon">Onboarding</span></div>
   </div>
-  <p style="margin-top:26px;color:var(--faint);font-size:14px">Status is stated as it is. A model is marked live only after it has run, end to end, through this gateway.</p>
+  <p style="margin-top:26px;color:var(--faint);font-size:14px">Live means run end to end through this gateway. Nothing else is marked live.</p>
 </div></section>
 
 <section id="ledger"><div class="wrap reveal">
   <div class="label">The ledger</div>
   <h2>The model you buy is the model that runs.</h2>
-  <p class="lede">No quiet substitutions. No credits skimmed in the dark. Every call lands on a statement you can read — this one is real, from the film above.</p>
+  <p class="lede">No substitutions. No skimmed credits. This statement is real — it is the film above.</p>
   <div class="panel">
     <table>
       <tr><th>Model</th><th>Job</th><th>Charged</th><th>Balance</th><th>Date</th></tr>
@@ -240,29 +241,29 @@ footer a{color:var(--muted);text-decoration:none}
 
 <section class="band" id="founder"><div class="wrap reveal">
   <div class="dot"></div>
-  <div class="label" style="margin-bottom:36px">The founder</div>
+  <div class="label" style="margin-bottom:40px">The founder</div>
   <blockquote>For centuries, people from Chaoshan sailed south with cargo and craft. My generation sails south with AI.</blockquote>
-  <div class="who" style="color:var(--ink);font-size:16px;letter-spacing:.04em">Miss Aaron Huang</div>
-  <div class="who" style="margin-top:8px">FOUNDER, NANHAI DATA PORT</div>
-  <p style="color:var(--muted);max-width:62ch;margin:44px auto 0;font-size:16.5px;text-align:left">Miss Huang is a Chaoshan native building the channel she could not find: one accountable route from China's AI models to the teams of Southeast Asia. Trained in law at Peking University, she spent seven years in provincial maritime administration before moving into technology — a career spent where rules, ports and trade meet. That is the discipline behind this harbour: contracts that say what they mean, accounts opened properly, and a ledger that can be checked line by line.</p>
-  <p style="color:var(--muted);max-width:62ch;margin:22px auto 0;font-size:16.5px;text-align:left">She works in Chinese and English, tells the story of this trade herself, and answers for the channel personally. When you sign with Nanhai Data Port, you know exactly who is standing on the quay.</p>
+  <div class="stem" style="margin-top:56px"></div>
+  <div class="name">Miss Aaron Huang</div>
+  <div class="role">Founder · Nanhai Data Port</div>
+  <div class="rule"></div>
+  <p class="bio">A Chaoshan native. Trained in law at <b>Peking University</b>, seven years in provincial maritime administration, then technology — a career spent where <b>rules, ports and trade</b> meet. She built the channel she could not find, and she answers for it personally. When you sign, you know exactly who is standing on the quay.</p>
 </div></section>
 
-<section id="principles"><div class="wrap reveal">
+<section class="principles" id="principles"><div class="wrap reveal">
   <div class="label">How we work</div>
   <h2>A port is a promise kept on schedule.</h2>
-  <p class="lede">Channels are not built in a campaign. They are built the way trade routes were: one crossing at a time, in the open, under our own name.</p>
   <div class="rows">
-    <div class="row"><h3>The product earns the traffic</h3>
-      <p>Attention that comes for a person leaves with the person. We would rather a client stay because the film rendered, the ledger reconciled, and the channel answered at midnight.</p></div>
-    <div class="row"><h3>Status, stated as it is</h3>
-      <p>Live means run end to end through this gateway. Onboarding means not yet. We do not borrow credibility from models we cannot deliver, or from names that are not ours.</p></div>
-    <div class="row"><h3>Spoken in your language</h3>
-      <p>Crossing a border is translation before it is technology. Contracts, statements and support are written to be understood in Bangkok as clearly as in Guangzhou.</p></div>
-    <div class="row"><h3>Boundaries in writing</h3>
-      <p>What we will do, what we will not do, and where the money goes — agreed before the first call, not explained after the first dispute. Discipline is a form of respect.</p></div>
-    <div class="row"><h3>The long route</h3>
-      <p>No grey accounts, no silent substitutions, no shortcuts that close the harbour later. We are building a house that intends to be here for the next crossing, and the one after that.</p></div>
+    <div class="prow"><span class="no">01</span><h3>The product earns the traffic</h3>
+      <p>Clients stay because the film rendered and the ledger reconciled. Nothing else holds.</p></div>
+    <div class="prow"><span class="no">02</span><h3>Status, stated as it is</h3>
+      <p>Live means delivered. Onboarding means not yet. We borrow no one else's name.</p></div>
+    <div class="prow"><span class="no">03</span><h3>Nothing lost at the border</h3>
+      <p>Contracts and statements that read as clearly in Bangkok as in Guangzhou.</p></div>
+    <div class="prow"><span class="no">04</span><h3>Boundaries in writing</h3>
+      <p>Agreed before the first call, not explained after the first dispute.</p></div>
+    <div class="prow"><span class="no">05</span><h3>The long route</h3>
+      <p>No grey accounts, no silent substitutions. A house built for the next crossing.</p></div>
   </div>
 </div></section>
 
@@ -270,8 +271,8 @@ footer a{color:var(--muted);text-decoration:none}
   <div class="label">Pricing and contract</div>
   <div class="price" style="margin-top:40px">
     <div>
-      <div class="amount">US$20,000 <small>/ month, from</small></div>
-      <p class="lede" style="margin-top:24px">Enterprise annual plan, twelve-month term, prepaid monthly. Quota is shared across all your keys; unused balance is refunded the following month. Quota is activated once payment is received.</p>
+      <div class="amount">US$30,000 <small>/ month, minimum</small></div>
+      <p class="lede" style="margin-top:24px">Enterprise engagement on a one-year agreement, prepaid monthly. Quota is shared across all your keys and activated once payment is received. Any unused balance is reconciled and returned via the original payment route the following month.</p>
       <div class="actions">
         <a class="btn" href="/contract/">Generate the contract</a>
         <a class="quiet" href="mailto:hisoaaronc@gmail.com">Talk to us first</a>
@@ -279,20 +280,18 @@ footer a{color:var(--muted);text-decoration:none}
     </div>
     <div class="settle">
       <div><h3>CNY · WECHAT PAY</h3>
-        <p>CNY-denominated invoices may be settled via WeChat Pay using the QR code below. Please quote the invoice number or your registered email in the payment note, then send the payment receipt to <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> for reconciliation. Credit is applied once receipt of funds is confirmed.</p>
+        <p>Quote the invoice number or your registered email in the payment note, and send the receipt to <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>. Credit is applied once funds are confirmed.</p>
         <img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" width="200" style="max-width:100%;border-radius:12px;margin-top:18px;display:block;background:#fff"></div>
       <div><h3>USD · CORPORATE WIRE</h3>
-        <p>Our USD corporate account is currently completing onboarding and compliance review. USD settlement by corporate wire transfer will be available upon activation, with verified beneficiary details provided only on the signed invoice. Please do not remit USD before an invoice bearing those details has been issued.</p></div>
+        <p>Our USD corporate account is completing onboarding and compliance review. Upon activation, verified beneficiary details are provided only on the signed invoice. Do not remit before that invoice is issued.</p></div>
       <div><h3>RECONCILIATION</h3>
-        <p>Every payment is matched to a signed contract or invoice and recorded on your <a href="/statement/">account statement</a>. Payment details are never changed by chat or social media; if details ever change, we reissue the invoice.</p></div>
-      <div><h3>SUPPORT</h3>
-        <p>Chinese and English, from the people who run the channel — not a ticket queue.</p></div>
+        <p>Every payment is matched to a contract or invoice on your <a href="/statement/">statement</a>. Payment details never change by chat; we reissue the invoice.</p></div>
     </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <div>Nanhai Data Port <span style="letter-spacing:.3em">南海数港</span><br>12000 Southwest 49th Avenue</div>
+  <div>Nanhai Data Port<br>12000 Southwest 49th Avenue</div>
   <div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a><br>
   <a href="/demo/">Demo</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="/account/">Console</a><br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
   <div class="mono" style="font-size:12px">© 2026 · the route ends in harbour</div>
