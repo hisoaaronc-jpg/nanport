@@ -117,6 +117,9 @@ td:first-child{color:var(--ink)}
 .prow h3{font-size:20px;font-weight:560;letter-spacing:-.015em}
 .prow p{color:var(--muted);max-width:50ch}
 @media(max-width:720px){.prow{grid-template-columns:44px 1fr;gap:8px 16px}.prow p{grid-column:2}}
+.mark{margin:110px auto 0;max-width:520px}
+.mark img{width:100%;height:auto;display:block}
+.mark figcaption{margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
 /* price */
 .price{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;margin-top:20px}
 @media(max-width:800px){.price{grid-template-columns:1fr;gap:48px}}
@@ -253,6 +256,8 @@ footer a{color:var(--muted);text-decoration:none}
   <div class="role">Founder · Nanhai Data Port</div>
   <div class="rule"></div>
   <p class="bio">A Chaoshan native. Trained in law at <b>Peking University</b>, seven years in provincial maritime administration, then technology — a career spent where <b>rules, ports and trade</b> meet. She built the channel she could not find, and she answers for it personally. When you sign, you know exactly who is standing on the quay.</p>
+  <figure class="mark"><img src="/brand-wordmark.svg" alt="Nanhai Data Port — two quays, one route, one light" loading="lazy">
+  <figcaption>Two quays · One route · One light</figcaption></figure>
 </div></section>
 
 <section class="principles" id="principles"><div class="wrap reveal">
@@ -282,6 +287,11 @@ footer a{color:var(--muted);text-decoration:none}
         <a class="btn" href="/contract/">Generate the contract</a>
         <a class="quiet" href="mailto:hisoaaronc@gmail.com">Talk to us first</a>
       </div>
+      <p style="margin-top:34px;color:var(--faint);font-size:14px">The enterprise deck — channel, proof, culture, terms. Twelve pages, no rate card.</p>
+      <div class="actions" style="margin-top:16px">
+        <a class="quiet" href="#" data-deck="pdf">Download the deck (PDF)</a>
+        <a class="quiet" href="#" data-deck="pptx">PowerPoint</a>
+      </div>
     </div>
     <div class="settle">
       <div><h3>CNY · WECHAT PAY</h3>
@@ -298,12 +308,22 @@ footer a{color:var(--muted);text-decoration:none}
 <footer><div class="wrap">
   <div><div class="fbrand"><img src="/logo-mark.svg" alt="Nanhai Data Port">Nanhai Data Port</div>12000 Southwest 49th Avenue</div>
   <div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a><br>
-  <a href="/demo/">Demo</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="/account/">Console</a><br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
+  <a href="/demo/">Demo</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="/account/">Console</a><br><a href="#" data-deck="pdf">Enterprise deck</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
   <div class="mono" style="font-size:12px">© 2026 · the route ends in harbour</div>
 </div></footer>
 
 
 <div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:1px solid rgba(240,236,227,.18);background:#0e1622;color:#f0ece3;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.4);cursor:pointer">Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);align-items:center;justify-content:center"><div style="background:#0b111b;color:#f0ece3;border:1px solid rgba(240,236,227,.12);border-radius:16px;padding:22px;max-width:300px;text-align:center"><b>Technical support</b><p style="font-size:13px;margin:8px 0;color:#93a1b3">WeChat: scan to add us</p><img src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px;background:#fff;border-radius:8px"><p style="font-size:12px;margin-top:8px"><span>No WeChat: </span><a href="mailto:hisoaaronc@gmail.com" style="color:#e8b36a">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#93a1b3;cursor:pointer">Close</button></div></div></div>
 <script src="/demo/wan3-gateway.js"></script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest('[data-deck]');if(!a)return;e.preventDefault();
+var kind=a.dataset.deck,old=a.textContent;a.textContent='Preparing…';
+function save(){var b=atob(window.__nanhaiDeck[kind]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+var t=kind==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+var x=document.createElement('a');x.href=URL.createObjectURL(new Blob([u],{type:t}));
+x.download='Nanhai-Data-Port-Enterprise.'+kind;x.click();a.textContent=old;}
+if(window.__nanhaiDeck)save();else{var s=document.createElement('script');s.src='/deck.js';s.onload=save;
+s.onerror=function(){a.textContent='Email us for the deck';};document.head.appendChild(s);}});
+</script>
 </body>
 </html>
