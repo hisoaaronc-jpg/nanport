@@ -41,13 +41,13 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div class="kick">Contract · Signing</div>
 <h1 style="font-size:30px">Token Service Contract</h1>
 <div class="note">Complete the key details to generate your agreement, then sign, save it as a PDF and email it to hisoaaronc@gmail.com. Your entries stay in your browser; nothing is stored on a server. Do not enter bank details here.</div>
-<div class="fgrid"><div><label for="f_partyA">Party A (client) name *</label><input id="f_partyA" data-field="partyA" type="text"></div>
-<div><label for="f_partyB">Party B entity (to be completed, optional)</label><input id="f_partyB" data-field="partyB" type="text"></div>
+<div class="fgrid"><div><label for="f_partyA">Party A (service provider)</label><input id="f_partyA" data-field="partyA" type="text" value="Guangzhou Xinqiao Technology Development Company Limited" readonly></div>
+<div><label for="f_partyB">Party B (client) name *</label><input id="f_partyB" data-field="partyB" type="text"></div>
 <div><label for="f_regType">Registration document type</label><input id="f_regType" data-field="regType" type="text"></div>
 <div><label for="f_regNo">Registration number</label><input id="f_regNo" data-field="regNo" type="text"></div>
-<div><label for="f_emailA">Party A email *</label><input id="f_emailA" data-field="emailA" type="email"></div>
-<div><label for="f_addressA">Party A address *</label><input id="f_addressA" data-field="addressA" type="text"></div>
-<div><label for="f_phoneA">Party A phone</label><input id="f_phoneA" data-field="phoneA" type="tel"></div>
+<div><label for="f_emailB">Party B email *</label><input id="f_emailB" data-field="emailB" type="email"></div>
+<div><label for="f_addressB">Party B address *</label><input id="f_addressB" data-field="addressB" type="text"></div>
+<div><label for="f_phoneB">Party B phone</label><input id="f_phoneB" data-field="phoneB" type="tel"></div>
 <div><label for="f_contractNo">Contract No. (optional)</label><input id="f_contractNo" data-field="contractNo" type="text"></div>
 <div><label for="f_account">Resource account</label><input id="f_account" data-field="account" type="text"></div>
 <div><label for="f_termStart">Term start</label><input id="f_termStart" data-field="termStart" type="date"></div>
@@ -76,7 +76,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 </div>
 <p class="msg" id="genMsg"></p>
 <div id="signActions" style="display:none">
-<label class="agree"><input type="checkbox" id="agree"><span>I have read and agree to all terms of this Contract (including Appendices 1 and 2), and I confirm I am authorised to sign for Party A.</span></label>
+<label class="agree"><input type="checkbox" id="agree"><span>I have read and agree to all terms of this Contract (including Appendices 1 and 2), and I confirm I am authorised to sign for Party B.</span></label>
 <div class="row">
 <button class="btn gold" id="printBtn" type="button">Print / Save PDF</button>
 <button class="btn" id="mailBtn" type="button">Submit by email (attach the PDF)</button>
@@ -88,39 +88,39 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <article class="paper" id="paper" style="display:none">
 <div><h2 class="ctitle">Token Service Contract</h2><p class="csub">Nanhai Data Port Token Exchange</p>
 <p>Contract No.: <span class="fill" data-fill="contractNo" data-ph="____________">____________</span><br>Date: <span class="fill" data-fill="signDate" data-ph="____________">____________</span></p>
-<p><b>Party A (Client):</b> <span class="fill" data-fill="partyA" data-ph="____________">____________</span><br>Business registration document type: <span class="fill" data-fill="regType" data-ph="____________">____________</span><br>Business registration number: <span class="fill" data-fill="regNo" data-ph="____________">____________</span><br>Address: <span class="fill" data-fill="addressA" data-ph="____________">____________</span><br>Email: <span class="fill" data-fill="emailA" data-ph="____________">____________</span></p>
-<p><b>Party B:</b> <span class="fill" data-fill="partyB" data-ph="____________________">____________________</span> (to be completed)<br>Platform: Nanhai Data Port Token Exchange<br>Email: hisoaaronc@gmail.com</p><p>Party B provides Party A with large-model token and API call services through the Nanhai Data Port Token Exchange platform. Following friendly consultation, and in accordance with the applicable laws and regulations of the People&#x27;s Republic of China, the parties enter into this Contract on the principles of mutual benefit, equality and free will. This Contract covers token/API services only, and does not include cloud consulting, cloud migration, managed cloud operations or any other service.</p>
+<p><b>Party A:</b> <span class="fill" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span><br>Platform: Nanhai Data Port Token Exchange<br>Email: hisoaaronc@gmail.com</p>
+<p><b>Party B (Client):</b> <span class="fill" data-fill="partyB" data-ph="____________">____________</span><br>Business registration document type: <span class="fill" data-fill="regType" data-ph="____________">____________</span><br>Business registration number: <span class="fill" data-fill="regNo" data-ph="____________">____________</span><br>Address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span><br>Email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span></p><p>Party A provides Party B with large-model token and API call services through the Nanhai Data Port Token Exchange platform. Following friendly consultation, and in accordance with the applicable laws and regulations of the People&#x27;s Republic of China, the parties enter into this Contract on the principles of mutual benefit, equality and free will. This Contract covers token/API services only, and does not include cloud consulting, cloud migration, managed cloud operations or any other service.</p>
 <h3>1. Representations and Warranties</h3>
 <p>Each party represents and warrants that it is a company duly established and validly existing, and that throughout the term of this Contract it holds and will maintain the business qualifications, licences and similar approvals required by applicable law.</p>
 <h3>2. Services</h3>
-<p>2.1 Party B provides AI model aggregation and token routing services, integrating models of multiple types from multiple vendors, with cross-vendor coordinated routing and unified management. Routing and load-balancing mechanisms are used to support reliability, stability, high concurrency and high throughput. Party A may access the models confirmed and enabled by both parties through a single API key.</p>
-<p>2.2 Party B provides usage-detail queries, with statistics and analysis by time, model, attributable token and similar dimensions.</p>
+<p>2.1 Party A provides AI model aggregation and token routing services, integrating models of multiple types from multiple vendors, with cross-vendor coordinated routing and unified management. Routing and load-balancing mechanisms are used to support reliability, stability, high concurrency and high throughput. Party B may access the models confirmed and enabled by both parties through a single API key.</p>
+<p>2.2 Party A provides usage-detail queries, with statistics and analysis by time, model, attributable token and similar dimensions.</p>
 <p>2.3 The models enabled, their prices and discounts are as set out in Appendix 2 and as confirmed by both parties in writing (including by email). The price of any model not listed must be separately confirmed in writing before use.</p>
-<p>2.4 The account and API key are activated after Party A&#x27;s prepayment is received. Service stops when the balance is exhausted and resumes after a further prepayment. Party B does not guarantee the continued availability of any single upstream account; if changes occur, Party A shall cooperate with Party B on account or routing changes.</p>
+<p>2.4 The account and API key are activated after Party B&#x27;s prepayment is received. Service stops when the balance is exhausted and resumes after a further prepayment. Party A does not guarantee the continued availability of any single upstream account; if changes occur, Party B shall cooperate with Party A on account or routing changes.</p>
 <h3>3. Fees and Settlement</h3>
-<p>3.1 Settlement is by prepayment. Within five business days after this Contract takes effect, Party A shall pay the prepaid amount agreed in the Business Statement, from which Party B deducts actual usage. When the prepaid balance falls below 20% of the amount payable for the current period, Party B will notify Party A to top up, and Party A shall do so within five business days of receiving the notice. After termination and final settlement, any remaining prepaid balance shall be refunded by Party B, without interest, by the original payment route within five business days.</p>
-<p>3.2 Before the sixth business day of each month, Party B shall email the bill for the preceding month, including resource usage and the total calculated at the agreed discount. If Party A disputes a bill, it shall first pay the billed amount and raise the dispute in writing within five business days of receipt; any confirmed error will be adjusted in the next settlement cycle.</p>
-<p>3.3 The settlement currency is US dollars (or another currency confirmed by both parties in writing). Bank transfer charges are borne by Party A. The receiving account is as stated in Appendix 1 and confirmed by Party B in writing.</p>
-<p>3.4 In cross-border transactions, each party bears and files the taxes of its own country or region. Billed amounts exclude taxes in Party A&#x27;s location; Party A shall not deduct such taxes when paying, so that the amount actually received by Party B equals the billed amount.</p>
-<p>3.5 If applicable law requires any deduction or withholding of tax, Party A shall pay such additional amount as is necessary to ensure that the net amount received by Party B equals the agreed billed total.</p>
+<p>3.1 Settlement is by prepayment. Within five business days after this Contract takes effect, Party B shall pay the prepaid amount agreed in the Business Statement, from which Party A deducts actual usage. When the prepaid balance falls below 20% of the amount payable for the current period, Party A will notify Party B to top up, and Party B shall do so within five business days of receiving the notice. After termination and final settlement, any remaining prepaid balance shall be refunded by Party A, without interest, by the original payment route within five business days.</p>
+<p>3.2 Before the sixth business day of each month, Party A shall email the bill for the preceding month, including resource usage and the total calculated at the agreed discount. If Party B disputes a bill, it shall first pay the billed amount and raise the dispute in writing within five business days of receipt; any confirmed error will be adjusted in the next settlement cycle.</p>
+<p>3.3 The settlement currency is US dollars (or another currency confirmed by both parties in writing). Bank transfer charges are borne by Party B. The receiving account is as stated in Appendix 1 and confirmed by Party A in writing.</p>
+<p>3.4 In cross-border transactions, each party bears and files the taxes of its own country or region. Billed amounts exclude taxes in Party B&#x27;s location; Party B shall not deduct such taxes when paying, so that the amount actually received by Party A equals the billed amount.</p>
+<p>3.5 If applicable law requires any deduction or withholding of tax, Party B shall pay such additional amount as is necessary to ensure that the net amount received by Party A equals the agreed billed total.</p>
 <h3>4. Rights and Obligations</h3>
-<p>4.1 The model resources under this Contract are operated by the original vendors. Party A shall comply with the service and use requirements publicly disclosed by those vendors. Suspension or termination of service caused by Party A&#x27;s breach of a vendor&#x27;s terms is not a breach by Party B.</p>
-<p>4.2 Party A shall properly safeguard its account, passwords and API keys against attack, misuse, abuse and intrusion. Party B is not liable for losses arising from theft, misuse or abuse of Party A&#x27;s account or keys, and Party A may not refuse payment on that ground.</p>
-<p>4.3 Where Party A suffers loss due to defects in an original vendor&#x27;s service or other causes, Party B shall, at Party A&#x27;s reasonable request, actively assist in communicating with the supplier to protect Party A&#x27;s lawful rights and interests.</p>
-<p>4.4 Party A undertakes to strictly comply with the laws and regulations of the regions involved and with the original vendors&#x27; terms of service. In the event of breach, Party B may terminate this Contract at any time without liability for breach.</p>
-<p>4.5 Without Party A&#x27;s written consent, Party B shall not publicise this project as a public case study.</p>
+<p>4.1 The model resources under this Contract are operated by the original vendors. Party B shall comply with the service and use requirements publicly disclosed by those vendors. Suspension or termination of service caused by Party B&#x27;s breach of a vendor&#x27;s terms is not a breach by Party A.</p>
+<p>4.2 Party B shall properly safeguard its account, passwords and API keys against attack, misuse, abuse and intrusion. Party A is not liable for losses arising from theft, misuse or abuse of Party B&#x27;s account or keys, and Party B may not refuse payment on that ground.</p>
+<p>4.3 Where Party B suffers loss due to defects in an original vendor&#x27;s service or other causes, Party A shall, at Party B&#x27;s reasonable request, actively assist in communicating with the supplier to protect Party B&#x27;s lawful rights and interests.</p>
+<p>4.4 Party B undertakes to strictly comply with the laws and regulations of the regions involved and with the original vendors&#x27; terms of service. In the event of breach, Party A may terminate this Contract at any time without liability for breach.</p>
+<p>4.5 Without Party B&#x27;s written consent, Party A shall not publicise this project as a public case study.</p>
 <h3>5. Confidentiality</h3>
-<p>Each party shall keep confidential the contents of this Contract and the other party&#x27;s trade secrets, proprietary technology and similar information learned in the course of the services. Where necessary to perform this Contract, Party B may disclose to the original vendors Party A&#x27;s basic information and information directly related to the transaction, limited to what is necessary. Disclosure to any other third party requires the other party&#x27;s written consent. The confidentiality period runs from the effective date of this Contract until three years after its end. Disclosure required by law or by a competent authority&#x27;s formal request is not a breach, and shall be limited to the minimum necessary scope.</p>
+<p>Each party shall keep confidential the contents of this Contract and the other party&#x27;s trade secrets, proprietary technology and similar information learned in the course of the services. Where necessary to perform this Contract, Party A may disclose to the original vendors Party B&#x27;s basic information and information directly related to the transaction, limited to what is necessary. Disclosure to any other third party requires the other party&#x27;s written consent. The confidentiality period runs from the effective date of this Contract until three years after its end. Disclosure required by law or by a competent authority&#x27;s formal request is not a breach, and shall be limited to the minimum necessary scope.</p>
 <h3>6. Customer Due Diligence and Compliance Review</h3>
-<p>Before service activation, Party A shall submit true, accurate and complete registration evidence, authorised signatory information, the nature of its business and the specific intended use of the tokens/API, and shall cooperate with applicable sanctions-list screening. Changes to such information shall be notified within ten business days. If Party A fails to provide information on time, or if its identity cannot be verified, or there is a material misrepresentation, a sanctions-list match, use beyond the stated purpose or a similar circumstance, Party B may suspend the services and terminate this Contract, which shall not constitute a breach. Personal data collected shall be used only for due diligence, sanctions screening, anti-fraud and compliance with applicable law, and not for direct marketing.</p>
+<p>Before service activation, Party B shall submit true, accurate and complete registration evidence, authorised signatory information, the nature of its business and the specific intended use of the tokens/API, and shall cooperate with applicable sanctions-list screening. Changes to such information shall be notified within ten business days. If Party B fails to provide information on time, or if its identity cannot be verified, or there is a material misrepresentation, a sanctions-list match, use beyond the stated purpose or a similar circumstance, Party A may suspend the services and terminate this Contract, which shall not constitute a breach. Personal data collected shall be used only for due diligence, sanctions screening, anti-fraud and compliance with applicable law, and not for direct marketing.</p>
 <h3>7. Export Control and Sanctions Compliance</h3>
-<p>Party A warrants that its obtaining and use of the services will not violate applicable export control and sanctions laws. It shall not use the services, directly or indirectly, for military end uses or activities related to weapons of mass destruction, provide them to any person restricted by applicable sanctions or control lists, or circumvent export controls or sanctions. Party A obtains only a right to use the services, and shall not repackage them as separately transferable technical documents, software copies or model weights for onward transfer to third parties. In the event of breach of this clause, Party B may immediately suspend or terminate the services, and Party A shall compensate the reasonable losses caused.</p>
+<p>Party B warrants that its obtaining and use of the services will not violate applicable export control and sanctions laws. It shall not use the services, directly or indirectly, for military end uses or activities related to weapons of mass destruction, provide them to any person restricted by applicable sanctions or control lists, or circumvent export controls or sanctions. Party B obtains only a right to use the services, and shall not repackage them as separately transferable technical documents, software copies or model weights for onward transfer to third parties. In the event of breach of this clause, Party A may immediately suspend or terminate the services, and Party B shall compensate the reasonable losses caused.</p>
 <h3>8. Liability for Breach</h3>
-<p>8.1 If, after Party A has paid as agreed, Party B fails to pay the resource supplier on time and in full and does not cure the failure within twenty days of written notice, Party A may terminate this Contract and require refund of the remaining prepaid amount within fifteen business days; late refund bears liquidated damages of 5‰ per day.</p>
-<p>8.2 If Party A fails to pay in full as agreed, it shall pay liquidated damages of 5‰ of the total amount payable for each day of delay; if the delay exceeds ten days, Party B may suspend this Contract, stop the services and continue to pursue recovery.</p>
-<p>8.3 Party A shall solely bear liability for compensation for losses caused to Party B, suppliers or third parties by Party A&#x27;s improper or unlawful use of resources or disclosure of confidential matters.</p>
-<p>8.4 Neither party may unilaterally terminate this Contract without cause during its term. If Party A terminates unilaterally without consent, all bill discounts enjoyed during the term shall be repaid in a lump sum in the bill for the month of termination.</p>
-<p>8.5 Party B&#x27;s aggregate liability for compensation shall not exceed 30% of the total service fees actually paid by Party A during the term of this Contract.</p>
+<p>8.1 If, after Party B has paid as agreed, Party A fails to pay the resource supplier on time and in full and does not cure the failure within twenty days of written notice, Party B may terminate this Contract and require refund of the remaining prepaid amount within fifteen business days; late refund bears liquidated damages of 5‰ per day.</p>
+<p>8.2 If Party B fails to pay in full as agreed, it shall pay liquidated damages of 5‰ of the total amount payable for each day of delay; if the delay exceeds ten days, Party A may suspend this Contract, stop the services and continue to pursue recovery.</p>
+<p>8.3 Party B shall solely bear liability for compensation for losses caused to Party A, suppliers or third parties by Party B&#x27;s improper or unlawful use of resources or disclosure of confidential matters.</p>
+<p>8.4 Neither party may unilaterally terminate this Contract without cause during its term. If Party B terminates unilaterally without consent, all bill discounts enjoyed during the term shall be repaid in a lump sum in the bill for the month of termination.</p>
+<p>8.5 Party A&#x27;s aggregate liability for compensation shall not exceed 30% of the total service fees actually paid by Party B during the term of this Contract.</p>
 <h3>9. Force Majeure</h3>
 <p>Force majeure means objective circumstances that are unforeseeable, unavoidable and insurmountable, including war, unrest, flood, earthquake, typhoon, epidemic and government action, as well as unpredictable factors such as power outages and system or communications failures. The affected party shall take reasonable measures to prevent losses from expanding and promptly notify the other party in writing.</p>
 <h3>10. Notices</h3>
@@ -133,30 +133,30 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <p>A party&#x27;s failure to enforce any clause does not constitute a waiver of rights. The appendices are an integral part of this Contract and have the same effect as the main text. In the event of any inconsistency between the Chinese and English versions of this Contract, the Chinese version prevails.</p></div>
 <div class="siggrid">
 <div>
-<p><b>Party A:</b> <span class="fill" data-fill="partyA" data-ph="____________">____________</span></p>
+<p><b>Party A:</b> <span class="fill" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></p>
+<p style="margin-top:64px">(Signature or seal)</p>
+<p>Authorised representative: ____________<br>
+Title: ____________<br>
+Date: ____________</p>
+</div>
+<div>
+<p><b>Party B:</b> <span class="fill" data-fill="partyB" data-ph="____________">____________</span></p>
 <p class="noprint" style="font-size:13px;color:#5a6474">Sign in the box below (mouse or finger)</p>
 <canvas id="sig" width="640" height="240"></canvas>
 <p>Authorised representative: <span class="fill" data-fill="signatory" data-ph="____________">____________</span><br>
 Title: <span class="fill" data-fill="title" data-ph="____________">____________</span><br>
 Date: <span class="fill" data-fill="signDate" data-ph="____________">____________</span></p>
 </div>
-<div>
-<p><b>Party B:</b> <span class="fill" data-fill="partyB" data-ph="____________________">____________________</span></p>
-<p style="margin-top:64px">(Signature or seal)</p>
-<p>Authorised representative: ____________<br>
-Title: ____________<br>
-Date: ____________</p>
-</div>
 </div>
 <div><h3>Appendix 1: Business Statement</h3><table class="ct">
-<tr><th>Party A</th><td><span class="fill" data-fill="partyA" data-ph="____________">____________</span></td></tr><tr><th>Party B</th><td><span class="fill" data-fill="partyB" data-ph="____________________">____________________</span> (to be completed)</td></tr>
+<tr><th>Party A</th><td><span class="fill" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></td></tr><tr><th>Party B</th><td><span class="fill" data-fill="partyB" data-ph="____________">____________</span></td></tr>
 <tr><th>Term</th><td>From <span class="fill" data-fill="termStart" data-ph="____________">____________</span> to <span class="fill" data-fill="termEnd" data-ph="____________">____________</span>. Unless either party gives written notice of termination at least 15 days before expiry, the term automatically extends by one year.</td></tr>
-<tr><th>Resource account</th><td><span class="fill" data-fill="account" data-ph="____________">____________</span>; Party A email: <span class="fill" data-fill="emailA" data-ph="____________">____________</span>; Party B email: hisoaaronc@gmail.com</td></tr>
-<tr><th>Pricing</th><td>See Appendix 2. The price of any model not listed must be confirmed in writing before use. If the original price cannot be performed due to vendor policy or market changes, this is not a breach by Party B and the parties shall negotiate subsequent performance.</td></tr>
+<tr><th>Resource account</th><td><span class="fill" data-fill="account" data-ph="____________">____________</span>; Party B email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span>; Party A email: hisoaaronc@gmail.com</td></tr>
+<tr><th>Pricing</th><td>See Appendix 2. The price of any model not listed must be confirmed in writing before use. If the original price cannot be performed due to vendor policy or market changes, this is not a breach by Party A and the parties shall negotiate subsequent performance.</td></tr>
 <tr><th>Prepaid amount</th><td><span class="fill" data-fill="prepay" data-ph="____________">____________</span></td></tr>
-<tr><th>Party A account details</th><td>Payer / registered address / bank / account number / SWIFT code: to be confirmed separately in writing; not entered on this page.</td></tr>
-<tr><th>Party B account details</th><td>Payee / bank / account number / SWIFT code: as confirmed by Party B in writing.</td></tr>
-<tr><th>Contact details</th><td>Party A address: <span class="fill" data-fill="addressA" data-ph="____________">____________</span>; phone: <span class="fill" data-fill="phoneA" data-ph="____________">____________</span>; email: <span class="fill" data-fill="emailA" data-ph="____________">____________</span>. Party B email: hisoaaronc@gmail.com</td></tr></table>
+<tr><th>Party A account details</th><td>Payee / bank / account number / SWIFT code: as confirmed by Party A in writing.</td></tr>
+<tr><th>Party B account details</th><td>Payer / registered address / bank / account number / SWIFT code: to be confirmed separately in writing; not entered on this page.</td></tr>
+<tr><th>Contact details</th><td>Party B address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span>; phone: <span class="fill" data-fill="phoneB" data-ph="____________">____________</span>; email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span>. Party A email: hisoaaronc@gmail.com</td></tr></table>
 <h3>Appendix 2: Pricing</h3><p>1. Models covered and corresponding discount rates (subject to the parties' final written confirmation and the models actually available upstream)</p>
 <table class="ct"><tr><th>Vendor</th><th>Model Version</th><th>Final Discount</th></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813), off-peak</td><td>81% (19% Off)</td></tr><tr><td>DeepSeek</td><td>deepseek-v4-pro (0813), peak</td><td>81% (19% Off)</td></tr><tr><td>GLM</td><td>glm-5.2</td><td>69% (31% Off)</td></tr><tr><td>GLM</td><td>glm-5.3</td><td>69% (31% Off)</td></tr></table>
 <p>2. Discounts are calculated on the original vendor's official public price for the corresponding model. The specific price list shall be confirmed by both parties in writing before activation and form a supplementary appendix to this Contract. Discounts for models not listed may not be inferred directly from the table above.</p></div>
@@ -196,9 +196,9 @@ c.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);x.b
 $("#clearSig").addEventListener("click",function(){x.clearRect(0,0,c.width,c.height);drawn=false});
 function check(){
 var m=$("#msg"),miss=[];
-if(!val("partyA"))miss.push("Party A name");
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailA")))miss.push("a valid Party A email");
-if(!val("addressA"))miss.push("Party A address");
+if(!val("partyB"))miss.push("Party B name");
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid Party B email");
+if(!val("addressB"))miss.push("Party B address");
 if(!val("signatory"))miss.push("authorised representative");
 if(!drawn)miss.push("handwritten signature");
 if(!$("#agree").checked)miss.push("the agreement checkbox");
@@ -209,14 +209,14 @@ $("#printBtn").addEventListener("click",function(){if(check())window.print()});
 $("#mailBtn").addEventListener("click",function(){
 if(!check())return;
 var lines=["Nanhai Data Port Token Exchange — signed contract submission","",
-"Party A: "+val("partyA"),"Party B (to be completed): "+val("partyB"),
-"Registration: "+val("regType")+" "+val("regNo"),"Email: "+val("emailA"),
-"Address: "+val("addressA"),"Phone: "+val("phoneA"),"Contract No.: "+val("contractNo"),
+"Party B: "+val("partyB"),"Party A: "+val("partyA"),
+"Registration: "+val("regType")+" "+val("regNo"),"Email: "+val("emailB"),
+"Address: "+val("addressB"),"Phone: "+val("phoneB"),"Contract No.: "+val("contractNo"),
 "Resource account: "+val("account"),"Term: "+val("termStart")+" to "+val("termEnd"),
 "Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
 "Signing date: "+val("signDate"),"Contract language signed: English","",
-"The signed contract PDF is attached. Please complete Party B, countersign and confirm in writing."];
-var subj="[Contract] "+val("partyA")+" — Nanhai Data Port Token Exchange";
+"The signed contract PDF is attached. Please countersign and confirm in writing."];
+var subj="[Contract] "+val("partyB")+" — Nanhai Data Port Token Exchange";
 var ex=window.__npExtras?window.__npExtras():[]; if(ex.length){lines.push("");lines=lines.concat(ex)}
 location.href="mailto:hisoaaronc@gmail.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(lines.join("\n"));
 var m=$("#msg");m.className="msg good";
@@ -244,25 +244,25 @@ window.__npExtras=function(){
  return o;
 };
 // local draft (never the signature)
-var DKEY="np_contract_draft_v1";
+var DKEY="np_contract_draft_v2";
 function saveDraft(){try{var d={};$$("[data-field]").forEach(function(e){d[e.getAttribute("data-field")]=e.value});
  EXTRA.forEach(function(k){d[k]=$("#f_"+k).value});localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}}
 try{var d=JSON.parse(localStorage.getItem(DKEY)||"null");
- if(d){Object.keys(d).forEach(function(k){if(k==="signDate")return;var e=$("#f_"+k);if(e&&d[k])e.value=d[k]});$("#f_signDate").value=todayLocal();sync()}
+ if(d){Object.keys(d).forEach(function(k){if(k==="signDate"||k==="partyA")return;var e=$("#f_"+k);if(e&&d[k])e.value=d[k]});$("#f_signDate").value=todayLocal();sync()}
 }catch(e){}
 $$("[data-field]").forEach(function(e){e.addEventListener("input",saveDraft);e.addEventListener("change",saveDraft)});
 EXTRA.forEach(function(k){var e=$("#f_"+k);e.addEventListener("input",function(){renderSpecial();saveDraft()});e.addEventListener("change",function(){renderSpecial();saveDraft()})});
 renderSpecial();
 $("#clearDraft").addEventListener("click",function(){try{localStorage.removeItem(DKEY)}catch(e){}
- $$("[data-field]").forEach(function(e){e.value=""});EXTRA.forEach(function(k){$("#f_"+k).value=""});
+ $$("[data-field]").forEach(function(e){if(e.id!=="f_partyA")e.value=""});EXTRA.forEach(function(k){$("#f_"+k).value=""});
  $("#f_signDate").value=todayLocal();sync();renderSpecial()});
 // Generate only after the key details are complete
 $("#genBtn").addEventListener("click",function(){
  var m=$("#genMsg"),miss=[];
- if(!val("partyA"))miss.push("Party A name");
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailA")))miss.push("a valid email");
+ if(!val("partyB"))miss.push("Party B name");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid email");
  if(!val("signatory"))miss.push("authorised representative");
- if(!val("addressA"))miss.push("Party A address");
+ if(!val("addressB"))miss.push("Party B address");
  if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return}
  $("#f_signDate").value=todayLocal();
  sync();renderSpecial();saveDraft();
