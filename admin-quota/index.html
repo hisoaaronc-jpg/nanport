@@ -33,14 +33,23 @@
   var tok=document.getElementById('tok'),uid=document.getElementById('uid'),
       calls=document.getElementById('calls'),out=document.getElementById('out'),
       go=document.getElementById('go');
-  try{var s=sessionStorage.getItem('np_admin_tok');if(s)tok.value=s;}catch(e){}
-  tok.addEventListener('change',function(){try{sessionStorage.setItem('np_admin_tok',tok.value.trim());}catch(e){}});
+  function cleanToken(v){
+    var t=String(v||'');
+    t=t.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\u00AD]/g,'');
+    t=t.replace(/\s+/g,'');
+    t=t.replace(/^['"\u2018\u2019\u201C\u201D]+/,'').replace(/['"\u2018\u2019\u201C\u201D]+$/,'');
+    t=t.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\u00AD]/g,'').replace(/\s+/g,'');
+    return t;
+  }
+  try{var s=sessionStorage.getItem('np_admin_tok');if(s)tok.value=cleanToken(s);}catch(e){}
+  tok.addEventListener('change',function(){try{sessionStorage.setItem('np_admin_tok',cleanToken(tok.value));}catch(e){}});
   document.getElementById('clear').addEventListener('click',function(){
     tok.value='';try{sessionStorage.removeItem('np_admin_tok');}catch(e){}
     out.textContent='Token cleared from this tab.';
   });
   go.addEventListener('click',function(){
-    var t=tok.value.trim(),id=parseInt(uid.value,10),n=parseInt(calls.value,10);
+    var t=cleanToken(tok.value),id=parseInt(uid.value,10),n=parseInt(calls.value,10);
+    tok.value=t;
     if(!t){out.textContent='Paste the admin token first.';return;}
     if(!Number.isInteger(id)||id<1){out.textContent='Enter a valid user ID (1 or higher).';return;}
     if(!Number.isInteger(n)||n===0){out.textContent='Enter how many calls to add (not zero).';return;}
@@ -55,10 +64,14 @@
       return r.text().then(function(txt){
         var body=txt;
         try{body=JSON.stringify(JSON.parse(txt),null,2);}catch(e){}
+        if(r.status===401){
+          out.textContent='Token rejected (HTTP 401). The admin token is wrong, and nothing was added.\nSpaces, line breaks, quotes and invisible characters were already stripped automatically, so re-copy the current ADMIN_TOKEN and check it is the right one.\n'+(body||'(empty response)');
+          return;
+        }
         out.textContent=(r.ok?'Done. ':'Failed. ')+'HTTP '+r.status+'\n'+(body||'(empty response)');
       });
     }).catch(function(e){
-      out.textContent='Network error: '+e.message+'\nNothing was confirmed. Check the account before retrying, so quota is not added twice.';
+      out.textContent='Network error: '+(e&&e.message?e.message:String(e))+'\nThe backend did not return a complete response. This does not mean the token is wrong.\nQuota may or may not have been added. Check the account first before retrying, so quota is not added twice.';
     }).finally(function(){go.disabled=false;});
   });
 })();
