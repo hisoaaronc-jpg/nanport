@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+Disallow: /token/
+
+Sitemap: https://aaronalphax.com/sitemap.xml
