@@ -1,4 +1,4 @@
-// Static model fallback: the 8 IDs returned by https://api.aaronalphax.com/v1/models
+// Static model fallback: the Wan and Xing IDs returned by https://api.aaronalphax.com/v1/models
 // (checked 2026-12-19). Pages render these immediately, then refresh from the
 // API if it responds; a failed or empty response leaves this list in place,
 // so the page never sits on "loading".
@@ -11,7 +11,6 @@ window.NP_MODELS = [
   { id: "wan2.7-image", zh: "Wan 2.7 image model", en: "Wan 2.7 image model" },
   { id: "Xing-Video2.0", zh: "Xing video model", en: "Xing video model" },
   { id: "Xing4.1-Preview", zh: "Xing model, Preview", en: "Xing model, Preview" },
-  { id: "TeleChat3-438B-A24B", zh: "TeleChat3 text chat model", en: "TeleChat3 text chat model" },
   { id: "Xing-VL2.0", zh: "Xing multimodal model", en: "Xing multimodal model" }
 ];
 // Calls render(list) now with the static list, and again only if the API
@@ -23,7 +22,7 @@ window.npLoadModels = function (render) {
   fetch("https://api.aaronalphax.com/v1/models")
     .then(function (r) { return r.json(); })
     .then(function (d) {
-      var list = (d && d.data) || [];
+      var list = ((d && d.data) || []).filter(function (m) { return /^(wan|Xing)/i.test(m.id || ""); });
       if (!list.length) return;
       var known = {};
       window.NP_MODELS.forEach(function (m) { known[m.id] = m; });
