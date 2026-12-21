@@ -59,10 +59,10 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div class="noprint">
 <div class="kick">Contract · Signing</div>
 <h1 style="font-size:30px">Token Service Contract</h1>
-<div class="note">Complete the key details to generate your agreement, then sign, save it as a PDF and email it to hisoaaronc@gmail.com. Your entries stay in your browser; nothing is stored on a server. Do not enter bank details here.<br><b>Outside China?</b> No Chinese ID card, Chinese real-name account or Chinese phone number is needed. Your company name, country, company registration number (or passport / national ID number) and email are enough.</div>
+<div class="note">Complete the key details to generate your agreement <b>in English</b>, then sign, save it as a PDF and email it to hisoaaronc@gmail.com. Your entries stay in your browser; nothing is stored on a server. Do not enter bank details here.<br><b>Outside China?</b> No Chinese ID card, Chinese real-name account or Chinese phone number is needed. Your company name, country, company registration number (or passport / national ID number) and email are enough.</div>
 <section class="lic" aria-label="Party A registration">
 <div class="t"><h2>Party A registration</h2>
-<p><span lang="zh-CN" translate="no">广州新侨科技发展有限公司</span><br>Guangzhou Xinqiao Technology Development Company Limited</p>
+<p><span lang="zh-CN" translate="no">广州新侨科技发展有限公司</span></p>
 <p style="margin-top:8px">Scan the official verification code from our business licence to verify the company on the Guangzhou market regulation authority website, or tap the code to open it.</p></div>
 <a class="thumb" href="https://air.scjgj.gz.gov.cn/publicity/#/?uniscid=inRUL3Ur61lCZG7NQv3fyZWD9LAOymYbubDqo2tJ0YBbZbSPfLp8TeDkhG%2FBc%2BzN" target="_blank" rel="noopener"><img src="/contract/official-verification-qr.svg" alt="Official company verification QR code" width="360" height="360" loading="lazy"></a>
 </section>
@@ -77,7 +77,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <p class="msg" id="ocrMsg"></p>
 <div id="ocrPreview"></div>
 </section>
-<div class="fgrid"><div><label for="f_partyA">Party A (service provider)</label><input id="f_partyA" data-field="partyA" type="text" value="Guangzhou Xinqiao Technology Development Company Limited" readonly></div>
+<div class="fgrid"><div><label for="f_partyA">Party A (service provider)</label><input id="f_partyA" data-field="partyA" type="text" lang="en" translate="no" value="Guangzhou Xinqiao Technology Development Company Limited" readonly></div>
 <div><label for="f_partyB">Company name (Party B) *</label><input id="f_partyB" data-field="partyB" type="text"></div>
 <div><label for="f_countryB">Country</label><input id="f_countryB" data-field="countryB" type="text" placeholder="e.g. Thailand" autocomplete="country-name"></div>
 <div><label for="f_regType">Document type</label><select id="f_regType" data-field="regType">
@@ -97,6 +97,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div><label for="f_account">Resource account</label><input id="f_account" data-field="account" type="text"></div>
 <div><label for="f_termStart">Term start</label><input id="f_termStart" data-field="termStart" type="date"></div>
 <div><label for="f_termEnd">Term end</label><input id="f_termEnd" data-field="termEnd" type="date"></div>
+<div><label for="f_minimum">Minimum commitment (US$ / month) *</label><input id="f_minimum" data-field="minimum" type="number" value="30000" min="30000" step="1000" inputmode="numeric"><p class="hint" style="margin-top:6px">The threshold is US$30,000 per month. It can be raised here; it cannot be lowered. No lower tier, no pay-as-you-go, no visitor quota.</p></div>
 <div><label for="f_prepay">Prepaid amount (e.g. US$30,000)</label><input id="f_prepay" data-field="prepay" type="text"></div>
 <div><label for="f_signatory">Authorised representative *</label><input id="f_signatory" data-field="signatory" type="text"></div>
 <div><label for="f_title">Title</label><input id="f_title" data-field="title" type="text"></div>
@@ -129,10 +130,10 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <p class="msg" id="msg"></p>
 </div>
 </div>
-<article class="paper" id="paper" style="display:none">
+<article class="paper" id="paper" lang="en" translate="no" style="display:none">
 <div><h2 class="ctitle">Token Service Contract</h2><p class="csub">Nanhai Data Port Token Exchange</p>
 <p>Contract No.: <span class="fill" data-fill="contractNo" data-ph="____________">____________</span><br>Date: <span class="fill" data-fill="signDate" data-ph="____________">____________</span></p>
-<p><b>Party A:</b> <span class="fill" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span> <span lang="zh-CN" translate="no">(广州新侨科技发展有限公司)</span><br>Platform: Nanhai Data Port Token Exchange<br>Email: hisoaaronc@gmail.com</p>
+<p><b>Party A:</b> <span class="fill" translate="no" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span> <span lang="zh-CN" translate="no">(广州新侨科技发展有限公司)</span><br>Platform: Nanhai Data Port Token Exchange<br>Email: hisoaaronc@gmail.com</p>
 <p><b>Party B (Client):</b> <span class="fill" data-fill="partyB" data-ph="____________">____________</span><br>Country: <span class="fill" data-fill="countryB" data-ph="____________">____________</span><br>Document type: <span class="fill" data-fill="regType" data-ph="____________">____________</span><br>Document / registration number: <span class="fill" data-fill="regNo" data-ph="____________">____________</span><br>Address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span><br>Email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span></p><p>Party A provides Party B with large-model token and API call services through the Nanhai Data Port Token Exchange platform. Following friendly consultation, and in accordance with the applicable laws and regulations of the People&#x27;s Republic of China, the parties enter into this Contract on the principles of mutual benefit, equality and free will. This Contract covers token/API services only, and does not include cloud consulting, cloud migration, managed cloud operations or any other service.</p>
 <h3>1. Representations and Warranties</h3>
 <p>Each party represents and warrants that it is a company duly established and validly existing, and that throughout the term of this Contract it holds and will maintain the business qualifications, licences and similar approvals required by applicable law.</p>
@@ -142,7 +143,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <p>2.3 The models enabled, their prices and discounts are as set out in Appendix 2 and as confirmed by both parties in writing (including by email). The price of any model not listed must be separately confirmed in writing before use.</p>
 <p>2.4 The account and API key are activated after Party B&#x27;s prepayment is received. Service stops when the balance is exhausted and resumes after a further prepayment. Party A does not guarantee the continued availability of any single upstream account; if changes occur, Party B shall cooperate with Party A on account or routing changes.</p>
 <h3>3. Fees and Settlement</h3>
-<p>3.1 Settlement is by prepayment. Within five business days after this Contract takes effect, Party B shall pay the prepaid amount agreed in the Business Statement, from which Party A deducts actual usage. When the prepaid balance falls below 20% of the amount payable for the current period, Party A will notify Party B to top up, and Party B shall do so within five business days of receiving the notice. After termination and final settlement, any remaining prepaid balance shall be refunded by Party A, without interest, by the original payment route within five business days.</p>
+<p>3.1 Settlement is by prepayment. The minimum commitment is <span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span> per month. Within five business days after this Contract takes effect, Party B shall pay the prepaid amount agreed in the Business Statement, from which Party A deducts actual usage. When the prepaid balance falls below 20% of the amount payable for the current period, Party A will notify Party B to top up, and Party B shall do so within five business days of receiving the notice. After termination and final settlement, any remaining prepaid balance shall be refunded by Party A, without interest, by the original payment route within five business days.</p>
 <p>3.2 Before the sixth business day of each month, Party A shall email the bill for the preceding month, including resource usage and the total calculated at the agreed discount. If Party B disputes a bill, it shall first pay the billed amount and raise the dispute in writing within five business days of receipt; any confirmed error will be adjusted in the next settlement cycle.</p>
 <p>3.3 The settlement currency is US dollars (or another currency confirmed by both parties in writing). Bank transfer charges are borne by Party B. The receiving account is as stated in Appendix 1 and confirmed by Party A in writing.</p>
 <p>3.4 In cross-border transactions, each party bears and files the taxes of its own country or region. Billed amounts exclude taxes in Party B&#x27;s location; Party B shall not deduct such taxes when paying, so that the amount actually received by Party A equals the billed amount.</p>
@@ -177,7 +178,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <p>A party&#x27;s failure to enforce any clause does not constitute a waiver of rights. The appendices are an integral part of this Contract and have the same effect as the main text. In the event of any inconsistency between the Chinese and English versions of this Contract, the Chinese version prevails.</p></div>
 <div class="siggrid">
 <div>
-<p><b>Party A:</b> <span class="fill" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></p>
+<p><b>Party A:</b> <span class="fill" translate="no" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></p>
 <p style="margin-top:64px">(Signature or seal)</p>
 <p>Authorised representative: ____________<br>
 Title: ____________<br>
@@ -193,17 +194,24 @@ Date: <span class="fill" data-fill="signDate" data-ph="____________">___________
 </div>
 </div>
 <div><h3>Appendix 1: Business Statement</h3><table class="ct">
-<tr><th>Party A</th><td><span class="fill" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></td></tr><tr><th>Party B</th><td><span class="fill" data-fill="partyB" data-ph="____________">____________</span></td></tr>
+<tr><th>Party A</th><td><span class="fill" translate="no" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></td></tr><tr><th>Party B</th><td><span class="fill" data-fill="partyB" data-ph="____________">____________</span></td></tr>
 <tr><th>Term</th><td>From <span class="fill" data-fill="termStart" data-ph="____________">____________</span> to <span class="fill" data-fill="termEnd" data-ph="____________">____________</span>. Unless either party gives written notice of termination at least 15 days before expiry, the term automatically extends by one year.</td></tr>
 <tr><th>Resource account</th><td><span class="fill" data-fill="account" data-ph="____________">____________</span>; Party B email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span>; Party A email: hisoaaronc@gmail.com</td></tr>
 <tr><th>Pricing</th><td>See Appendix 2. The price of any model not listed must be confirmed in writing before use. If the original price cannot be performed due to vendor policy or market changes, this is not a breach by Party A and the parties shall negotiate subsequent performance.</td></tr>
+<tr><th>Minimum commitment</th><td><span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span> per month</td></tr>
 <tr><th>Prepaid amount</th><td><span class="fill" data-fill="prepay" data-ph="____________">____________</span></td></tr>
 <tr><th>Party A account details</th><td>Payee / bank / account number / SWIFT code: as confirmed by Party A in writing.</td></tr>
 <tr><th>Party B account details</th><td>Payer / registered address / bank / account number / SWIFT code: to be confirmed separately in writing; not entered on this page.</td></tr>
 <tr><th>Contact details</th><td>Party B address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span>; phone: <span class="fill" data-fill="phoneB" data-ph="____________">____________</span>; email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span>. Party A email: hisoaaronc@gmail.com</td></tr></table>
 <h3>Appendix 2: Pricing</h3><p>1. Models covered. Only the models below are covered by this Contract, and only while they are marked live on the platform status page. Any other model requires the parties' prior written confirmation before use.</p>
 <table class="ct"><tr><th>Model</th><th>Capability</th></tr><tr><td>wan3.0-video</td><td>Text-to-video</td></tr><tr><td>wan3.0-video-prime</td><td>Text-to-video, prime tier</td></tr><tr><td>wan2.7-image-pro</td><td>Text-to-image</td></tr><tr><td>Xing4.1-Preview</td><td>Text</td></tr></table>
-<p>2. The minimum commitment is US$30,000 per month, being the minimum under the upstream enterprise contract through which capacity is opened. No lower tier applies. The specific rate schedule, quota and settlement currency shall be confirmed by both parties in writing before activation and form a supplementary appendix to this Contract. No rate, discount or model availability may be inferred from any earlier draft, page or conversation.</p></div>
+<p>2. The minimum commitment is <span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span> per month, being the minimum under the upstream enterprise contract through which capacity is opened. No lower tier applies. The specific rate schedule, quota and settlement currency shall be confirmed by both parties in writing before activation and form a supplementary appendix to this Contract. No rate, discount or model availability may be inferred from any earlier draft, page or conversation.</p>
+<p>3. Boundaries, stated before payment.</p>
+<p>(a) <b>Contract first. Prepayment second. Keys third.</b> No key is issued and no capacity is reserved before a signed contract and received prepayment.</p>
+<p>(b) <b>Only what runs is sold.</b> The four models in the table above are the whole catalogue under this Contract. Video is text-to-video only. Image-to-video is not open. Character consistency, packaging or logo fidelity, faces and voices are not promised. A model that is not live is not sold, and no model is silently substituted for another without both parties' written confirmation.</p>
+<p>(c) <b>The threshold is the threshold.</b> The minimum above is required by the upstream enterprise contract through which capacity is opened. It may be raised by written agreement; it is not lowered. There is no lower tier, no pay-as-you-go and no visitor quota. Below the threshold, Party A will say there is no fit and stop, and no account will be activated.</p>
+<p>(d) <b>No service level is promised on this page.</b> The platform status page is evidence of reachability, not a service-level promise. Capacity, concurrency and any service level apply only if expressly written in a signed supplementary appendix.</p>
+<p>(e) <b>The ledger stays open.</b> Usage, charges and refunds are recorded for Party B to inspect; the specific rate schedule and quota are confirmed in writing before activation. In the event of any inconsistency between this Appendix and a general description of the services elsewhere in this Contract, the model list and boundaries in this Appendix prevail.</p></div>
 <div id="specialSection" style="display:none">
 <h3>Special Terms</h3>
 <p id="row_purpose" style="display:none"><b>Intended use: </b><span id="out_purpose"></span></p>
@@ -227,8 +235,11 @@ function fmtDate(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");if(!m)return v
  return (+m[3])+" "+M[+m[2]-1]+" "+m[1]}
 $("#f_signDate").value=todayLocal();
 function val(k){var e=$("#f_"+k);return e?e.value.trim():""}
+function minAmount(){var n=parseFloat((val("minimum")||"").replace(/[^0-9.]/g,""));return isFinite(n)?n:0}
+function fmtUSD(n){return "US$"+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function sync(){$$("[data-fill]").forEach(function(el){var k=el.getAttribute("data-fill"),v=val(k);
  if(v&&(k==="signDate"||k==="termStart"||k==="termEnd"))v=fmtDate(v);
+ if(k==="minimum")v=fmtUSD(Math.max(30000,minAmount()||30000));
  el.textContent=v||el.getAttribute("data-ph")})}
 $$("[data-field]").forEach(function(e){e.addEventListener("input",sync);e.addEventListener("change",sync)}); sync();
 var c=$("#sig"),x=c.getContext("2d"),drawing=false,drawn=false,last=null;
@@ -243,6 +254,7 @@ var m=$("#msg"),miss=[];
 if(!val("partyB"))miss.push("Party B name");
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid Party B email");
 if(!val("signatory"))miss.push("authorised representative");
+if(minAmount()<30000)miss.push("a minimum commitment of at least US$30,000 per month (no lower tier)");
 if(!drawn)miss.push("handwritten signature");
 if(!$("#agree").checked)miss.push("the agreement checkbox");
 if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return false}
@@ -256,7 +268,7 @@ var lines=["Nanhai Data Port Token Exchange — signed contract submission","",
 "Country: "+val("countryB"),"Document: "+val("regType")+" "+val("regNo"),"Email: "+val("emailB"),
 "Address: "+val("addressB"),"Phone: "+val("phoneB"),"Contract No.: "+val("contractNo"),
 "Resource account: "+val("account"),"Term: "+val("termStart")+" to "+val("termEnd"),
-"Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
+"Minimum commitment: "+fmtUSD(minAmount())+" per month","Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
 "Signing date: "+val("signDate"),"Contract language signed: English","",
 "The signed contract PDF is attached. Please countersign and confirm in writing."];
 var subj="[Contract] "+val("partyB")+" — Nanhai Data Port Token Exchange";
@@ -298,13 +310,14 @@ EXTRA.forEach(function(k){var e=$("#f_"+k);e.addEventListener("input",function()
 renderSpecial();
 $("#clearDraft").addEventListener("click",function(){try{localStorage.removeItem(DKEY)}catch(e){}
  $$("[data-field]").forEach(function(e){if(e.id!=="f_partyA")e.value=""});EXTRA.forEach(function(k){$("#f_"+k).value=""});
- $("#f_signDate").value=todayLocal();sync();renderSpecial()});
+ $("#f_minimum").value="30000";$("#f_signDate").value=todayLocal();sync();renderSpecial()});
 // Generate only after the key details are complete
 $("#genBtn").addEventListener("click",function(){
  var m=$("#genMsg"),miss=[];
  if(!val("partyB"))miss.push("Party B name");
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid email");
  if(!val("signatory"))miss.push("authorised representative");
+ if(minAmount()<30000)miss.push("a minimum commitment of at least US$30,000 per month (no lower tier)");
   if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return}
  $("#f_signDate").value=todayLocal();
  sync();renderSpecial();saveDraft();
