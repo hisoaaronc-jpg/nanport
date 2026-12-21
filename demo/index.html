@@ -25,13 +25,13 @@
 <video autoplay muted loop controls playsinline preload="metadata" data-gateway-clip style="width:100%;max-width:854px;border-radius:12px"></video>
 <p class="sub" style="margin-top:10px">Model: wan3.0-video · Text to video · 720p · 4 seconds, looped with harbour sound · via api.aaronalphax.com</p></section>
 <section id="qualify"><div class="kick">Qualification</div><h2>Enterprise qualification</h2>
-<p class="sub">US$30,000 a month is the minimum commitment under the upstream enterprise contract. There is no lower tier and no visitor quota. Three fields are required. Tell us the volume as it is; we answer fit or no fit. Rates are not published: the rate schedule is confirmed in writing before activation.</p>
+<p class="sub">US$30,000 is the minimum order under the upstream enterprise contract. There is no lower tier and no visitor quota. Three fields are required. Tell us the volume as it is; we answer fit or no fit. Rates are not published: the rate schedule is confirmed in writing before activation.</p>
 <div class="card" style="max-width:640px">
 <p><label>Company<br><input id="c" style="width:100%"></label></p>
 <p><label>Country (optional)<br><input id="ct" style="width:100%"></label></p>
 <p><label>Work email<br><input id="e" type="email" style="width:100%"></label></p>
 <p><label>Live model you need<br><select id="m" style="width:100%"><option>wan3.0-video — text-to-video</option><option>wan3.0-video-prime — text-to-video</option><option>wan2.7-image-pro — text-to-image</option><option>Xing4.1-Preview — text</option></select></label></p>
-<p><label>Does your monthly volume meet the US$30,000 minimum?<br><select id="q" style="width:100%"><option value="">Select one</option><option>Yes — at or above US$30,000 a month</option><option>Not yet — below the minimum</option><option>Unsure — volume below, please judge</option></select></label></p>
+<p><label>Does your order meet the US$30,000 minimum order?<br><select id="q" style="width:100%"><option value="">Select one</option><option>Yes — at or above the US$30,000 minimum order</option><option>Not yet — below the minimum</option><option>Unsure — volume below, please judge</option></select></label></p>
 <p><label>Volume, use case, current route (optional — one line is enough)<br><textarea id="u" rows="4" style="width:100%" placeholder="Calls or minutes a month, what you produce, how you reach the model today and what breaks"></textarea></label></p>
 <p><button class="btn gold" id="go">Send qualification</button> <button class="btn" id="cp" type="button">Copy instead</button></p><p class="sub">No mail app? Copy the text and send it to <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> from wherever you work.</p>
 <p class="sub" id="msg"></p></div></section>
@@ -46,9 +46,9 @@ var body='Company: '+c+'
 Country: '+v('ct')+'
 Email: '+e+'
 Model: '+v('m')+'
-Meets US$30,000/month minimum: '+q+'
+Meets US$30,000 minimum order: '+q+'
 Volume, use case and current route: '+v('u');
 location.href='mailto:hisoaaronc@gmail.com?subject='+encodeURIComponent('Enterprise qualification - '+c)+'&body='+encodeURIComponent(body);
 };
-document.getElementById('cp').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()};var t='Company: '+v('c')+'\nCountry: '+v('ct')+'\nEmail: '+v('e')+'\nModel: '+v('m')+'\nMeets US$30,000/month minimum: '+v('q')+'\nVolume: '+v('u');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('msg').textContent='Copied. Send it to hisoaaronc@gmail.com.'},function(){document.getElementById('msg').textContent=t})};
+document.getElementById('cp').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()};var t='Company: '+v('c')+'\nCountry: '+v('ct')+'\nEmail: '+v('e')+'\nModel: '+v('m')+'\nMeets US$30,000 minimum order: '+v('q')+'\nVolume: '+v('u');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('msg').textContent='Copied. Send it to hisoaaronc@gmail.com.'},function(){document.getElementById('msg').textContent=t})};
 </script><script src="/demo/wan3-gateway.js?v=20261221-horn"></script></body></html>

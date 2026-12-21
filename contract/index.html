@@ -97,8 +97,8 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div><label for="f_account">Resource account</label><input id="f_account" data-field="account" type="text"></div>
 <div><label for="f_termStart">Term start</label><input id="f_termStart" data-field="termStart" type="date"></div>
 <div><label for="f_termEnd">Term end</label><input id="f_termEnd" data-field="termEnd" type="date"></div>
-<div><label for="f_minimum">Minimum commitment (US$ / month) *</label><input id="f_minimum" data-field="minimum" type="number" value="30000" min="30000" step="1000" inputmode="numeric"><p class="hint" style="margin-top:6px">US$30,000 minimum. Can be raised, not lowered.</p></div>
-<div><label for="f_prepay">Prepaid amount (e.g. US$30,000)</label><input id="f_prepay" data-field="prepay" type="text"><p class="hint" style="margin-top:6px">At least the monthly minimum commitment.</p></div>
+<div><label for="f_minimum">Minimum order (US$) *</label><input id="f_minimum" data-field="minimum" type="number" value="30000" min="30000" step="1000" inputmode="numeric"><p class="hint" style="margin-top:6px">US$30,000 minimum order. Can be raised, not lowered.</p></div>
+<div><label for="f_prepay">Prepaid amount (e.g. US$30,000)</label><input id="f_prepay" data-field="prepay" type="text"><p class="hint" style="margin-top:6px">At least the minimum order.</p></div>
 <div><label for="f_signatory">Authorised representative *</label><input id="f_signatory" data-field="signatory" type="text"></div>
 <div><label for="f_title">Title</label><input id="f_title" data-field="title" type="text"></div>
 <div><label for="f_signDate">Signing date</label><input id="f_signDate" data-field="signDate" type="date"></div></div>
@@ -143,7 +143,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <p>2.3 The models enabled, their prices are as set out in Appendix 2 and as confirmed by both parties in writing (including by email). The price of any model not listed must be separately confirmed in writing before use.</p>
 <p>2.4 The account and API key are activated after Party B&#x27;s prepayment is received. Service stops when the balance is exhausted and resumes after a further prepayment. Party A does not guarantee the continued availability of any single upstream account; if changes occur, Party B shall cooperate with Party A on account or routing changes.</p>
 <h3>3. Fees and Settlement</h3>
-<p>3.1 Settlement is by prepayment. The minimum commitment is <span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span> per month. Within five business days after this Contract takes effect, Party B shall pay the prepaid amount agreed in the Business Statement, from which Party A deducts actual usage. When the prepaid balance falls below 20% of the amount payable for the current period, Party A will notify Party B to top up, and Party B shall do so within five business days of receiving the notice. Unused prepaid amounts are reconciled monthly and refunded by the original payment route; failed generations are refunded or deducted from the bill. After termination and final settlement, any remaining prepaid balance shall be refunded by Party A, without interest, by the original payment route within five business days.</p>
+<p>3.1 Settlement is by prepayment. The minimum order is <span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span>. Within five business days after this Contract takes effect, Party B shall pay the prepaid amount agreed in the Business Statement, from which Party A deducts actual usage. When the prepaid balance falls below 20% of the amount payable for the current period, Party A will notify Party B to top up, and Party B shall do so within five business days of receiving the notice. Unused prepaid amounts are reconciled monthly and refunded by the original payment route; failed generations are refunded or deducted from the bill. After termination and final settlement, any remaining prepaid balance shall be refunded by Party A, without interest, by the original payment route within five business days.</p>
 <p>3.2 Before the sixth business day of each month, Party A shall email the bill for the preceding month, including resource usage and the total calculated at the agreed rates. If Party B disputes a bill, it shall first pay the billed amount and raise the dispute in writing within five business days of receipt; any confirmed error will be adjusted in the next settlement cycle.</p>
 <p>3.3 The settlement currency is US dollars (or another currency confirmed by both parties in writing). Bank transfer charges are borne by Party B. The receiving account is as stated in Appendix 1 and confirmed by Party A in writing.</p>
 <p>3.4 In cross-border transactions, each party bears and files the taxes of its own country or region. Billed amounts exclude taxes in Party B&#x27;s location; Party B shall not deduct such taxes when paying, so that the amount actually received by Party A equals the billed amount.</p>
@@ -196,17 +196,17 @@ Date: <span class="fill" data-fill="signDate" data-ph="____________">___________
 </div>
 <div><h3>Appendix 1: Business Statement</h3><table class="ct">
 <tr><th>Party A</th><td><span class="fill" translate="no" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></td></tr><tr><th>Party B</th><td><span class="fill" data-fill="partyB" data-ph="____________">____________</span></td></tr>
-<tr><th>Term</th><td>From <span class="fill" data-fill="termStart" data-ph="____________">____________</span> to <span class="fill" data-fill="termEnd" data-ph="____________">____________</span>. The initial term is one year from activation, prepaid monthly. Unless either party gives written notice of termination at least 15 days before expiry, the term automatically extends by one year.</td></tr>
+<tr><th>Term</th><td>From <span class="fill" data-fill="termStart" data-ph="____________">____________</span> to <span class="fill" data-fill="termEnd" data-ph="____________">____________</span>. The initial term is one year from activation, prepaid. Unless either party gives written notice of termination at least 15 days before expiry, the term automatically extends by one year.</td></tr>
 <tr><th>Resource account</th><td><span class="fill" data-fill="account" data-ph="____________">____________</span>; Party B email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span>; Party A email: hisoaaronc@gmail.com</td></tr>
 <tr><th>Pricing</th><td>See Appendix 2. The price of any model not listed must be confirmed in writing before use. If the original price cannot be performed due to vendor policy or market changes, this is not a breach by Party A and the parties shall negotiate subsequent performance.</td></tr>
-<tr><th>Minimum commitment</th><td><span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span> per month</td></tr>
+<tr><th>Minimum order</th><td><span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span></td></tr>
 <tr><th>Prepaid amount</th><td><span class="fill" data-fill="prepay" data-ph="____________">____________</span></td></tr>
 <tr><th>Party A account details</th><td>Payee / bank / account number / SWIFT code: the account published on the pricing page is the current receiving account. Remit only against a signed contract and invoice; any change will be confirmed in writing and beneficiary details never change by chat.</td></tr>
 <tr><th>Party B account details</th><td>Payer / registered address / bank / account number / SWIFT code: to be confirmed separately in writing; not entered on this page.</td></tr>
 <tr><th>Contact details</th><td>Party B address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span>; phone: <span class="fill" data-fill="phoneB" data-ph="____________">____________</span>; email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span>. Party A email: hisoaaronc@gmail.com</td></tr></table>
 <h3>Appendix 2: Pricing</h3><p>1. Models covered, in two layers. The live shelf below is covered by this Contract while the models are marked live on the platform status page. Other models shown on the platform shelf (including Seedance, Doubao, ERNIE, GLM, Qwen and Xing video/VL) are on request only: quota is subject to supplier confirmation in writing before activation, and nothing on request is sold as live. If quota is unavailable, Party A will recommend the closest live alternative; no substitution without both parties' written confirmation.</p>
 <table class="ct"><tr><th>Model</th><th>Capability</th></tr><tr><td>wan3.0-video</td><td>Text-to-video</td></tr><tr><td>wan3.0-video-prime</td><td>Text-to-video, prime tier</td></tr><tr><td>wan2.7-image-pro</td><td>Text-to-image</td></tr><tr><td>Xing4.1-Preview</td><td>Text</td></tr></table>
-<p>2. The minimum commitment is <span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span> per month, being the minimum under the upstream enterprise contract through which capacity is opened. No lower tier applies. The specific rate schedule, quota and settlement currency shall be confirmed by both parties in writing before activation and form a supplementary appendix to this Contract. No rate or model availability may be inferred from any earlier draft, page or conversation.</p>
+<p>2. The minimum order is <span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span>, being the minimum order under the upstream enterprise contract through which capacity is opened. No lower tier applies. The specific rate schedule, quota and settlement currency shall be confirmed by both parties in writing before activation and form a supplementary appendix to this Contract. No rate or model availability may be inferred from any earlier draft, page or conversation.</p>
 <p>3. Boundaries, stated before payment.</p>
 <p>(a) <b>Contract first. Prepayment second. Keys third.</b> No key is issued and no capacity is reserved before a signed contract and received prepayment.</p>
 <p>(b) <b>Only what runs is sold.</b> The four models in the table above are the live shelf under this Contract; the wider shelf is on request only, as stated in paragraph 1 of this Appendix. Video is text-to-video only. Image-to-video is not open. Character consistency, packaging or logo fidelity, faces and voices are not promised. Nothing on request is sold as live, and no model is silently substituted for another without both parties' written confirmation.</p>
@@ -255,8 +255,8 @@ var m=$("#msg"),miss=[];
 if(!val("partyB"))miss.push("Party B name");
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid Party B email");
 if(!val("signatory"))miss.push("authorised representative");
-if(minAmount()<30000)miss.push("a minimum commitment of at least US$30,000 per month (no lower tier)");
-var pp=parseFloat((val("prepay")||"").replace(/[^0-9.]/g,""));if(!isFinite(pp)||pp<Math.max(30000,minAmount()))miss.push("a prepaid amount of at least the monthly minimum commitment");
+if(minAmount()<30000)miss.push("a minimum order of at least US$30,000 (no lower tier)");
+var pp=parseFloat((val("prepay")||"").replace(/[^0-9.]/g,""));if(!isFinite(pp)||pp<Math.max(30000,minAmount()))miss.push("a prepaid amount of at least the minimum order");
 if(!drawn)miss.push("handwritten signature");
 if(!$("#agree").checked)miss.push("the agreement checkbox");
 if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return false}
@@ -270,7 +270,7 @@ var lines=["Nanhai Data Port Token Exchange — signed contract submission","",
 "Country: "+val("countryB"),"Document: "+val("regType")+" "+val("regNo"),"Email: "+val("emailB"),
 "Address: "+val("addressB"),"Phone: "+val("phoneB"),"Contract No.: "+val("contractNo"),
 "Resource account: "+val("account"),"Term: "+val("termStart")+" to "+val("termEnd"),
-"Minimum commitment: "+fmtUSD(Math.max(30000,minAmount()||30000))+" per month","Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
+"Minimum order: "+fmtUSD(Math.max(30000,minAmount()||30000)),"Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
 "Signing date: "+val("signDate"),"Contract language signed: English","",
 "The signed contract PDF is attached. Please countersign and confirm in writing."];
 var subj="[Contract] "+val("partyB")+" — Nanhai Data Port Token Exchange";
@@ -319,8 +319,8 @@ $("#genBtn").addEventListener("click",function(){
  if(!val("partyB"))miss.push("Party B name");
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid email");
  if(!val("signatory"))miss.push("authorised representative");
- if(minAmount()<30000)miss.push("a minimum commitment of at least US$30,000 per month (no lower tier)");
- var pp=parseFloat((val("prepay")||"").replace(/[^0-9.]/g,""));if(!isFinite(pp)||pp<Math.max(30000,minAmount()))miss.push("a prepaid amount of at least the monthly minimum commitment");
+ if(minAmount()<30000)miss.push("a minimum order of at least US$30,000 (no lower tier)");
+ var pp=parseFloat((val("prepay")||"").replace(/[^0-9.]/g,""));if(!isFinite(pp)||pp<Math.max(30000,minAmount()))miss.push("a prepaid amount of at least the minimum order");
   if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return}
  $("#f_signDate").value=todayLocal();
  sync();renderSpecial();saveDraft();

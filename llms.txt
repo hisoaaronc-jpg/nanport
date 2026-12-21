@@ -28,9 +28,9 @@ The models page lists China's leading families as a shelf: Alibaba Qwen, ByteDan
 
 ## Terms, plainly
 
-- Enterprise contracts from US$30,000 per month, one year, prepaid; unused balance reconciled the following month and returned by the original route.
+- Enterprise contracts from a US$30,000 minimum order, one year, prepaid; unused balance reconciled the following month and returned by the original route.
 - Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
-- A pilot, where one is agreed, runs at the same US$30,000 monthly minimum, with its duration written into the contract. There is no smaller prepayment, no lower tier and no visitor quota. Before any contract, verify the public proof: https://aaronalphax.com/proof/
+- A pilot, where one is agreed, runs at the same US$30,000 minimum order, with its duration written into the contract. There is no smaller prepayment, no lower tier and no visitor quota. Before any contract, verify the public proof: https://aaronalphax.com/proof/
 
 ## Pages
 
