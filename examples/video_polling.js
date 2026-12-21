@@ -1,5 +1,5 @@
 // Nanhai Data Port — async text-to-video, submit once, poll with backoff.
-// Keys open after contract and prepayment (US$30,000 minimum order). Keep the key server-side.
+// Keys open after contract and prepayment (contracted enterprise minimum). Keep the key server-side.
 const KEY = process.env.NANHAI_API_KEY, BASE = "https://api.aaronalphax.com";
 const h = { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
 // Never auto-retry a submit whose response you did not see: a second submit is a second deduction.

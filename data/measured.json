@@ -87,6 +87,4 @@
   ],
   "onboarding_not_sold": 4
  },
- "method": "20 sequential curl requests per endpoint, fresh connection each time (DNS+TLS included), operations host, 2026-12-21 07:41 UTC",
- "minimum_order_usd": 30000
-}
+ "method": "20 sequential curl requests per endpoint, fresh connection each time (DNS+TLS included), operations host, 2026-12-21 07:41 UTC"}
