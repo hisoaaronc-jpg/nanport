@@ -11,7 +11,11 @@ Models are everywhere. Passage is not. The port carries a Teochew merchant tradi
 - wan2.7-image-pro — text-to-image only; asynchronous job with polling.
 - Xing4.1-Preview — text chat completions, non-streaming.
 
-Models marked Onboarding in the catalogue are not callable and are not charged. Image-to-video, image editing, product packaging fidelity and character consistency are not sold here today.
+Models marked Onboarding in the catalogue are not callable and are not charged.
+
+## Shelf, on request
+
+The models page lists China's leading families as a shelf: Alibaba Qwen, ByteDance Seedance and Doubao, Baidu ERNIE, Zhipu GLM, and Telecom Xing video/VL are on request, with quota subject to supplier confirmation in writing before activation. If quota for a requested model is unavailable, the closest live alternative package is recommended instead. No model is silently substituted for another. Image-to-video, image editing, product packaging fidelity and character consistency are not sold here today.
 
 ## API
 
@@ -39,6 +43,10 @@ Models marked Onboarding in the catalogue are not callable and are not charged. 
 - [Wan API](https://aaronalphax.com/wan-3-api/)
 - [Wan API for Thailand teams](https://aaronalphax.com/wan-api-thailand/) — remote service; no Bangkok office is claimed.
 - [Chinese AI API for Southeast Asia](https://aaronalphax.com/chinese-ai-api-southeast-asia/)
+- [Developers](https://aaronalphax.com/developers/) — five-step onboarding and read-only inspection before any contract.
+- [Compare](https://aaronalphax.com/compare/)
+- [Notes](https://aaronalphax.com/notes/)
+- [Security](https://aaronalphax.com/security/)
 - [Contract](https://aaronalphax.com/contract/)
 - [Demo](https://aaronalphax.com/demo/) — real generated footage, not live generation.
 - [Privacy](https://aaronalphax.com/privacy/) / [Terms](https://aaronalphax.com/terms/)
