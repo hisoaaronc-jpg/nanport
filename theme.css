@@ -1,0 +1,34 @@
+/* Day / night. Dark is the harbour default; light is daylight at the same port. */
+#themeBtn{position:fixed;left:16px;bottom:16px;z-index:120;padding:11px 17px;border-radius:999px;border:1px solid rgba(240,236,227,.22);background:#0e1622;color:#f0ece3;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer}
+#themeBtn:hover{border-color:#e8b36a;color:#e8b36a}
+html[data-theme="light"]{color-scheme:light;
+  --bg:#f7f4ec;--bg2:#fffdf7;--panel:#fffdf7;--sea:#f7f4ec;--sea2:#fffdf7;--raise:#fffdf7;--deep:#efe9db;
+  --line:rgba(23,32,43,.14);--line2:rgba(23,32,43,.28);
+  --tx:#17202b;--ink:#17202b;--mut:#4d5a6a;--muted:#4d5a6a;--faint:#77828f;
+  --acc:#9a6a1f;--gold:#9a6a1f;--warm:#9a6a1f;--good:#1e7a3c;--live:#1e7a3c;--bad:#b3402e;--code:#f0ebdd}
+html[data-theme="light"] body{background:#f7f4ec!important;color:#17202b!important}
+html[data-theme="light"] #themeBtn{background:#fffdf7;color:#17202b;border-color:rgba(23,32,43,.25)}
+html[data-theme="light"] #themeBtn:hover{border-color:#9a6a1f;color:#9a6a1f}
+html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] strong,html[data-theme="light"] b{color:#17202b}
+html[data-theme="light"] p,html[data-theme="light"] li,html[data-theme="light"] td,html[data-theme="light"] .sub,html[data-theme="light"] .lede,html[data-theme="light"] .muted,html[data-theme="light"] footer,html[data-theme="light"] label{color:#4d5a6a!important}
+html[data-theme="light"] a{color:#9a6a1f}
+html[data-theme="light"] .brand,html[data-theme="light"] footer .fbrand,html[data-theme="light"] nav .links a:hover{color:#17202b!important}
+html[data-theme="light"] .label,html[data-theme="light"] .kick,html[data-theme="light"] .caption,html[data-theme="light"] th,html[data-theme="light"] .foot,html[data-theme="light"] .soon{color:#77828f!important}
+html[data-theme="light"] .top{background:rgba(247,244,236,.94)!important;border-bottom-color:rgba(23,32,43,.14)!important}
+html[data-theme="light"] .card,html[data-theme="light"] .panel,html[data-theme="light"] .stat,html[data-theme="light"] .faq details,html[data-theme="light"] .band{background:#fffdf7!important;border-color:rgba(23,32,43,.14)!important}
+html[data-theme="light"] .band{background:#efe9db!important}
+html[data-theme="light"] pre,html[data-theme="light"] code{background:#f0ebdd!important;color:#33404f!important;border-color:rgba(23,32,43,.14)!important}
+html[data-theme="light"] .panel pre,html[data-theme="light"] .panel .k{color:#33404f!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fffdf7!important;color:#17202b!important;border-color:rgba(23,32,43,.28)!important}
+html[data-theme="light"] .btn{background:#17202b!important;color:#f7f4ec!important}
+html[data-theme="light"] .btn:hover,html[data-theme="light"] .btn.gold,html[data-theme="light"] .cta{background:#9a6a1f!important;color:#fffdf7!important}
+html[data-theme="light"] .btn.ghost{background:transparent!important;color:#17202b!important;border-color:rgba(23,32,43,.35)!important}
+html[data-theme="light"] .live,html[data-theme="light"] .tag{color:#1e7a3c!important}
+html[data-theme="light"] .auth{background:linear-gradient(160deg,#fff8ea,#f7f4ec 58%)!important}
+html[data-theme="light"] .auth input{background:#fffdf7!important}
+html[data-theme="light"] .tabs{background:#efe9db!important}
+html[data-theme="light"] .tabs button.on{background:#fffdf7!important;color:#17202b!important}
+html[data-theme="light"] svg.sea{opacity:.30}
+html[data-theme="light"] .frame{box-shadow:0 0 80px rgba(154,106,31,.14)}
+html[data-theme="light"] #hk-human>button{background:#fffdf7!important;color:#17202b!important;border-color:rgba(23,32,43,.25)!important}
+html[data-theme="light"] section,html[data-theme="light"] footer,html[data-theme="light"] .rows,html[data-theme="light"] .row,html[data-theme="light"] .models,html[data-theme="light"] .model,html[data-theme="light"] td,html[data-theme="light"] .settle div{border-color:rgba(23,32,43,.14)!important}
