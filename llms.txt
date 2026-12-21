@@ -70,3 +70,6 @@ The models page lists China's leading families as a shelf: Alibaba Qwen, ByteDan
 ## Contact
 
 - Nanhai Data Port — hisoaaronc@gmail.com — https://aaronalphax.com — X: https://x.com/NanhaiDataPort (@NanhaiDataPort)
+
+Metering verified 2026-12-21: billed production call, used 0->1, remaining 20->19, statement status 200.
+Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic; PayPal business checkout pending review approval, not yet live.
