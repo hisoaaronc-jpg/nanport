@@ -34,9 +34,9 @@ table.ct th{background:#eef1f7;white-space:nowrap}
 .lic{display:flex;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 6px}
 .lic .t{flex:1;min-width:0}.lic h2{font-size:15px;margin:0 0 4px;letter-spacing:.01em}
 .lic p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.6}
-.lic a.thumb{flex:0 0 216px;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line2);line-height:0}
+.lic a.thumb{flex:0 0 168px;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line2);line-height:0}
 .lic img{width:100%;height:auto;display:block}
-@media(max-width:640px){.lic{flex-direction:column;align-items:stretch}.lic a.thumb{flex:none;width:100%}}
+@media(max-width:640px){.lic{flex-direction:column;align-items:stretch}.lic a.thumb{flex:none;width:200px;margin:0 auto}}
 @media(max-width:640px){.siggrid{grid-template-columns:1fr} table.ct th{white-space:normal}}
 textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;margin-top:6px}
 textarea{min-height:110px;resize:vertical;line-height:1.6}
@@ -62,8 +62,9 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div class="note">Complete the key details to generate your agreement, then sign, save it as a PDF and email it to hisoaaronc@gmail.com. Your entries stay in your browser; nothing is stored on a server. Do not enter bank details here.</div>
 <section class="lic" aria-label="Party A registration">
 <div class="t"><h2>Party A registration</h2>
-<p><span lang="zh-CN" translate="no">广州新侨科技发展有限公司</span> (Guangzhou Xinqiao Technology Development Company Limited), registered in Guangzhou, China. The business licence copy is shown here for contract verification; tap it to view it at full size.</p></div>
-<a class="thumb" href="/contract/business-licence.svg" target="_blank" rel="noopener"><img src="/contract/business-licence.svg" alt="Business licence of Guangzhou Xinqiao Technology Development Company Limited" width="1400" height="985" loading="lazy"></a>
+<p><span lang="zh-CN" translate="no">广州新侨科技发展有限公司</span><br>Guangzhou Xinqiao Technology Development Company Limited</p>
+<p style="margin-top:8px">Scan the official verification code from our business licence to verify the company on the Guangzhou market regulation authority website, or tap the code to open it.</p></div>
+<a class="thumb" href="https://air.scjgj.gz.gov.cn/publicity/#/?uniscid=inRUL3Ur61lCZG7NQv3fyZWD9LAOymYbubDqo2tJ0YBbZbSPfLp8TeDkhG%2FBc%2BzN" target="_blank" rel="noopener"><img src="/contract/official-verification-qr.svg" alt="Official company verification QR code" width="360" height="360" loading="lazy"></a>
 </section>
 <div class="fgrid"><div><label for="f_partyA">Party A (service provider)</label><input id="f_partyA" data-field="partyA" type="text" value="Guangzhou Xinqiao Technology Development Company Limited" readonly></div>
 <div><label for="f_partyB">Party B (client) name *</label><input id="f_partyB" data-field="partyB" type="text"></div>
