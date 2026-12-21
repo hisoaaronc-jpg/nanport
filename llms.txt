@@ -62,6 +62,10 @@ The models page lists China's leading families as a shelf: Alibaba Qwen, ByteDan
 - [Route data](https://aaronalphax.com/data/routes/)
 - [RSS](https://aaronalphax.com/feed.xml)
 
+- [Architecture](https://aaronalphax.com/architecture/) — five-element self-audit with honest scores; fire (first real order) is zero until it happens.
+- [Chinese AI API for US teams](https://aaronalphax.com/chinese-ai-api-for-us-teams/) — Hong Kong and Portland bridge, English contract.
+- [Enterprise Wan video API](https://aaronalphax.com/wan-video-api-enterprise/) — qualification, contract, prepayment, ledger.
+
 ## Offices
 
 - Hong Kong office — 22/F, Holiday Inn Golden Mile, 50 Nathan Road, Tsim Sha Tsui, Kowloon, Hong Kong
