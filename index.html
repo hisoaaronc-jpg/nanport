@@ -132,143 +132,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}
 
 
-/* Aaron companion */
-#aaron-pet{position:fixed;right:18px;bottom:18px;z-index:60;width:172px;font-family:var(--sans);user-select:none;-webkit-user-select:none;touch-action:none}
-#aaron-pet .bubble{background:rgba(255,253,247,.96);border:1px solid rgba(169,113,63,.35);border-radius:18px 18px 18px 6px;padding:10px 12px;box-shadow:0 14px 40px rgba(23,32,43,.16);font-size:13px;line-height:1.45;color:var(--ink)}
-#aaron-pet .bubble b{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-#aaron-pet .dot{width:8px;height:8px;border-radius:50%;background:#c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.16)}
-#aaron-pet.live .dot{background:var(--live);box-shadow:0 0 0 4px rgba(46,125,79,.16)}
-#aaron-pet .msg{margin-top:4px;color:var(--muted);min-height:38px}
-#aaron-pet .clock{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px}
-#aaron-pet .stage{position:relative;height:142px;cursor:grab}
-#aaron-pet .stage:active{cursor:grabbing}
-#aaron-pet{transition:left 3.6s ease-in-out,top 3.6s ease-in-out}
-#aaron-pet.dragging{transition:none}
-#aaron-pet .bubble{animation:bubbleFloat 4.5s ease-in-out infinite;transform-origin:20% 100%}
-@keyframes bubbleFloat{50%{transform:translateY(-3px) rotate(-.4deg)}}
-#aaron-pet .dot{animation:dotPulse 1.8s ease-in-out infinite}
-@keyframes dotPulse{50%{transform:scale(1.35)}}
-#aaron-pet svg{width:132px;height:142px;display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 12px 14px rgba(23,32,43,.18));animation:aaronBob 2.6s ease-in-out infinite;transform-origin:50% 92%}
-#aaron-pet.jump svg{animation:aaronJump .7s ease}
-#aaron-pet.spin svg{animation:aaronSpin .85s ease}
-#aaron-pet.walking svg{animation:aaronWalk .42s ease-in-out infinite}
-#aaron-pet.walking.face-left svg{animation:aaronWalkL .42s ease-in-out infinite}
-@keyframes aaronBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
-@keyframes aaronJump{30%{transform:translateY(-28px) rotate(-4deg) scale(1.04)}55%{transform:translateY(-30px) rotate(3deg)}75%{transform:translateY(3px) scale(1.05,.92)}}
-@keyframes aaronSpin{40%{transform:translateY(-18px) rotate(-8deg) scaleX(-1)}80%{transform:translateY(-6px) rotate(4deg) scaleX(1)}}
-@keyframes aaronWalk{0%,100%{transform:translateY(0) rotate(2.5deg)}50%{transform:translateY(-9px) rotate(-2.5deg)}}
-@keyframes aaronWalkL{0%,100%{transform:translateY(0) rotate(-2.5deg) scaleX(-1)}50%{transform:translateY(-9px) rotate(2.5deg) scaleX(-1)}}
-#aaron-pet .eye{transform-box:fill-box;transform-origin:center;animation:aaronBlink 4.4s infinite}
-@keyframes aaronBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-#aaron-pet .head{transform-box:fill-box;transform-origin:50% 85%;animation:headTilt 5.2s ease-in-out infinite}
-@keyframes headTilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.4deg) translateY(-1px)}}
-#aaron-pet .arm-l{transform-box:fill-box;transform-origin:85% 8%;animation:armSway 2.6s ease-in-out infinite}
-#aaron-pet .arm-r{transform-box:fill-box;transform-origin:12% 8%;animation:armSway 2.6s ease-in-out -1.3s infinite}
-@keyframes armSway{50%{transform:rotate(7deg)}}
-#aaron-pet.wave .arm-l,#aaron-pet .stage:hover .arm-l{animation:armWave .55s ease-in-out 4}
-@keyframes armWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-42deg)}}
-#aaron-pet .tail{transform-box:fill-box;transform-origin:90% 90%;animation:tailWag 1.5s ease-in-out infinite}
-@keyframes tailWag{50%{transform:rotate(14deg)}}
-#aaron-pet .token-glow{transform-box:fill-box;transform-origin:center;animation:tokenPulse 1.9s ease-in-out infinite}
-#aaron-pet .token-core{transform-box:fill-box;transform-origin:center;animation:tokenPulse 1.9s ease-in-out infinite}
-@keyframes tokenPulse{50%{transform:scale(1.22);opacity:.75}}
-#aaron-pet .shadow{transform-box:fill-box;transform-origin:center;animation:shadowPulse 2.6s ease-in-out infinite}
-@keyframes shadowPulse{50%{transform:scaleX(.82);opacity:.65}}
-#aaron-pet .spark{position:absolute;left:50%;top:38%;width:8px;height:8px;border-radius:50%;pointer-events:none;opacity:0}
-#aaron-pet.burst .spark{animation:sparkFly .8s ease-out forwards}
-@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
-#aaron-pet .elements5{display:grid;gap:4px;background:rgba(255,253,247,.88);border:1px solid var(--line);border-radius:14px;padding:9px 11px;backdrop-filter:blur(8px)}
-#aaron-pet .el{display:grid;grid-template-columns:38px 1fr 30px;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;color:var(--muted)}
-#aaron-pet .bar{height:5px;border-radius:99px;background:rgba(23,32,43,.1);overflow:hidden}
-#aaron-pet .bar i{display:block;height:100%;border-radius:99px;transition:width 1s ease}
-#aaron-pet .min{position:absolute;top:-8px;right:-4px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fffdf7;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}
-#aaron-pet.hidden .bubble,#aaron-pet.hidden .elements5,#aaron-pet.hidden .stage{display:none}
-#aaron-pet.hidden{width:auto}
-#aaron-pet .wake{display:none;border:1px solid rgba(169,113,63,.4);background:#fffdf7;color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:650;cursor:pointer;box-shadow:0 12px 30px rgba(23,32,43,.16)}
-#aaron-pet.hidden .wake{display:block}
-@media(max-width:640px){#aaron-pet{right:10px;bottom:10px;width:148px}#aaron-pet .stage{height:122px}#aaron-pet svg{width:112px;height:122px}#aaron-pet .bubble{font-size:12px}}
-@media(prefers-reduced-motion:reduce){#aaron-pet,#aaron-pet svg,#aaron-pet .bubble,#aaron-pet .eye,#aaron-pet .head,#aaron-pet .arm-l,#aaron-pet .arm-r,#aaron-pet .tail,#aaron-pet .token-glow,#aaron-pet .token-core,#aaron-pet .shadow,#aaron-pet .dot{animation:none!important;transition:none!important}}
-/* Aaron world panel */
-#aaron-world{position:fixed;inset:0;z-index:90;display:none;background:rgba(23,32,43,.42);backdrop-filter:blur(8px);font-family:var(--sans)}
-#aaron-world.open{display:block}
-#aaron-world .sheet{position:absolute;inset:18px;max-width:1120px;margin:auto;background:linear-gradient(180deg,#fff8ea,#f7ecd7 58%,#e9dcc2);border:1px solid rgba(169,113,63,.4);border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(23,32,43,.35);display:grid;grid-template-columns:1.15fr .85fr}
-#aaron-world .scene{position:relative;min-height:320px;overflow:hidden;background:linear-gradient(180deg,#ffe9bd 0,#fdf3dc 42%,#bfe0e8 43%,#7fb6c6 72%,#e3d3b8 73%)}
-#aaron-world .scene svg{position:absolute;inset:0;width:100%;height:100%}
-#aaron-world .world-head{position:absolute;left:24px;top:22px;z-index:3;color:var(--ink)}
-#aaron-world .world-head small{font-family:var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--warm);font-size:11px}
-#aaron-world .world-head h2{font-size:clamp(34px,5vw,58px);line-height:.95;letter-spacing:-.04em;margin:6px 0}
-#aaron-world .world-head p{color:var(--muted);max-width:34ch}
-#aaron-world .quest{position:absolute;left:24px;bottom:22px;z-index:3;display:flex;gap:8px;flex-wrap:wrap;max-width:92%}
-#aaron-world .quest span,#aaron-world .preview{border:1px solid rgba(169,113,63,.45);background:rgba(255,253,247,.9);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:650;color:var(--ink)}
-#aaron-world .preview{cursor:pointer}
-#aaron-world .preview:hover{border-color:var(--fire);color:var(--fire)}
-#aaron-world .chat{display:flex;flex-direction:column;min-height:0;background:rgba(255,253,247,.96)}
-#aaron-world .chat-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line)}
-#aaron-world .chat-head b{font-size:18px}#aaron-world .chat-head p{color:var(--muted);font-size:13px;margin-top:2px}
-#aaron-world .close{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;flex:none}
-#aaron-world .log{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:10px;min-height:220px}
-#aaron-world .turn{max-width:88%;padding:11px 14px;border-radius:18px;line-height:1.5;font-size:14.5px}
-#aaron-world .turn.aaron{align-self:flex-start;background:#f3e7cf;border-bottom-left-radius:6px;color:var(--ink)}
-#aaron-world .turn.you{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
-#aaron-world .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 12px}
-#aaron-world .chips button{border:1px solid rgba(169,113,63,.45);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;font-weight:600;color:var(--ink)}
-#aaron-world .chips button:hover{border-color:var(--fire);color:var(--fire)}
-#aaron-world form{display:flex;gap:10px;padding:14px 22px 20px;border-top:1px solid var(--line)}
-#aaron-world input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:13px 16px;font:inherit;background:#fff;color:var(--ink)}
-#aaron-world form button{border:0;border-radius:999px;padding:13px 20px;background:var(--fire);color:#fff;font-weight:700;cursor:pointer}
-#aaron-world .note{padding:0 22px 16px;color:var(--faint);font-size:12px}
-#aaron-world .note a{color:var(--warm);font-weight:650}
-#aaron-world .scene .sun{transform-box:fill-box;transform-origin:center;animation:sunPulse 4s ease-in-out infinite}
-@keyframes sunPulse{50%{transform:scale(1.07)}}
-#aaron-world .scene .waves path{animation:waveDrift 5s linear infinite}
-@keyframes waveDrift{to{stroke-dashoffset:-60}}
-#aaron-world .scene .route{stroke-dasharray:2 10;animation:routeMarch 1.4s linear infinite}
-@keyframes routeMarch{to{stroke-dashoffset:-24}}
-#aaron-world .scene .world-aaron{animation:worldBob 2.8s ease-in-out infinite}
-@keyframes worldBob{0%,100%{transform:translate(395px,300px) scale(1.15)}50%{transform:translate(395px,292px) scale(1.15)}}
-#aaron-world.talking .scene .world-aaron{animation:worldTalk .5s ease-in-out 6}
-@keyframes worldTalk{0%,100%{transform:translate(395px,300px) scale(1.15)}50%{transform:translate(395px,288px) scale(1.15) rotate(-1.5deg)}}
-#aaron-world .scene .boat{animation:boatBob 3.4s ease-in-out infinite}
-@keyframes boatBob{50%{transform:translateY(-7px) rotate(-.8deg)}}
-#aaron-world.lit .scene .boat{animation:boatSail 2.2s ease forwards}
-@keyframes boatSail{to{transform:translate(150px,-6px) rotate(-1deg)}}
-#aaron-world .lantern-glow{opacity:0;transition:opacity .8s}
-#aaron-world.lit .lantern-glow{animation:lanternFlicker 1.6s ease-in-out infinite}
-@keyframes lanternFlicker{50%{opacity:.65}}
-#aaron-world.lit .lantern-glow{opacity:1}
-#aaron-world .boat{transition:transform 1.6s ease}
-#aaron-world.lit .boat{transform:translateX(150px)}
-@media(max-width:820px){#aaron-world .sheet{inset:0;border-radius:0;grid-template-columns:1fr;grid-template-rows:42% 58%}#aaron-world .scene{min-height:0}#aaron-world .world-head{left:18px;top:16px}#aaron-world .world-head p{display:none}#aaron-world .quest{left:18px;bottom:14px}#aaron-world .log{min-height:0}}
-@media(prefers-reduced-motion:reduce){#aaron-world .boat,#aaron-world .scene .sun,#aaron-world .scene .waves path,#aaron-world .scene .route,#aaron-world .scene .world-aaron,#aaron-world.lit .lantern-glow{animation:none!important}}
 
-/* Aaron real character + game scene (2026-12-22) */
-#aaron-pet{width:158px;right:16px;bottom:16px}
-#aaron-pet .stage{height:196px;border-radius:26px;overflow:hidden;box-shadow:0 22px 54px rgba(23,32,43,.30);border:1px solid rgba(255,255,255,.55);cursor:pointer;background:#1b2a4a}
-#aaron-pet .aaron-real{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;animation:aaronBob 3.2s ease-in-out infinite;transform-origin:50% 92%}
-#aaron-pet.jump .aaron-real{animation:aaronJump .7s ease}
-#aaron-pet.spin .aaron-real{animation:aaronSpin .85s ease}
-#aaron-pet .nameplate{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:rgba(16,24,40,.72);color:#fff;backdrop-filter:blur(8px);font-size:13px}
-#aaron-pet .nameplate small{margin-left:auto;color:#ffd9a8;font-size:11px;letter-spacing:.04em}
-#aaron-pet .nameplate b{color:#fff!important}
-#aaron-pet .bubble{margin-top:8px;padding:7px 11px;border-radius:14px;font-size:11.5px}
-#aaron-pet .msg{min-height:0}
-#aaron-pet .min{top:8px;right:8px;background:rgba(16,24,40,.55);color:#fff;border-color:rgba(255,255,255,.35);z-index:2}
-#aaron-pet.hidden .bubble,#aaron-pet.hidden .stage{display:none}
-@media(max-width:640px){#aaron-pet{width:112px;right:10px;bottom:12px}#aaron-pet .stage{height:142px;border-radius:22px}#aaron-pet .bubble{display:none}#aaron-pet .nameplate{justify-content:center;padding:7px 9px}#aaron-pet .nameplate small{display:none}nav .wrap{gap:10px;padding-left:18px;padding-right:18px}.brand{font-size:15px;gap:8px}.brand img{width:32px!important;height:32px!important}nav .links{gap:14px;font-size:13px}}
-#aaron-world{background:#101828}
-#aaron-world .sheet{inset:0;max-width:none;border-radius:0;border:0;background:url('/media/aaron-port.webp') center 38%/cover no-repeat;grid-template-columns:1.2fr .8fr}
-#aaron-world .scene{background:linear-gradient(90deg,rgba(10,16,30,.18),transparent 55%)}
-#aaron-world .scene>svg{display:none}
-#aaron-world .world-head{left:34px;top:34px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
-#aaron-world .world-head small{color:#ffd9a8}
-#aaron-world .world-head p{color:rgba(255,255,255,.92)!important}
-#aaron-world .world-head h2{color:#fff!important}
-body:has(#aaron-world.open) #themeBtn{display:none}
-#aaron-world .quest{left:34px;bottom:30px}
-#aaron-world .chat{margin:22px 22px 22px 0;border-radius:26px;background:rgba(255,253,247,.93);backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden}
-@media(max-width:820px){#aaron-world .sheet{grid-template-columns:1fr;grid-template-rows:1fr auto;background-color:#26355c;background-size:auto 76%;background-position:center top}#aaron-world .world-head{left:20px;top:20px}#aaron-world .quest{display:none}#aaron-world .chat{margin:0 12px 12px;max-height:52dvh;border-radius:24px}#aaron-world .log{min-height:90px}}
+/* split hero: left page, right register/login */
+.wrap.hero-split{max-width:1240px;display:grid;grid-template-columns:1.05fr .82fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(44px,5.6vw,78px)}
+.auth-card{background:rgba(255,253,247,.94);border:1px solid rgba(169,113,63,.35);border-radius:28px;padding:34px;box-shadow:0 28px 80px rgba(23,32,43,.16);backdrop-filter:blur(10px)}
+.auth-card h2{font-size:clamp(30px,3vw,42px);margin:14px 0 10px;max-width:none}
+.auth-sub{color:var(--muted);font-size:15px!important}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#efe9db;border-radius:999px;padding:6px;margin:24px 0 20px}
+.auth-tabs button{border:0;border-radius:999px;padding:13px;background:transparent;font:inherit;font-weight:650;color:var(--muted);cursor:pointer}
+.auth-tabs button.on{background:#fffdf7;color:var(--ink);box-shadow:0 4px 16px rgba(23,32,43,.12)}
+.auth-card label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-top:16px}
+.auth-card input{display:block;width:100%;height:58px;margin-top:8px;border:1px solid var(--line);border-radius:16px;padding:0 16px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.auth-card input:focus{outline:2px solid rgba(214,69,44,.45);border-color:transparent}
+.auth-go{width:100%;justify-content:center;margin-top:22px;border:0;cursor:pointer;font:inherit}
+.auth-go:disabled{opacity:.6}
+.auth-msg{min-height:24px;margin-top:12px;font-size:14px!important;color:var(--warm)}
+.auth-note{margin-top:6px;font-size:13px!important;color:var(--faint)}
+@media(max-width:900px){.wrap.hero-split{grid-template-columns:1fr;gap:44px}.hero{padding:140px 0 80px}.auth-card{padding:28px 22px}}
 </style>
-<link rel="alternate" hreflang="en" href="https://aaronalphax.com/"><link rel="alternate" hreflang="x-default" href="https://aaronalphax.com/"><link rel="alternate" type="text/markdown" href="https://aaronalphax.com/llms.txt" title="LLMs"><link rel="alternate" type="application/rss+xml" href="https://aaronalphax.com/feed.xml" title="Nanhai Data Port notes"><link rel="manifest" href="/manifest.webmanifest"><script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="game.css"></head>
+<link rel="alternate" hreflang="en" href="https://aaronalphax.com/"><link rel="alternate" hreflang="x-default" href="https://aaronalphax.com/"><link rel="alternate" type="text/markdown" href="https://aaronalphax.com/llms.txt" title="LLMs"><link rel="alternate" type="application/rss+xml" href="https://aaronalphax.com/feed.xml" title="Nanhai Data Port notes"><link rel="manifest" href="/manifest.webmanifest"><script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"></head>
 <body>
 
 <nav><div class="wrap">
@@ -325,7 +208,8 @@ body:has(#aaron-world.open) #themeBtn{display:none}
   <!-- quay, one dark silhouette -->
   <path d="M0 900 L0 846 C 240 828, 420 852, 700 838 C 900 828, 1030 760, 1130 702 C 1220 760, 1330 800, 1440 812 L1440 900 Z" fill="#e3d3b8"/>
 </svg>
-<div class="wrap">
+<div class="wrap hero-split">
+ <div class="hero-left">
   <div class="label">Nanhai Data Port · Token Exchange</div>
   <div class="elements" aria-hidden="true"><i style="background:var(--water)"></i><i style="background:var(--wood)"></i><i class="lit" style="background:var(--fire)"></i><i style="background:var(--earth)"></i><i style="background:var(--metal)"></i></div>
   <h1>China's video models. <em>One accountable channel.</em></h1>
@@ -334,176 +218,53 @@ body:has(#aaron-world.open) #themeBtn{display:none}
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise · Contract · Prepayment · Key</p>
   <div class="actions">
     <a class="btn" href="/qualify/">Start qualification</a>
-    <a class="quiet" href="#film">Watch the film</a>
+    <a class="quiet" href="/models/">See the models</a>
   </div>
-  
+ </div>
+ <aside class="auth-card" aria-label="Register or sign in">
+  <div class="label">Enter the port</div>
+  <h2>Register. Sign in.</h2>
+  <p class="auth-sub">Email only. No Chinese ID, real-name account or phone number.</p>
+  <div class="auth-tabs" role="tablist">
+    <button id="tLogin" class="on" type="button">Sign in</button>
+    <button id="tReg" type="button">Register</button>
+  </div>
+  <label>Email<input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
+  <div id="pw2wrap" style="display:none"><label>Confirm password<input id="pw2" type="password" autocomplete="new-password"></label></div>
+  <button class="btn auth-go" id="go" type="button">Sign in</button>
+  <p class="auth-msg" id="authMsg" aria-live="polite"></p>
+  <p class="auth-note">Qualification first. Contract second. Prepayment third. Key opens.</p>
+ </aside>
 </div>
 </header>
-
-<section class="film" id="film"><div class="wrap reveal">
-  <div class="frame">
-    <video data-gateway-clip autoplay muted loop playsinline controls preload="metadata" aria-label="Real Wan 3.0 output generated through the Nanhai Data Port gateway"></video>
-  </div>
-  <div class="caption">
-    <span><b>wan3.0-video</b> · generated through the Nanhai gateway</span>
-    <span>720p · 20 Dec 2026 · harbour sound added · not a mock-up</span>
-  </div>
-</div></section>
-
 
 <footer><div class="wrap"><div>Nanhai Data Port<div style="margin-top:14px;line-height:1.9;color:var(--muted)">Hong Kong office — 22/F, Holiday Inn Golden Mile, 50 Nathan Road, Tsim Sha Tsui, Kowloon, Hong Kong<br>United States office — 12000 Southwest 49th Avenue, Portland, OR 97219, United States</div></div><div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/models/">Models</a> · <a href="/contract/">Contract</a> · <a href="/account/">Sign in</a></div><div class="mono" style="font-size:12px">© 2026</div></div></footer>
 
 
 <script>
-// Film script carries the clip itself (~2.8 MB); load it only as the film approaches.
-(function(){var v=document.querySelector('video[data-gateway-clip]');if(!v)return;
-function load(){var sc=document.createElement('script');sc.src='/demo/wan3-gateway.js?v=20261221-horn';document.body.appendChild(sc);}
-if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:'600px'});o.observe(v);}else load();})();
-</script>
-
-<div id="aaron-pet" aria-label="Aaron, live companion at Nanhai Data Port">
-  <button class="wake" type="button">Aaron ●</button>
-  <div class="stage" id="aaron-stage" title="Tap Aaron — enter his port and talk" role="button" tabindex="0" aria-label="Enter Aaron's port">
-    <img class="aaron-real" src="/media/aaron-character.webp" alt="Aaron, black-haired little prince at the harbour with his orange cat" width="753" height="900">
-    <span class="nameplate"><span class="dot"></span><b>Aaron</b><small>Enter the port</small></span>
-    <button class="min" type="button" aria-label="Minimize Aaron">−</button>
-    <span class="spark" style="background:#f2a541;--dx:-52px;--dy:-46px"></span><span class="spark" style="background:#d6452c;--dx:48px;--dy:-54px"></span><span class="spark" style="background:#2e7d4f;--dx:-62px;--dy:8px"></span><span class="spark" style="background:#1d6f8e;--dx:60px;--dy:4px"></span><span class="spark" style="background:#b8912a;--dx:0px;--dy:-68px"></span>
-  </div>
-  <div class="bubble" aria-live="polite"><div class="msg" id="aaron-msg">Gateway live.</div><div class="clock" id="aaron-clock">Hong Kong —</div></div>
-</div>
-
-<div id="aaron-world" role="dialog" aria-modal="true" aria-label="Aaron's port — talk with Aaron" hidden>
-  <div class="sheet">
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 720 640" preserveAspectRatio="xMidYMid slice">
-        <circle class="sun" cx="560" cy="120" r="58" fill="#f2a541" opacity=".9"/>
-        <circle cx="560" cy="120" r="105" fill="rgba(232,118,44,.18)"/>
-        <g class="waves" fill="none" stroke="#1d6f8e" stroke-opacity=".28" stroke-width="2" stroke-dasharray="14 10">
-          <path d="M0 330 C140 300 260 355 400 325 S640 300 720 330"/>
-          <path d="M0 390 C150 360 300 415 450 385 S650 360 720 390"/>
-          <path d="M0 450 C160 420 320 475 480 445 S660 420 720 450"/>
-        </g>
-        <path class="route" d="M70 250 C250 190 430 230 545 360" fill="none" stroke="#d6452c" stroke-width="3" stroke-linecap="round"/>
-        <!-- five pillars -->
-        <g font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">
-          <g><rect x="70" y="300" width="34" height="170" rx="8" fill="#1d6f8e"/><text x="87" y="495" fill="#4d5a6a">WATER</text></g>
-          <g><rect x="135" y="315" width="34" height="155" rx="8" fill="#2e7d4f"/><text x="152" y="495" fill="#4d5a6a">WOOD</text></g>
-          <g><rect x="200" y="455" width="34" height="15" rx="8" fill="#d6452c"/><text x="217" y="495" fill="#d6452c">FIRE ○</text></g>
-          <g><rect x="265" y="315" width="34" height="155" rx="8" fill="#a9713f"/><text x="282" y="495" fill="#4d5a6a">EARTH</text></g>
-          <g><rect x="330" y="322" width="34" height="148" rx="8" fill="#b8912a"/><text x="347" y="495" fill="#4d5a6a">METAL</text></g>
-        </g>
-        <!-- lantern -->
-        <circle class="lantern-glow" cx="545" cy="360" r="95" fill="rgba(242,165,65,.45)"/>
-        <g><path d="M537 470 L541 375 L549 375 L553 470Z" fill="#a9713f"/><rect x="528" y="338" width="34" height="42" rx="12" fill="#fff3d6" stroke="#d6452c" stroke-width="3"/><circle cx="545" cy="359" r="9" fill="#d6452c"/><path d="M522 338 L545 318 L568 338Z" fill="#a9713f"/></g>
-        <!-- red-head boat -->
-        <g class="boat">
-          <path d="M405 520 L585 520 L548 562 L440 562Z" fill="#8a3b2a"/>
-          <rect x="488" y="425" width="7" height="98" fill="#5b4632"/>
-          <path d="M495 430 L560 505 L495 505Z" fill="#fff8ea" stroke="#a9713f"/>
-          <path d="M488 445 L435 505 L488 505Z" fill="#f3e7cf" stroke="#a9713f"/>
-          <circle cx="585" cy="520" r="10" fill="#d6452c"/>
-        </g>
-        <!-- Aaron, little-prince type, black hair -->
-        <g class="world-aaron" transform="translate(395 300) scale(1.15)">
-          <ellipse cx="80" cy="160" rx="42" ry="7" fill="rgba(23,32,43,.14)"/>
-          <path d="M68 122 L64 151 L76 151 L79 128 L84 151 L96 151 L91 122Z" fill="#5b4632"/>
-          <path d="M60 151 H78 V158 H58Z M82 151 H100 V158 H82Z" fill="#3d2c20"/>
-          <path d="M55 72 Q80 60 105 72 L112 126 Q80 136 48 126Z" fill="#2e7d4f"/>
-          <rect x="52" y="104" width="56" height="9" rx="4" fill="#b8912a"/>
-          <path d="M56 76 Q38 94 45 112" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
-          <path d="M104 76 Q122 88 118 104" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
-          <circle cx="122" cy="94" r="17" fill="rgba(232,118,44,.25)"/><circle cx="122" cy="94" r="10" fill="#f2a541" stroke="#d6452c" stroke-width="2"/>
-          <text x="122" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">A</text>
-          <circle cx="80" cy="42" r="27" fill="#f2c9a4"/>
-          <path d="M52 42 Q50 12 82 12 Q111 14 108 44 Q104 27 88 25 Q66 23 58 34 Q54 39 52 42Z" fill="#11151c"/>
-          <circle cx="70" cy="45" r="2.6" fill="#17202b"/><circle cx="91" cy="45" r="2.6" fill="#17202b"/>
-          <path d="M73 57 Q80 62 88 57" fill="none" stroke="#9a5b3c" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-        <!-- cat + rose under glass -->
-        <g><ellipse cx="640" cy="540" rx="30" ry="20" fill="#f4ead8" stroke="#a9713f" stroke-width="3"/><circle cx="664" cy="522" r="17" fill="#f4ead8" stroke="#a9713f" stroke-width="3"/><path d="M652 510 L649 496 L662 505 M672 508 L679 495 L682 510" fill="#f4ead8" stroke="#a9713f" stroke-width="3" stroke-linejoin="round"/><circle cx="659" cy="522" r="2.4" fill="#17202b"/><circle cx="671" cy="522" r="2.4" fill="#17202b"/></g>
-        <g><path d="M118 565 Q118 500 145 500 Q172 500 172 565Z" fill="rgba(255,255,255,.35)" stroke="#9db8c4" stroke-width="3"/><path d="M145 565 L145 532" stroke="#2e7d4f" stroke-width="4"/><circle cx="145" cy="522" r="13" fill="#d6452c"/><circle cx="145" cy="522" r="6" fill="#f28b82"/></g>
-        <path d="M0 640 L0 585 C180 560 360 590 540 572 C630 563 690 575 720 585 L720 640Z" fill="#e3d3b8"/>
-      </svg>
-      <div class="world-head"><small>Aaron's port</small><h2>Meet Aaron.</h2><p>One person. One port. China's models, carried out to sea.</p></div>
-      <div class="quest"><span>Port built ✓</span><span>Contract ✓</span><span>Ledger ✓</span><span>Lantern ○</span><button class="preview" id="aaron-preview" type="button">Preview first light</button></div>
-    </div>
-    <div class="chat">
-      <div class="chat-head"><div><b>Talk with Aaron</b><p>Ask about Aaron, the port, or the models. Answers here, instantly.</p></div><button class="close" id="aaron-close" type="button" aria-label="Close">×</button></div>
-      <div class="log" id="aaron-log" aria-live="polite"></div>
-      <div class="chips" id="aaron-chips"></div>
-      <form id="aaron-form"><input id="aaron-input" type="text" autocomplete="off" placeholder="Ask Aaron anything…" aria-label="Ask Aaron"><button type="submit">Send</button></form>
-      <div class="note">For a real conversation: <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · Qualification first, contract second.</div>
-    </div>
-  </div>
-</div>
-<script>
 (function(){
- var world=document.getElementById('aaron-world'),log=document.getElementById('aaron-log'),chips=document.getElementById('aaron-chips'),form=document.getElementById('aaron-form'),input=document.getElementById('aaron-input');
- var answers=[
-  [/who|aaron|founder|yourself|story|background/i,"I am Aaron Huang, sole founder of Nanhai Data Port. A Teochew merchant by family, fourth generation of a Thai-Chinese line — the sea route is in the blood. I build it, I sell it, I market it, and I am the face of it. One person, accountable for the whole channel."],
-  [/nanhai|port|company|what is|business/i,"Nanhai Data Port is a token exchange: paid access to China's AI models for enterprise teams overseas, mainly Thailand and Southeast Asia. A port is not a marketplace. One accountable channel, not a shelf of promises."],
-  [/model|wan|xing|video|image|live/i,"Four models are live today: wan3.0-video and wan3.0-video-prime for text-to-video, wan2.7-image-pro for text-to-image, and Xing4.1-Preview for text, code and agent tasks. Anything not tested end to end is not sold as live. Image-to-video is not open yet — I will not promise what the port cannot carry."],
-  [/price|pricing|cost|minimum|how much|pay/i,"Enterprise only. The minimum is confirmed in writing before signing; rates live in the contract, never in chat. Contract first, prepayment second, key third. Unused prepaid balance is reconciled and returned by the original route. Failed calls are refunded."],
-  [/contract|sign|start|begin|qualif|join|buy/i,"Start with qualification: company, country, use case, monthly volume. If the fit is real, we sign, you prepay, the key opens, and every call lands on the ledger. No Chinese real-name account needed on your side."],
-  [/trust|why you|moat|different|safe|substitut/i,"Models can be connected by anyone. What I sell is trust: no silent substitution — the model named is the model called. Payment details are fixed in the contract and never change by chat. Every call is on the ledger. That is the moat."],
-  [/thailand|sea|southeast|asia|where/i,"Thailand and Southeast Asia are the first waters, with the United States in reach. The route runs south, the way the red-head boats ran. Offices are listed at the foot of this page."],
-  [/lantern|fire|quest|game|progress|five/i,"You found the game. Water 100+, Wood 98, Earth 98, Metal 97 — the port is built. Fire is the lantern, still unlit: it lights on the first real prepayment, not before. Tap Preview first light to see that day. It is a preview, not a claim."],
-  [/cat|rose|prince/i,"The cat keeps watch. The rose is under glass. A little prince keeps his port the way he keeps his planet: small, exact, and his."],
-  [/hello|hi|hey/i,"Hello. You are at the port. Ask me who I am, what sails from here, or how to start."]
- ];
- var fallback="That one deserves a real answer, not a canned one. Write to hisoaaronc@gmail.com and it reaches me. Or ask me about Aaron, the models, pricing, or how to start.";
- function turn(who,text){var d=document.createElement('div');d.className='turn '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
- function ask(q){turn('you',q);var a=fallback;for(var k=0;k<answers.length;k++){if(answers[k][0].test(q)){a=answers[k][1];break}}world.classList.add('talking');var t=document.createElement('div');t.className='turn aaron';t.textContent='Aaron is typing…';log.appendChild(t);log.scrollTop=log.scrollHeight;setTimeout(function(){t.remove();turn('aaron',a);world.classList.remove('talking')},650)}
- ['Who is Aaron?','What is Nanhai Data Port?','Which models are live?','How do I start?','What does it cost?','Why trust this port?'].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',function(){ask(q)});chips.appendChild(b)});
- form.addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q)});
- var greeted=false;
- window.openAaronWorld=function(){world.hidden=false;requestAnimationFrame(function(){world.classList.add('open')});document.body.style.overflow='hidden';if(!greeted){greeted=true;turn('aaron',"I am Aaron. This is my port — the game and the business are the same map. Ask me anything, or tap a question below.")}setTimeout(function(){input.focus()},80)};
- function close(){world.classList.remove('open');world.hidden=true;document.body.style.overflow=''}
- document.getElementById('aaron-close').addEventListener('click',close);
- world.addEventListener('click',function(e){if(e.target===world)close()});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&world.classList.contains('open'))close()});
- var pv=document.getElementById('aaron-preview');
- pv.addEventListener('click',function(){var lit=world.classList.toggle('lit');pv.textContent=lit?'Back to today':'Preview first light';turn('aaron',lit?'Preview only: the lantern lit, the sail full, the boat on its route. That day begins with the first real prepayment.':'Back to today. Port built, lantern waiting. The work continues.')});
+var API="https://api.aaronalphax.com",$=function(id){return document.getElementById(id)},mode="login";
+if(localStorage.getItem("np_tok")){$("authMsg").innerHTML='Signed in. <a href="/account/">Open your account</a>.'}
+function setMode(m){mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=m==="reg"?"Register":"Sign in";$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
+$("tLogin").onclick=function(){setMode("login")};$("tReg").onclick=function(){setMode("reg")};
+if(location.hash==="#register")setMode("reg");
+$("go").onclick=async function(){
+ var email=$("email").value.trim(),pw=$("pw").value,msg=$("authMsg");
+ if(mode==="reg"&&pw!==$("pw2").value){msg.textContent="The two passwords do not match.";return}
+ if(!email||pw.length<8){msg.textContent="Enter your email and a password of at least 8 characters.";return}
+ $("go").disabled=true;msg.textContent=mode==="reg"?"Registering…":"Signing in…";
+ try{
+  var r=await fetch(API+(mode==="reg"?"/api/user/register":"/api/user/login"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:email,password:pw})});
+  var d=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error((d.error&&d.error.message)||"Please check your details and try again.");
+  localStorage.setItem("np_tok",d.token);location.href="/account/";
+ }catch(e){msg.textContent=String(e.message||e).replace(/[^\x00-\x7F]/g,"")||"Please check your details and try again."}
+ finally{$("go").disabled=false}
+};
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
+$("pw2").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
 })();
 </script>
-<script>
-(function(){
- var pet=document.getElementById('aaron-pet'),msg=document.getElementById('aaron-msg'),clock=document.getElementById('aaron-clock'),stage=document.getElementById('aaron-stage');
- var lines=['The port is open. Four models live.','One key. One contract. One ledger.','No silent substitution. Ever.','The lantern is waiting for first light.','Water carries. Wood grows. Fire is next.'];
- var i=0,gateway='Checking the gateway…';
- function say(t){msg.textContent=t}
- function tick(){try{clock.textContent='Hong Kong '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}catch(e){clock.textContent=new Date().toLocaleTimeString()}}
- tick();setInterval(tick,1000);
- function check(){fetch('https://api.aaronalphax.com/v1/models',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var n=(d.data||d.models||[]).length;pet.classList.add('live');gateway=n?('Gateway live · '+n+' models listed.'):'Gateway live.';say(gateway)}).catch(function(){pet.classList.remove('live');gateway='Gateway check paused. The port remains.';say(gateway)})}
- check();setInterval(check,60000);
- setInterval(function(){if(!pet.classList.contains('hidden')){i=(i+1)%lines.length;say(i===0?gateway:lines[i])}},9000);
- var drag=null,moved=false,placed=false;
- var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- function act(cls,ms){pet.classList.remove(cls);void pet.offsetWidth;pet.classList.add(cls);setTimeout(function(){pet.classList.remove(cls)},ms)}
- function roam(){
-   return;
-   if(calm||drag||placed||pet.classList.contains('hidden')||document.hidden)return;
-   var w=pet.offsetWidth,maxX=innerWidth-w-14,minX=Math.max(10,innerWidth-Math.min(460,innerWidth*.72));
-   if(maxX-minX<50)return;
-   var r=pet.getBoundingClientRect(),x=Math.round(minX+Math.random()*(maxX-minX));
-   pet.classList.toggle('face-left',x<r.left);
-   pet.style.left=x+'px';pet.style.top=Math.max(8,innerHeight-pet.offsetHeight-14)+'px';pet.style.right='auto';pet.style.bottom='auto';
-   pet.classList.add('walking');setTimeout(function(){pet.classList.remove('walking');pet.classList.remove('face-left')},3650);
- }
- function play(){
-   if(calm||drag||pet.classList.contains('hidden')||document.hidden)return;
-   var r=Math.random();
-   if(r<.42)roam();else if(r<.62)act('wave',2300);else if(r<.8)act('jump',750);else act('spin',900);
- }
- if(!calm){setTimeout(play,2600);setInterval(play,7200)}
- stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(window.openAaronWorld)window.openAaronWorld()}});
- stage.addEventListener('pointerenter',function(){if(!calm)act('wave',2300)});
- stage.addEventListener('pointerdown',function(e){var r=pet.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};moved=false;pet.classList.add('dragging');pet.classList.remove('walking');stage.setPointerCapture(e.pointerId)});
- stage.addEventListener('pointermove',function(e){if(!drag)return;var x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x-pet.offsetLeft)+Math.abs(y-pet.offsetTop)>4)moved=true;pet.style.left=Math.max(4,Math.min(innerWidth-pet.offsetWidth-4,x))+'px';pet.style.top=Math.max(4,Math.min(innerHeight-pet.offsetHeight-4,y))+'px';pet.style.right='auto';pet.style.bottom='auto'});
- stage.addEventListener('pointerup',function(){drag=null;pet.classList.remove('dragging');if(moved){placed=true;setTimeout(function(){placed=false},45000)}else{act('jump',750);act('burst',850);setTimeout(function(){if(window.openAaronWorld)window.openAaronWorld()},calm?0:380)}});
- pet.querySelector('.min').addEventListener('click',function(){pet.classList.add('hidden')});
- pet.querySelector('.wake').addEventListener('click',function(){pet.classList.remove('hidden');say(gateway)});
-})();
-</script>
-<script src="game.js" defer></script></body>
+</body>
 </html>
