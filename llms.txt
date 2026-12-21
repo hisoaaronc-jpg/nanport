@@ -85,3 +85,5 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic; 
 - [openai-compatible-chinese-models](https://aaronalphax.com/openai-compatible-chinese-models/)
 - [notes/a-shelf-is-not-a-promise](https://aaronalphax.com/notes/a-shelf-is-not-a-promise/)
 - [notes/contract-before-quota](https://aaronalphax.com/notes/contract-before-quota/)
+
+- [Qualify](https://aaronalphax.com/qualify/) — company, use case, volume; fit or no fit in writing.
