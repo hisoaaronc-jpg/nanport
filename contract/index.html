@@ -59,20 +59,40 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div class="noprint">
 <div class="kick">Contract · Signing</div>
 <h1 style="font-size:30px">Token Service Contract</h1>
-<div class="note">Complete the key details to generate your agreement, then sign, save it as a PDF and email it to hisoaaronc@gmail.com. Your entries stay in your browser; nothing is stored on a server. Do not enter bank details here.</div>
+<div class="note">Complete the key details to generate your agreement, then sign, save it as a PDF and email it to hisoaaronc@gmail.com. Your entries stay in your browser; nothing is stored on a server. Do not enter bank details here.<br><b>Outside China?</b> No Chinese ID card, Chinese real-name account or Chinese phone number is needed. Your company name, country, company registration number (or passport / national ID number) and email are enough.</div>
 <section class="lic" aria-label="Party A registration">
 <div class="t"><h2>Party A registration</h2>
 <p><span lang="zh-CN" translate="no">广州新侨科技发展有限公司</span><br>Guangzhou Xinqiao Technology Development Company Limited</p>
 <p style="margin-top:8px">Scan the official verification code from our business licence to verify the company on the Guangzhou market regulation authority website, or tap the code to open it.</p></div>
 <a class="thumb" href="https://air.scjgj.gz.gov.cn/publicity/#/?uniscid=inRUL3Ur61lCZG7NQv3fyZWD9LAOymYbubDqo2tJ0YBbZbSPfLp8TeDkhG%2FBc%2BzN" target="_blank" rel="noopener"><img src="/contract/official-verification-qr.svg" alt="Official company verification QR code" width="360" height="360" loading="lazy"></a>
 </section>
+<section class="panel" id="ocrDrop" aria-label="Fill from a screenshot" style="border-style:dashed">
+<h3>Fill from a screenshot</h3>
+<p class="hint">Drop, paste or choose a photo of your business card, company registration certificate, passport or national ID (English documents work best). Text recognition runs <b>in your browser</b> — the image is never uploaded, and the document number is not saved in the local draft. First use downloads the open-source OCR language data, so it can take a while. OCR misreads characters: you review every value before anything is filled in, and you can correct it afterwards. A passport or ID gives the person, not the company, so the company name may still need typing.</p>
+<div class="row" style="margin-top:12px;align-items:center;gap:14px;flex-wrap:wrap">
+<label class="btn gold sm" for="ocrFile" style="cursor:pointer">Choose image</label>
+<input id="ocrFile" type="file" accept="image/*" style="position:absolute;left:-9999px">
+<label style="font-size:13.5px;display:flex;gap:7px;align-items:center"><input id="ocrChinese" type="checkbox" style="width:auto"> Document includes Chinese (slower)</label>
+</div>
+<p class="msg" id="ocrMsg"></p>
+<div id="ocrPreview"></div>
+</section>
 <div class="fgrid"><div><label for="f_partyA">Party A (service provider)</label><input id="f_partyA" data-field="partyA" type="text" value="Guangzhou Xinqiao Technology Development Company Limited" readonly></div>
-<div><label for="f_partyB">Party B (client) name *</label><input id="f_partyB" data-field="partyB" type="text"></div>
-<div><label for="f_regType">Registration document type</label><input id="f_regType" data-field="regType" type="text"></div>
-<div><label for="f_regNo">Registration number</label><input id="f_regNo" data-field="regNo" type="text"></div>
+<div><label for="f_partyB">Company name (Party B) *</label><input id="f_partyB" data-field="partyB" type="text"></div>
+<div><label for="f_countryB">Country</label><input id="f_countryB" data-field="countryB" type="text" placeholder="e.g. Thailand" autocomplete="country-name"></div>
+<div><label for="f_regType">Document type</label><select id="f_regType" data-field="regType">
+<option value=""></option>
+<option value="Company registration number">Company registration number</option>
+<option value="Passport">Passport</option>
+<option value="National ID (outside China)">National ID (outside China)</option>
+<option value="Business licence">Business licence</option>
+<option value="Tax ID">Tax ID</option>
+<option value="Other">Other</option>
+</select></div>
+<div><label for="f_regNo">Document / registration number</label><input id="f_regNo" data-field="regNo" type="text" autocomplete="off"></div>
 <div><label for="f_emailB">Party B email *</label><input id="f_emailB" data-field="emailB" type="email"></div>
-<div><label for="f_addressB">Party B address *</label><input id="f_addressB" data-field="addressB" type="text"></div>
-<div><label for="f_phoneB">Party B phone</label><input id="f_phoneB" data-field="phoneB" type="tel"></div>
+<div><label for="f_addressB">Party B address (optional)</label><input id="f_addressB" data-field="addressB" type="text"></div>
+<div><label for="f_phoneB">Phone (optional, any country)</label><input id="f_phoneB" data-field="phoneB" type="tel"></div>
 <div><label for="f_contractNo">Contract No. (optional)</label><input id="f_contractNo" data-field="contractNo" type="text"></div>
 <div><label for="f_account">Resource account</label><input id="f_account" data-field="account" type="text"></div>
 <div><label for="f_termStart">Term start</label><input id="f_termStart" data-field="termStart" type="date"></div>
@@ -113,7 +133,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div><h2 class="ctitle">Token Service Contract</h2><p class="csub">Nanhai Data Port Token Exchange</p>
 <p>Contract No.: <span class="fill" data-fill="contractNo" data-ph="____________">____________</span><br>Date: <span class="fill" data-fill="signDate" data-ph="____________">____________</span></p>
 <p><b>Party A:</b> <span class="fill" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span> <span lang="zh-CN" translate="no">(广州新侨科技发展有限公司)</span><br>Platform: Nanhai Data Port Token Exchange<br>Email: hisoaaronc@gmail.com</p>
-<p><b>Party B (Client):</b> <span class="fill" data-fill="partyB" data-ph="____________">____________</span><br>Business registration document type: <span class="fill" data-fill="regType" data-ph="____________">____________</span><br>Business registration number: <span class="fill" data-fill="regNo" data-ph="____________">____________</span><br>Address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span><br>Email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span></p><p>Party A provides Party B with large-model token and API call services through the Nanhai Data Port Token Exchange platform. Following friendly consultation, and in accordance with the applicable laws and regulations of the People&#x27;s Republic of China, the parties enter into this Contract on the principles of mutual benefit, equality and free will. This Contract covers token/API services only, and does not include cloud consulting, cloud migration, managed cloud operations or any other service.</p>
+<p><b>Party B (Client):</b> <span class="fill" data-fill="partyB" data-ph="____________">____________</span><br>Country: <span class="fill" data-fill="countryB" data-ph="____________">____________</span><br>Document type: <span class="fill" data-fill="regType" data-ph="____________">____________</span><br>Document / registration number: <span class="fill" data-fill="regNo" data-ph="____________">____________</span><br>Address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span><br>Email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span></p><p>Party A provides Party B with large-model token and API call services through the Nanhai Data Port Token Exchange platform. Following friendly consultation, and in accordance with the applicable laws and regulations of the People&#x27;s Republic of China, the parties enter into this Contract on the principles of mutual benefit, equality and free will. This Contract covers token/API services only, and does not include cloud consulting, cloud migration, managed cloud operations or any other service.</p>
 <h3>1. Representations and Warranties</h3>
 <p>Each party represents and warrants that it is a company duly established and validly existing, and that throughout the term of this Contract it holds and will maintain the business qualifications, licences and similar approvals required by applicable law.</p>
 <h3>2. Services</h3>
@@ -222,7 +242,6 @@ function check(){
 var m=$("#msg"),miss=[];
 if(!val("partyB"))miss.push("Party B name");
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid Party B email");
-if(!val("addressB"))miss.push("Party B address");
 if(!val("signatory"))miss.push("authorised representative");
 if(!drawn)miss.push("handwritten signature");
 if(!$("#agree").checked)miss.push("the agreement checkbox");
@@ -234,7 +253,7 @@ $("#mailBtn").addEventListener("click",function(){
 if(!check())return;
 var lines=["Nanhai Data Port Token Exchange — signed contract submission","",
 "Party B: "+val("partyB"),"Party A: "+val("partyA"),
-"Registration: "+val("regType")+" "+val("regNo"),"Email: "+val("emailB"),
+"Country: "+val("countryB"),"Document: "+val("regType")+" "+val("regNo"),"Email: "+val("emailB"),
 "Address: "+val("addressB"),"Phone: "+val("phoneB"),"Contract No.: "+val("contractNo"),
 "Resource account: "+val("account"),"Term: "+val("termStart")+" to "+val("termEnd"),
 "Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
@@ -269,10 +288,10 @@ window.__npExtras=function(){
 };
 // local draft (never the signature)
 var DKEY="np_contract_draft_v2";
-function saveDraft(){try{var d={};$$("[data-field]").forEach(function(e){d[e.getAttribute("data-field")]=e.value});
+function saveDraft(){try{var d={};$$("[data-field]").forEach(function(e){var k=e.getAttribute("data-field");if(k!=="regNo")d[k]=e.value});
  EXTRA.forEach(function(k){d[k]=$("#f_"+k).value});localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}}
 try{var d=JSON.parse(localStorage.getItem(DKEY)||"null");
- if(d){Object.keys(d).forEach(function(k){if(k==="signDate"||k==="partyA")return;var e=$("#f_"+k);if(e&&d[k])e.value=d[k]});$("#f_signDate").value=todayLocal();sync()}
+ if(d){Object.keys(d).forEach(function(k){if(k==="signDate"||k==="partyA"||k==="regNo")return;var e=$("#f_"+k);if(e&&d[k])e.value=d[k]});$("#f_signDate").value=todayLocal();sync()}
 }catch(e){}
 $$("[data-field]").forEach(function(e){e.addEventListener("input",saveDraft);e.addEventListener("change",saveDraft)});
 EXTRA.forEach(function(k){var e=$("#f_"+k);e.addEventListener("input",function(){renderSpecial();saveDraft()});e.addEventListener("change",function(){renderSpecial();saveDraft()})});
@@ -286,8 +305,7 @@ $("#genBtn").addEventListener("click",function(){
  if(!val("partyB"))miss.push("Party B name");
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("emailB")))miss.push("a valid email");
  if(!val("signatory"))miss.push("authorised representative");
- if(!val("addressB"))miss.push("Party B address");
- if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return}
+  if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return}
  $("#f_signDate").value=todayLocal();
  sync();renderSpecial();saveDraft();
  $("#paper").style.display="";$("#signActions").style.display="";
@@ -296,5 +314,6 @@ $("#genBtn").addEventListener("click",function(){
 });
 })();
 </script>
+<script src="/contract/ocr-fill.js"></script>
 </body>
 </html>
