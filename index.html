@@ -131,6 +131,32 @@ footer{border-top:1px solid var(--line);padding:70px 0 60px;color:var(--faint);f
 footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}
 
+
+/* Aaron companion */
+#aaron-pet{position:fixed;right:18px;bottom:18px;z-index:60;width:172px;font-family:var(--sans);user-select:none;-webkit-user-select:none;touch-action:none}
+#aaron-pet .bubble{background:rgba(255,253,247,.96);border:1px solid rgba(169,113,63,.35);border-radius:18px 18px 18px 6px;padding:10px 12px;box-shadow:0 14px 40px rgba(23,32,43,.16);font-size:13px;line-height:1.45;color:var(--ink)}
+#aaron-pet .bubble b{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#aaron-pet .dot{width:8px;height:8px;border-radius:50%;background:#c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.16)}
+#aaron-pet.live .dot{background:var(--live);box-shadow:0 0 0 4px rgba(46,125,79,.16)}
+#aaron-pet .msg{margin-top:4px;color:var(--muted);min-height:38px}
+#aaron-pet .clock{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px}
+#aaron-pet .stage{position:relative;height:142px;cursor:grab}
+#aaron-pet .stage:active{cursor:grabbing}
+#aaron-pet svg{width:132px;height:142px;display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 12px 14px rgba(23,32,43,.18));animation:aaronBob 3.2s ease-in-out infinite}
+#aaron-pet.jump svg{animation:aaronJump .65s ease}
+@keyframes aaronBob{50%{transform:translateY(-6px)}}
+@keyframes aaronJump{35%{transform:translateY(-24px) rotate(-3deg)}70%{transform:translateY(2px)}}
+#aaron-pet .elements5{display:grid;gap:4px;background:rgba(255,253,247,.88);border:1px solid var(--line);border-radius:14px;padding:9px 11px;backdrop-filter:blur(8px)}
+#aaron-pet .el{display:grid;grid-template-columns:38px 1fr 30px;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+#aaron-pet .bar{height:5px;border-radius:99px;background:rgba(23,32,43,.1);overflow:hidden}
+#aaron-pet .bar i{display:block;height:100%;border-radius:99px;transition:width 1s ease}
+#aaron-pet .min{position:absolute;top:-8px;right:-4px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fffdf7;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}
+#aaron-pet.hidden .bubble,#aaron-pet.hidden .elements5,#aaron-pet.hidden .stage{display:none}
+#aaron-pet.hidden{width:auto}
+#aaron-pet .wake{display:none;border:1px solid rgba(169,113,63,.4);background:#fffdf7;color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:650;cursor:pointer;box-shadow:0 12px 30px rgba(23,32,43,.16)}
+#aaron-pet.hidden .wake{display:block}
+@media(max-width:640px){#aaron-pet{right:10px;bottom:10px;width:148px}#aaron-pet .stage{height:122px}#aaron-pet svg{width:112px;height:122px}#aaron-pet .bubble{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#aaron-pet svg{animation:none}}
 </style>
 <link rel="alternate" hreflang="en" href="https://aaronalphax.com/"><link rel="alternate" hreflang="x-default" href="https://aaronalphax.com/"><link rel="alternate" type="text/markdown" href="https://aaronalphax.com/llms.txt" title="LLMs"><link rel="alternate" type="application/rss+xml" href="https://aaronalphax.com/feed.xml" title="Nanhai Data Port notes"><link rel="manifest" href="/manifest.webmanifest"><script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"></head>
 <body>
@@ -239,6 +265,69 @@ footer a{color:var(--muted);text-decoration:none}
 (function(){var v=document.querySelector('video[data-gateway-clip]');if(!v)return;
 function load(){var sc=document.createElement('script');sc.src='/demo/wan3-gateway.js?v=20261221-horn';document.body.appendChild(sc);}
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:'600px'});o.observe(v);}else load();})();
+</script>
+
+<div id="aaron-pet" aria-label="Aaron, live companion at Nanhai Data Port">
+  <button class="wake" type="button">Aaron ●</button>
+  <div class="bubble"><b><span class="dot"></span>Aaron · at the port</b><div class="msg" id="aaron-msg">Checking the gateway…</div><div class="clock" id="aaron-clock">Hong Kong —</div><button class="min" type="button" aria-label="Minimize Aaron">−</button></div>
+  <div class="stage" id="aaron-stage" title="Drag Aaron · tap to talk">
+  <svg viewBox="0 0 160 170" role="img" aria-label="Aaron with black hair holding a glowing token, with a cat">
+    <ellipse cx="80" cy="160" rx="42" ry="7" fill="rgba(23,32,43,.14)"/>
+    <!-- cat -->
+    <g><ellipse cx="126" cy="146" rx="18" ry="13" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><circle cx="139" cy="136" r="11" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><path d="M132 128 L130 118 L139 124 M144 126 L148 117 L150 128" fill="#f4ead8" stroke="#a9713f" stroke-width="2" stroke-linejoin="round"/><circle cx="136" cy="136" r="1.6" fill="#17202b"/><circle cx="144" cy="136" r="1.6" fill="#17202b"/><path d="M110 146 Q96 138 101 124" fill="none" stroke="#a9713f" stroke-width="4" stroke-linecap="round"/></g>
+    <!-- legs / boots -->
+    <path d="M68 122 L64 151 L76 151 L79 128 L84 151 L96 151 L91 122 Z" fill="#5b4632"/>
+    <path d="M60 151 H78 V158 H58 Z M82 151 H100 V158 H82 Z" fill="#3d2c20"/>
+    <!-- coat -->
+    <path d="M55 72 Q80 60 105 72 L112 126 Q80 136 48 126 Z" fill="#2e7d4f"/>
+    <path d="M80 66 L80 130" stroke="#1f5c39" stroke-width="3"/>
+    <rect x="52" y="104" width="56" height="9" rx="4" fill="#b8912a"/>
+    <circle cx="80" cy="108.5" r="5" fill="#f2c94c" stroke="#8a6d1f"/>
+    <!-- arms -->
+    <path d="M56 76 Q38 94 45 112" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
+    <path d="M104 76 Q122 88 118 104" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="46" cy="114" r="7" fill="#f2c9a4"/><circle cx="118" cy="106" r="7" fill="#f2c9a4"/>
+    <!-- glowing token -->
+    <circle cx="122" cy="94" r="17" fill="rgba(232,118,44,.22)"/>
+    <circle cx="122" cy="94" r="10" fill="#f2a541" stroke="#d6452c" stroke-width="2"/>
+    <text x="122" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">A</text>
+    <!-- head -->
+    <circle cx="80" cy="42" r="27" fill="#f2c9a4"/>
+    <circle cx="53" cy="44" r="6" fill="#f2c9a4"/><circle cx="107" cy="44" r="6" fill="#f2c9a4"/>
+    <!-- black hair, side part -->
+    <path d="M52 42 Q50 12 82 12 Q111 14 108 44 Q104 27 88 25 Q66 23 58 34 Q54 39 52 42Z" fill="#11151c"/>
+    <path d="M58 30 Q78 18 103 29" fill="none" stroke="#2b3442" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="70" cy="45" r="2.6" fill="#17202b"/><circle cx="91" cy="45" r="2.6" fill="#17202b"/>
+    <path d="M73 57 Q80 62 88 57" fill="none" stroke="#9a5b3c" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="61" cy="54" r="4" fill="rgba(214,69,44,.25)"/><circle cx="100" cy="54" r="4" fill="rgba(214,69,44,.25)"/>
+  </svg>
+  </div>
+  <div class="elements5" aria-label="Five elements status">
+    <div class="el"><span>Water</span><span class="bar"><i style="width:100%;background:var(--water)"></i></span><span>100+</span></div>
+    <div class="el"><span>Wood</span><span class="bar"><i style="width:98%;background:var(--wood)"></i></span><span>98</span></div>
+    <div class="el"><span>Fire</span><span class="bar"><i style="width:3%;background:var(--fire)"></i></span><span>○</span></div>
+    <div class="el"><span>Earth</span><span class="bar"><i style="width:98%;background:var(--earth)"></i></span><span>98</span></div>
+    <div class="el"><span>Metal</span><span class="bar"><i style="width:97%;background:var(--metal)"></i></span><span>97</span></div>
+  </div>
+</div>
+<script>
+(function(){
+ var pet=document.getElementById('aaron-pet'),msg=document.getElementById('aaron-msg'),clock=document.getElementById('aaron-clock'),stage=document.getElementById('aaron-stage');
+ var lines=['The port is open. Four models live.','One key. One contract. One ledger.','No silent substitution. Ever.','The lantern is waiting for first light.','Water carries. Wood grows. Fire is next.'];
+ var i=0,gateway='Checking the gateway…';
+ function say(t){msg.textContent=t}
+ function tick(){try{clock.textContent='Hong Kong '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}catch(e){clock.textContent=new Date().toLocaleTimeString()}}
+ tick();setInterval(tick,1000);
+ function check(){fetch('https://api.aaronalphax.com/v1/models',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var n=(d.data||d.models||[]).length;pet.classList.add('live');gateway=n?('Gateway live · '+n+' models listed.'):'Gateway live.';say(gateway)}).catch(function(){pet.classList.remove('live');gateway='Gateway check paused. The port remains.';say(gateway)})}
+ check();setInterval(check,60000);
+ setInterval(function(){if(!pet.classList.contains('hidden')){i=(i+1)%lines.length;say(i===0?gateway:lines[i])}},9000);
+ var drag=null,moved=false;
+ stage.addEventListener('pointerdown',function(e){var r=pet.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};moved=false;stage.setPointerCapture(e.pointerId)});
+ stage.addEventListener('pointermove',function(e){if(!drag)return;var x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x-pet.offsetLeft)+Math.abs(y-pet.offsetTop)>4)moved=true;pet.style.left=Math.max(4,Math.min(innerWidth-pet.offsetWidth-4,x))+'px';pet.style.top=Math.max(4,Math.min(innerHeight-pet.offsetHeight-4,y))+'px';pet.style.right='auto';pet.style.bottom='auto'});
+ stage.addEventListener('pointerup',function(){drag=null;if(!moved){pet.classList.remove('jump');void pet.offsetWidth;pet.classList.add('jump');i=(i+1)%lines.length;say(lines[i])}});
+ pet.querySelector('.min').addEventListener('click',function(){pet.classList.add('hidden')});
+ pet.querySelector('.wake').addEventListener('click',function(){pet.classList.remove('hidden');say(gateway)});
+})();
 </script>
 </body>
 </html>
