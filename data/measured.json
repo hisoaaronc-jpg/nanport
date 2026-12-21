@@ -1,0 +1,92 @@
+{
+ "health": {
+  "url": "https://api.aaronalphax.com/",
+  "n": 20,
+  "ok": 20,
+  "median_ms": 852.5,
+  "p95_ms": 916,
+  "min_ms": 688,
+  "max_ms": 937,
+  "ttfb_median_ms": 829.0,
+  "bytes": 172,
+  "samples_ms": [
+   937,
+   688,
+   824,
+   772,
+   888,
+   916,
+   737,
+   891,
+   750,
+   834,
+   849,
+   913,
+   863,
+   892,
+   809,
+   899,
+   893,
+   736,
+   753,
+   856
+  ]
+ },
+ "models": {
+  "url": "https://api.aaronalphax.com/v1/models",
+  "n": 20,
+  "ok": 20,
+  "median_ms": 856.0,
+  "p95_ms": 910,
+  "min_ms": 718,
+  "max_ms": 1005,
+  "ttfb_median_ms": 831.0,
+  "bytes": 2419,
+  "samples_ms": [
+   882,
+   851,
+   871,
+   792,
+   876,
+   910,
+   874,
+   872,
+   901,
+   718,
+   755,
+   903,
+   854,
+   779,
+   776,
+   809,
+   791,
+   858,
+   844,
+   1005
+  ]
+ },
+ "measured_utc": "2026-12-21T07:41:56.368500+00:00",
+ "generation_observations": [
+  {
+   "model": "wan3.0-video",
+   "output": "4s 720p",
+   "seconds_approx": 91,
+   "date": "2026-12-19",
+   "n": 1,
+   "note": "single completed job, not a benchmark or SLA"
+  }
+ ],
+ "catalogue": {
+  "listed": 8,
+  "live": 4,
+  "live_models": [
+   "wan3.0-video",
+   "wan3.0-video-prime",
+   "wan2.7-image-pro",
+   "Xing4.1-Preview"
+  ],
+  "onboarding_not_sold": 4
+ },
+ "method": "20 sequential curl requests per endpoint, fresh connection each time (DNS+TLS included), operations host, 2026-12-21 07:41 UTC",
+ "minimum_usd_per_month": 30000
+}
