@@ -2,18 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark"><title>Wan 3.0 Video API Demo — Nanhai Data Port</title>
 <!-- seo:start -->
-<meta name="description" content="See a Wan 3.0 video output sample and request a trial of the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
+<meta name="description" content="See a Wan 3.0 video output sample and check enterprise qualification for the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aaronalphax.com/demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nanhai Data Port">
 <meta property="og:title" content="Wan 3.0 Video API Demo — Nanhai Data Port">
-<meta property="og:description" content="See a Wan 3.0 video output sample and request a trial of the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
+<meta property="og:description" content="See a Wan 3.0 video output sample and check enterprise qualification for the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
 <meta property="og:url" content="https://aaronalphax.com/demo/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Wan 3.0 Video API Demo — Nanhai Data Port">
-<meta name="twitter:description" content="See a Wan 3.0 video output sample and request a trial of the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
+<meta name="twitter:description" content="See a Wan 3.0 video output sample and check enterprise qualification for the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
 <!-- seo:end -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"></head>
 <body><header class="top"><div class="wrap">
@@ -24,22 +24,30 @@
 <p class="sub">Generated end to end through the Nanhai Data Port gateway on Wan 3.0 — registered account, API key, POST /v1/videos, 720p. An actual rendered clip from a live call, not a stock video.</p>
 <video controls playsinline preload="metadata" data-gateway-clip style="width:100%;max-width:854px;border-radius:12px"></video>
 <p class="sub" style="margin-top:10px">Model: wan3.0-video · Text to video · 720p · 4 seconds · via api.aaronalphax.com</p></section>
-<section><div class="kick">Trial</div><h2>Request a trial</h2>
-<p class="sub">Tell us your model, expected volume and use case. We reply with trial access and pricing. No card required to apply.</p>
+<section id="qualify"><div class="kick">Qualification</div><h2>Enterprise qualification</h2>
+<p class="sub">US$30,000 a month is the minimum commitment under the upstream enterprise contract. There is no lower tier and no visitor quota. Tell us the volume as it is; we answer fit or no fit.</p>
 <div class="card" style="max-width:640px">
 <p><label>Company<br><input id="c" style="width:100%"></label></p>
+<p><label>Country<br><input id="ct" style="width:100%"></label></p>
 <p><label>Work email<br><input id="e" type="email" style="width:100%"></label></p>
-<p><label>Model you need<br><select id="m" style="width:100%"><option>Wan 3.0 video</option><option>Wan 2.7 image</option><option>Xing</option><option>Other Chinese models</option></select></label></p>
-<p><label>Expected monthly volume and use case<br><textarea id="u" rows="4" style="width:100%"></textarea></label></p>
-<p><button class="btn gold" id="go">Send trial request</button></p>
+<p><label>Live model you need<br><select id="m" style="width:100%"><option>wan3.0-video — text-to-video</option><option>wan3.0-video-prime — text-to-video</option><option>wan2.7-image-pro — text-to-image</option><option>Xing4.1-Preview — text</option></select></label></p>
+<p><label>Does your monthly volume meet the US$30,000 minimum?<br><select id="q" style="width:100%"><option value="">Select one</option><option>Yes — at or above US$30,000 a month</option><option>Not yet — below the minimum</option><option>Unsure — volume below, please judge</option></select></label></p>
+<p><label>Expected monthly volume, use case and current route<br><textarea id="u" rows="4" style="width:100%" placeholder="Calls or minutes a month, what you produce, how you reach the model today and what breaks"></textarea></label></p>
+<p><button class="btn gold" id="go">Send qualification</button></p>
 <p class="sub" id="msg"></p></div></section>
 </main>
 <script>
 document.getElementById('go').onclick=function(){
-var c=document.getElementById('c').value.trim(),e=document.getElementById('e').value.trim(),
-m=document.getElementById('m').value,u=document.getElementById('u').value.trim();
-if(!c||!e){document.getElementById('msg').textContent='Please add your company and work email.';return;}
-var body='Company: '+c+'\nEmail: '+e+'\nModel: '+m+'\nVolume and use case: '+u;
-location.href='mailto:hisoaaronc@gmail.com?subject='+encodeURIComponent('Trial request - '+c)+'&body='+encodeURIComponent(body);
+var v=function(i){return document.getElementById(i).value.trim()};
+var c=v('c'),e=v('e'),q=v('q');
+if(!c||!e||!q){document.getElementById('msg').textContent='Please add your company, work email, and whether your volume meets the minimum.';return;}
+if(q.indexOf('Not yet')===0){document.getElementById('msg').textContent='Plainly: below the upstream minimum we cannot open capacity, and there is no lower tier. You may still send this, and we will keep it on file for when volume reaches the minimum.';}
+var body='Company: '+c+'
+Country: '+v('ct')+'
+Email: '+e+'
+Model: '+v('m')+'
+Meets US$30,000/month minimum: '+q+'
+Volume, use case and current route: '+v('u');
+location.href='mailto:hisoaaronc@gmail.com?subject='+encodeURIComponent('Enterprise qualification - '+c)+'&body='+encodeURIComponent(body);
 };
 </script><script src="/demo/wan3-gateway.js"></script></body></html>
