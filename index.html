@@ -53,7 +53,7 @@ footer .fbrand img{height:40px;width:auto;display:block}
 nav .links{margin-left:auto;display:flex;gap:32px;font-size:14px;color:var(--muted)}
 nav .links a{text-decoration:none}
 nav .links a:hover{color:var(--ink)}
-@media(max-width:720px){nav .links a:not(:last-child){display:none}}
+@media(max-width:720px){nav .wrap{gap:16px;padding-top:22px;padding-bottom:22px}.brand{white-space:nowrap}nav .links{gap:18px;font-size:14px}.hero{padding:140px 0 80px}section{padding:64px 0}}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:170px 0 120px}
 .hero svg.sea{position:absolute;inset:0;width:100%;height:100%}
@@ -135,10 +135,7 @@ footer a{color:var(--muted);text-decoration:none}
 
 <nav><div class="wrap">
   <a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port</a>
-  <div class="links">
-    <a href="/models/">Models</a><a href="/proof/">Proof</a><a href="/pricing/">Pricing</a><a href="/developers/">Developers</a><a href="/about/">About</a><a href="/contract/">Contract</a>
-    <a href="/qualify/">Qualify</a><a href="/account/">Sign in / Register</a>
-  </div>
+  <div class="links"><a href="/models/">Models</a><a href="/contract/">Contract</a><a href="/account/">Sign in</a></div>
 </div></nav>
 
 <header class="hero">
@@ -194,7 +191,7 @@ footer a{color:var(--muted);text-decoration:none}
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise · Contract · Prepayment · Key</p>
   <div class="actions">
     <a class="btn" href="/qualify/">Start qualification</a>
-    <a class="quiet" href="#film">Watch the film</a> <a class="quiet" href="/proof/">Check the proof</a>
+    <a class="quiet" href="#film">Watch the film</a>
   </div>
   
 </div>
@@ -222,64 +219,10 @@ footer a{color:var(--muted);text-decoration:none}
   <div class="panel"><pre><span class="c"># base_url</span>   <span class="k">https://api.aaronalphax.com/v1</span>
 <span class="w">POST</span>  <span class="k">/v1/videos</span>              <span class="c">model: wan3.0-video</span>
 <span class="w">GET</span>   <span class="k">/v1/videos/{id}</span>         <span class="c">poll until completed</span></pre></div>
-  <p style="margin-top:26px;color:var(--faint);font-size:14px">Image-to-video is not open. <a href="/models/">Catalogue</a> · <a href="/developers/">Developers</a></p>
+  <p class="lede" style="margin-top:36px">Enterprise. Contract first, prepayment second, key third. Minimum confirmed in writing.</p><div class="actions"><a class="btn" href="/contract/">Generate the contract</a><a class="quiet" href="/qualify/">Qualify</a></div>
 </div></section>
 
-<section id="evidence"><div class="wrap">
-  <div class="label">Evidence</div>
-  <h2>Verify before you sign.</h2>
-  <div class="rows" style="margin-top:40px">
-    <div class="row"><h3><a href="/proof/">Proof</a></h3><p>Test the public endpoints yourself. Ten minutes.</p></div>
-    <div class="row"><h3><a href="/status/">Status</a></h3><p>Reads the gateway itself. Evidence, not an SLA.</p></div>
-    <div class="row"><h3><a href="/data/">Measured data</a></h3><p>Latency and raw samples, published as measured.</p></div>
-  </div>
-  <div class="panel">
-    <table>
-      <tr><th>Model</th><th>Job</th><th>Charged</th><th>Balance</th><th>Date</th></tr>
-      <tr><td>wan3.0-video</td><td>4s · 720p · 16:9 · completed</td><td>1 credit</td><td>3 → 2</td><td>20 Dec 2026</td></tr>
-    </table>
-  </div>
-  <p style="margin-top:26px;color:var(--muted);font-size:15.5px">Failed calls returned. <a href="/statement/">Statement</a> · <a href="/architecture/">Architecture</a></p>
-</div></section>
-
-<section id="moat"><div class="wrap">
-  <div class="label">The moat</div>
-  <h2>Models are everywhere. Trust is not.</h2>
-  <div class="rows" style="margin-top:40px">
-    <div class="row"><h3>One accountable channel</h3><p>Named contract. Named signer. One ledger.</p></div>
-    <div class="row"><h3>No silent substitution</h3><p>Live means tested end to end. Failed calls returned.</p></div>
-    <div class="row"><h3>Payment fixed in contract</h3><p>Receiving account in Appendix 1. Never changed by chat.</p></div>
-  </div>
-</div></section>
-
-<section id="pricing"><div class="wrap">
-  <div class="label">Pricing and contract</div>
-  <div class="amount" style="margin-top:36px">Enterprise <small>contracted minimum, in writing</small></div>
-  <p class="lede" style="margin-top:24px">One year, prepaid. Rates in writing before activation. Unused balance returned the following month.</p>
-  <p style="color:var(--muted);margin-top:18px;max-width:62ch">CNY by WeChat, USD by bank transfer — against contract and invoice only. Details never change by chat.</p>
-  <div class="actions">
-    <a class="btn" href="/contract/">Generate the contract</a>
-    <a class="quiet" href="/pricing/">Pricing, in full</a>
-  </div>
-</div></section>
-
-
-<section id="qualification"><div class="wrap">
-  <div class="label">Qualification</div>
-  <h2>Fit, or no fit. In writing.</h2>
-  <p class="lede">Volume. Use case. Signer.</p>
-  <div class="actions">
-    <a class="btn" href="/qualify/">Qualify — three fields</a>
-    <a class="quiet" href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  <div><div class="fbrand"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port</div>Hong Kong office — 22/F, Holiday Inn Golden Mile, 50 Nathan Road, Tsim Sha Tsui, Kowloon, Hong Kong <a href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Golden+Mile%2C+50+Nathan+Road%2C+Tsim+Sha+Tsui%2C+Kowloon%2C+Hong+Kong" target="_blank" rel="noopener">Google Maps ↗</a><br>United States office — 12000 Southwest 49th Avenue, Portland, OR 97219 <a href="https://www.google.com/maps/search/?api=1&query=12000+Southwest+49th+Avenue%2C+Portland%2C+OR+97219" target="_blank" rel="noopener">Google Maps ↗</a></div>
-  <div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a><br>
-  <a href="/models/">Models</a> · <a href="/pricing/">Pricing</a> · <a href="/about/">About</a> · <a href="/demo/">Demo</a> · <a href="/status/">Status</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="/account/">Console</a><br><a href="https://x.com/NanhaiDataPort" target="_blank" rel="noopener me">X · @NanhaiDataPort</a> · <a href="/proof/">Proof</a> · <a href="/data/">Measured data</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
-  <div class="mono" style="font-size:12px">© 2026 · <a href="/qualify/">Qualify</a> · Technical support: <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div>
-</div></footer>
+<footer><div class="wrap"><div>Nanhai Data Port</div><div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/models/">Models</a> · <a href="/contract/">Contract</a> · <a href="/account/">Sign in</a></div><div class="mono" style="font-size:12px">© 2026</div></div></footer>
 
 
 <div id="hk-human"><button aria-label="Technical support" onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:1px solid rgba(240,236,227,.18);background:#0e1622;color:#f0ece3;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.4);cursor:pointer">Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);align-items:center;justify-content:center"><div style="background:#0b111b;color:#f0ece3;border:1px solid rgba(240,236,227,.12);border-radius:16px;padding:22px;max-width:300px;text-align:center"><b>Technical support</b><p style="font-size:13px;margin:8px 0;color:#93a1b3">WeChat: scan to add us</p><img loading="lazy" src="/wechat-qr.jpg" alt="WeChat" style="width:220px;height:220px;background:#fff;border-radius:8px"><p style="font-size:12px;margin-top:8px"><span>No WeChat: </span><a href="mailto:hisoaaronc@gmail.com" style="color:#e8b36a">hisoaaronc@gmail.com</a></p><button aria-label="Technical support" onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#93a1b3;cursor:pointer">Close</button></div></div></div>
