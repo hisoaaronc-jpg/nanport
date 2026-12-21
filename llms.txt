@@ -6,9 +6,9 @@ Models are everywhere. Passage is not. The port carries a Teochew merchant tradi
 
 ## Live models
 
-- wan3.0-video — text-to-video. 4, 5, 6, 8 or 10 seconds, 720p or 1080p, optional sound, asynchronous job with polling.
+- wan3.0-video — text-to-video. Verified end to end at 720p; asynchronous job with polling.
 - wan3.0-video-prime — text-to-video, Prime tier. Same shape.
-- wan2.7-image-pro — text-to-image only. 1K, 2K or 4K, asynchronous job with polling.
+- wan2.7-image-pro — text-to-image only; asynchronous job with polling.
 - Xing4.1-Preview — text chat completions, non-streaming.
 
 Models marked Onboarding in the catalogue are not callable and are not charged. Image-to-video, image editing, product packaging fidelity and character consistency are not sold here today.
