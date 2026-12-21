@@ -33,5 +33,5 @@ section{position:relative}
 .recharge-sim{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed rgba(31,45,61,.2)}
 .recharge-sim label{font-weight:700}.recharge-sim input{max-width:170px}.recharge-sim output{font:700 13px ui-monospace,monospace;color:#315f7d}
 .quest-chip{display:inline-flex;gap:7px;align-items:center;margin:0 0 14px;padding:7px 11px;border-radius:999px;background:#243447;color:#fff;font:700 11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:720px){#game-hud{top:auto;bottom:14px;left:10px;padding:6px 10px 6px 6px}#game-hud .track{width:58px}.bar-row{grid-template-columns:82px 1fr 70px;gap:8px}.brand::after{display:none}}
+@media(max-width:720px){#game-hud{top:auto;bottom:78px;left:10px;padding:6px 10px 6px 6px}#game-hud .track{width:58px}.bar-row{grid-template-columns:82px 1fr 70px;gap:8px}.brand::after{display:none}footer{padding-bottom:150px}}
 @media(prefers-reduced-motion:reduce){#game-hud .face,.btn,.card{animation:none;transition:none}}

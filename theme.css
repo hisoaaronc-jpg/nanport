@@ -1,4 +1,5 @@
 /* Dawn is the default: seen, not black. Five elements, quietly: water, wood, fire, earth, gold. */
+html{background:#f7f4ec}html[data-theme="dark"]{background:#070b12}body{min-height:100dvh}
 #themeBtn{position:fixed;left:16px;bottom:16px;z-index:120;padding:11px 17px;border-radius:999px;border:1px solid rgba(240,236,227,.22);background:#0e1622;color:#f0ece3;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer}
 #themeBtn:hover{border-color:#e8b36a;color:#e8b36a}
 html[data-theme="light"]{color-scheme:light;
