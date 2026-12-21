@@ -77,3 +77,11 @@ The models page lists China's leading families as a shelf: Alibaba Qwen, ByteDan
 
 Metering verified 2026-12-21: billed production call, used 0->1, remaining 20->19, statement status 200.
 Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic; PayPal business checkout pending review approval, not yet live.
+
+## New routes
+- [wan-api-vietnam](https://aaronalphax.com/wan-api-vietnam/)
+- [wan-api-indonesia](https://aaronalphax.com/wan-api-indonesia/)
+- [chinese-ai-api-hong-kong](https://aaronalphax.com/chinese-ai-api-hong-kong/)
+- [openai-compatible-chinese-models](https://aaronalphax.com/openai-compatible-chinese-models/)
+- [notes/a-shelf-is-not-a-promise](https://aaronalphax.com/notes/a-shelf-is-not-a-promise/)
+- [notes/contract-before-quota](https://aaronalphax.com/notes/contract-before-quota/)
