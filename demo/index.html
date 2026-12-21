@@ -21,9 +21,9 @@
 <span class="sp"></span><a class="btn sm" href="/account/">Sign in / Register</a></div></header>
 <main class="wrap">
 <section><div class="kick">Demo</div><h2>Real output, not a mockup</h2>
-<p class="sub">Generated end to end through the Nanhai Data Port gateway on Wan 3.0 — registered account, API key, POST /v1/videos, 720p. An actual rendered clip from a live call, not a stock video.</p>
-<video controls playsinline preload="metadata" data-gateway-clip style="width:100%;max-width:854px;border-radius:12px"></video>
-<p class="sub" style="margin-top:10px">Model: wan3.0-video · Text to video · 720p · 4 seconds · via api.aaronalphax.com</p></section>
+<p class="sub">Generated end to end through the Nanhai Data Port gateway on Wan 3.0 — registered account, API key, POST /v1/videos, 720p. An actual rendered clip from a live call, not a stock video. The picture is the model output, looped; the ship horn and water were added afterwards and are not model audio.</p>
+<video autoplay muted loop controls playsinline preload="metadata" data-gateway-clip style="width:100%;max-width:854px;border-radius:12px"></video>
+<p class="sub" style="margin-top:10px">Model: wan3.0-video · Text to video · 720p · 4 seconds, looped with harbour sound · via api.aaronalphax.com</p></section>
 <section id="qualify"><div class="kick">Qualification</div><h2>Enterprise qualification</h2>
 <p class="sub">US$30,000 a month is the minimum commitment under the upstream enterprise contract. There is no lower tier and no visitor quota. Three fields are required. Tell us the volume as it is; we answer fit or no fit. Rates are not published: the rate schedule is confirmed in writing before activation.</p>
 <div class="card" style="max-width:640px">
@@ -51,4 +51,4 @@ Volume, use case and current route: '+v('u');
 location.href='mailto:hisoaaronc@gmail.com?subject='+encodeURIComponent('Enterprise qualification - '+c)+'&body='+encodeURIComponent(body);
 };
 document.getElementById('cp').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()};var t='Company: '+v('c')+'\nCountry: '+v('ct')+'\nEmail: '+v('e')+'\nModel: '+v('m')+'\nMeets US$30,000/month minimum: '+v('q')+'\nVolume: '+v('u');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('msg').textContent='Copied. Send it to hisoaaronc@gmail.com.'},function(){document.getElementById('msg').textContent=t})};
-</script><script src="/demo/wan3-gateway.js"></script></body></html>
+</script><script src="/demo/wan3-gateway.js?v=20261221-horn"></script></body></html>
