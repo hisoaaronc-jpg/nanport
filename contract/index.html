@@ -59,16 +59,16 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div class="noprint">
 <div class="kick">Contract · Signing</div>
 <h1 style="font-size:30px">Token Service Contract</h1>
-<div class="note">Complete the key details to generate your agreement <b>in English</b>, then sign, save it as a PDF and email it to hisoaaronc@gmail.com. Your entries stay in your browser; nothing is stored on a server. Do not enter bank details here.<br><b>Outside China?</b> No Chinese ID card, Chinese real-name account or Chinese phone number is needed. Your company name, country, company registration number (or passport / national ID number) and email are enough.</div>
+<p class="hint" style="margin:10px 0 18px">No restriction on country or nationality, within applicable law — generate, sign and email the PDF to hisoaaronc@gmail.com; entries stay in your browser, and bank details are not requested here.</p>
 <section class="lic" aria-label="Party A registration">
 <div class="t"><h2>Party A registration</h2>
 <p><span lang="zh-CN" translate="no">广州新侨科技发展有限公司</span></p>
-<p style="margin-top:8px">Scan the official verification code from our business licence to verify the company on the Guangzhou market regulation authority website, or tap the code to open it.</p></div>
+<p style="margin-top:8px">Official verification code — scan or tap.</p></div>
 <a class="thumb" href="https://air.scjgj.gz.gov.cn/publicity/#/?uniscid=inRUL3Ur61lCZG7NQv3fyZWD9LAOymYbubDqo2tJ0YBbZbSPfLp8TeDkhG%2FBc%2BzN" target="_blank" rel="noopener"><img src="/contract/official-verification-qr.svg" alt="Official company verification QR code" width="360" height="360" loading="lazy"></a>
 </section>
 <section class="panel" id="ocrDrop" aria-label="Fill from a screenshot" style="border-style:dashed">
 <h3>Fill from a screenshot</h3>
-<p class="hint">Drop, paste or choose a photo of your business card, company registration certificate, passport or national ID (English documents work best). Text recognition runs <b>in your browser</b> — the image is never uploaded, and the document number is not saved in the local draft. First use downloads the open-source OCR language data, so it can take a while. OCR misreads characters: you review every value before anything is filled in, and you can correct it afterwards. A passport or ID gives the person, not the company, so the company name may still need typing.</p>
+<p class="hint">Documents from any country: business card, company certificate, passport or national ID. Recognised in your browser, never uploaded — review before applying.</p>
 <div class="row" style="margin-top:12px;align-items:center;gap:14px;flex-wrap:wrap">
 <label class="btn gold sm" for="ocrFile" style="cursor:pointer">Choose image</label>
 <input id="ocrFile" type="file" accept="image/*" style="position:absolute;left:-9999px">
@@ -97,7 +97,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div><label for="f_account">Resource account</label><input id="f_account" data-field="account" type="text"></div>
 <div><label for="f_termStart">Term start</label><input id="f_termStart" data-field="termStart" type="date"></div>
 <div><label for="f_termEnd">Term end</label><input id="f_termEnd" data-field="termEnd" type="date"></div>
-<div><label for="f_minimum">Minimum commitment (US$ / month) *</label><input id="f_minimum" data-field="minimum" type="number" value="30000" min="30000" step="1000" inputmode="numeric"><p class="hint" style="margin-top:6px">The threshold is US$30,000 per month. It can be raised here; it cannot be lowered. No lower tier, no pay-as-you-go, no visitor quota.</p></div>
+<div><label for="f_minimum">Minimum commitment (US$ / month) *</label><input id="f_minimum" data-field="minimum" type="number" value="30000" min="30000" step="1000" inputmode="numeric"><p class="hint" style="margin-top:6px">US$30,000 minimum. Can be raised, not lowered.</p></div>
 <div><label for="f_prepay">Prepaid amount (e.g. US$30,000)</label><input id="f_prepay" data-field="prepay" type="text"></div>
 <div><label for="f_signatory">Authorised representative *</label><input id="f_signatory" data-field="signatory" type="text"></div>
 <div><label for="f_title">Title</label><input id="f_title" data-field="title" type="text"></div>
