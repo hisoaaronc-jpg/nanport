@@ -1,7 +1,7 @@
 (function(){
-  var KEY='ndp-theme',saved=null;
+  var KEY='ndp-theme-dawn',saved=null;
   try{saved=localStorage.getItem(KEY);}catch(e){}
-  var theme=(saved==='light'||saved==='dark')?saved:'dark';
+  var theme=(saved==='light'||saved==='dark')?saved:'light';
   document.documentElement.setAttribute('data-theme',theme);
   function sync(){
     var m=document.querySelector('meta[name="color-scheme"]');
