@@ -11,8 +11,8 @@ select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg2);bo
 textarea{min-height:76px;resize:vertical}
 .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px}
 .scroll{overflow-x:auto}.scroll table{min-width:720px}
-.notice{border:1px solid var(--gold);background:rgba(240,185,90,.08);border-radius:12px;padding:13px 15px;margin-top:16px;color:var(--tx)}
-.notice.bad{border-color:var(--bad);background:rgba(242,109,109,.08)}
+.notice{border:1px solid var(--gold);background:rgba(232,179,106,.08);border-radius:12px;padding:13px 15px;margin-top:16px;color:var(--tx)}
+.notice.bad{border-color:var(--bad);background:rgba(224,138,122,.08)}
 .muted{color:var(--mut);font-size:13.5px}
 .seg{display:flex;gap:6px;background:var(--bg2);padding:4px;border-radius:12px}
 .seg button{min-height:36px;padding:0 13px;border:0;border-radius:9px;background:transparent;color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
@@ -22,8 +22,8 @@ textarea{min-height:76px;resize:vertical}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;color:var(--tx);margin-top:10px}
 .check input{width:auto;min-height:auto;margin:4px 0 0}
 .result{margin-top:20px}.result h3{font-size:20px}
-.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(62,207,142,.14);color:var(--good);font-weight:700}
-.pill.warn{background:rgba(240,185,90,.14);color:var(--gold)}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(127,201,143,.14);color:var(--good);font-weight:700}
+.pill.warn{background:rgba(232,179,106,.14);color:var(--gold)}
 @media print{
  .top,footer,.noprint,#archiveSection,#recommendSection,#authBox{display:none!important}
  body{background:#fff;color:#111;font-size:12px}.wrap{max-width:none;padding:0}
@@ -36,7 +36,7 @@ textarea{min-height:76px;resize:vertical}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="m">N</span><span>Nanhai Data Port<small>Usage and archive</small></span></a>
+<a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port"><span>Nanhai Data Port<small>Usage and archive</small></span></a>
 <span class="sp"></span>
 <span id="who" class="hide-m" style="color:var(--mut);font-size:14px"></span>
 <a href="/console/" style="color:var(--gold);font-weight:700;font-size:14px">Console</a>
