@@ -42,9 +42,14 @@ code{font-family:var(--mono);font-size:.92em;background:var(--code);padding:2px 
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:14px}
 input{width:100%;font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;min-height:46px;margin-top:6px}
 label{font-size:13px;color:var(--mut);font-weight:700;display:block;margin-top:14px}
-.auth{max-width:420px;margin:60px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
-.tabs{display:flex;gap:6px;background:var(--bg2);padding:4px;border-radius:12px;margin-bottom:6px}
-.tabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
+.auth{max-width:460px;margin:40px auto 64px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:52px 36px 48px;min-height:600px;min-height:calc(100vh - 220px);min-height:calc(100dvh - 220px)}
+.auth label{margin-top:24px;font-size:14px}
+.auth input{min-height:56px;padding:14px 15px;font-size:16px;border-radius:12px}
+.auth .btn{min-height:54px;font-size:16px}
+.auth .sub{line-height:1.75}
+.tabs{display:flex;gap:6px;background:var(--bg2);padding:5px;border-radius:13px;margin-bottom:14px}
+.tabs button{flex:1;min-height:50px;border:0;border-radius:10px;background:transparent;color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:640px){.auth{margin:24px auto 40px;padding:40px 24px 36px;min-height:560px;min-height:calc(100vh - 170px);min-height:calc(100dvh - 170px)}}
 .tabs button.on{background:var(--panel);color:var(--tx)}
 .msg{min-height:22px;margin-top:12px;font-size:14px}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:20px}
