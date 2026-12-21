@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Usage and archive · Nanhai Data Port</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<style>
+select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;min-height:46px;margin-top:6px}
+textarea{min-height:76px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px}
+.scroll{overflow-x:auto}.scroll table{min-width:720px}
+.notice{border:1px solid var(--gold);background:rgba(240,185,90,.08);border-radius:12px;padding:13px 15px;margin-top:16px;color:var(--tx)}
+.notice.bad{border-color:var(--bad);background:rgba(242,109,109,.08)}
+.muted{color:var(--mut);font-size:13.5px}
+.seg{display:flex;gap:6px;background:var(--bg2);padding:4px;border-radius:12px}
+.seg button{min-height:36px;padding:0 13px;border:0;border-radius:9px;background:transparent;color:var(--mut);font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--tx)}
+.bar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;color:var(--tx);margin-top:10px}
+.check input{width:auto;min-height:auto;margin:4px 0 0}
+.result{margin-top:20px}.result h3{font-size:20px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(62,207,142,.14);color:var(--good);font-weight:700}
+.pill.warn{background:rgba(240,185,90,.14);color:var(--gold)}
+@media print{
+ .top,footer,.noprint,#archiveSection,#recommendSection,#authBox{display:none!important}
+ body{background:#fff;color:#111;font-size:12px}.wrap{max-width:none;padding:0}
+ .stat,.card{background:#fff;border-color:#ccc}.sub,.stat span,th,.muted{color:#555}
+ td,th{border-color:#ddd;padding:6px}section{border-color:#ddd;padding:22px 0}
+ .scroll{overflow:visible}.scroll table{min-width:0}.bar{display:none}
+ a{color:#111}.notice{background:#fff;border-color:#999;color:#111}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><span class="m">N</span><span>Nanhai Data Port<small>Usage and archive</small></span></a>
+<span class="sp"></span>
+<span id="who" class="hide-m" style="color:var(--mut);font-size:14px"></span>
+<a href="/console/" style="color:var(--gold);font-weight:700;font-size:14px">Console</a>
+<button class="btn ghost sm" id="logout" style="display:none">Sign out</button>
+</div></header>
+
+<main class="wrap">
+<div id="authBox" class="auth" style="display:none">
+<h2>Sign in first</h2>
+<p class="sub" style="margin-top:10px">Your usage, balance and document archive are private to your account. Sign in or register in the console, then return to this page.</p>
+<p style="margin-top:18px"><a class="btn" href="/console/">Go to console</a></p>
+</div>
+
+<div id="dash" style="display:none;padding:28px 0 60px">
+<div class="row" style="align-items:center">
+<h2 style="margin:0">Usage and archive</h2><span class="sp"></span>
+<div class="seg noprint" aria-label="Period">
+<button data-days="30">30 days</button><button data-days="90" class="on">90 days</button><button data-days="366">366 days</button>
+</div>
+<button class="btn ghost sm noprint" id="refresh">Refresh now</button>
+<button class="btn ghost sm noprint" id="csv">Export CSV</button>
+<button class="btn ghost sm noprint" id="printBtn">Print statement</button>
+</div>
+<p class="sub" id="asOf" style="margin-top:8px">Loading your account…</p>
+<p class="muted noprint" id="refreshNote">Auto-refresh every 15 seconds while this page is visible. It pauses when the page is hidden.</p>
+<div id="usageNotice"></div>
+
+<div class="stats">
+<div class="stat"><span>Remaining calls</span><b id="bal">–</b></div>
+<div class="stat"><span>Balance (USD)</span><b id="usd">–</b></div>
+<div class="stat"><span>Used calls, all time</span><b id="used">–</b></div>
+<div class="stat"><span>Entries in period</span><b id="periodEntries">–</b></div>
+<div class="stat"><span>Charged calls in period</span><b id="periodCharged">–</b></div>
+<div class="stat"><span>Refunded calls in period</span><b id="periodRefunded">–</b></div>
+</div>
+<p class="sub" style="margin-top:14px;font-size:13.5px">Billing is recorded in <b>calls</b>. A token count appears only when a text model actually returns one; calls are never presented as tokens, and a missing charge is shown as “not recorded”, not estimated.</p>
+<div id="serverNotes"></div>
+
+<section style="border:0;padding-top:30px" id="summarySection">
+<h2>Where your usage went</h2>
+<div id="habit" class="sub"></div>
+<h3 style="font-family:inherit;font-size:16px;margin-top:20px">By model</h3>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Entries</th><th></th><th>Charged calls</th><th>Tokens returned</th><th>Refunded calls</th></tr></thead><tbody id="byModel"></tbody></table></div>
+<h3 style="font-family:inherit;font-size:16px;margin-top:26px">By day</h3>
+<div class="scroll"><table><thead><tr><th>Day</th><th>Entries</th><th></th><th>Charged calls</th><th>Tokens returned</th></tr></thead><tbody id="byDay"></tbody></table></div>
+</section>
+
+<section style="border:0;padding-top:30px">
+<h2 id="entriesTitle">Call-by-call record</h2>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Type</th><th>Model</th><th>Status</th><th>Charged calls</th><th>Tokens returned</th><th>Refunded</th></tr></thead><tbody id="entries"></tbody></table></div>
+</section>
+
+<section style="border:0;padding-top:30px">
+<h2>Payments</h2>
+<table><thead><tr><th>Time</th><th>Amount</th><th>Status</th></tr></thead><tbody id="pays"></tbody></table>
+</section>
+
+<section id="archiveSection">
+<div class="kick">Document archive</div>
+<h2>Contracts, invoices and statements</h2>
+<p class="sub">This is a metadata index only: title, reference and a short note. Do not upload files here and do not enter identity document numbers, bank details or passwords. Keep signed originals and attachments in the email thread they were exchanged in.</p>
+<p class="row" style="margin-top:14px"><a class="btn ghost sm" href="/contract/">Open contract</a><a class="btn ghost sm" href="/statement/">Open statement</a><button class="btn gold sm" id="snapshot">Save current usage snapshot to archive</button></p>
+<div id="docNotice"></div>
+<div class="card" style="margin-top:18px">
+<h3>Add a record</h3>
+<div class="formgrid">
+<label>Type<select id="docKind"><option value="contract">Contract</option><option value="invoice">Invoice</option><option value="statement">Statement</option><option value="other">Other</option></select></label>
+<label>Title<input id="docTitle" maxlength="180" placeholder="e.g. Enterprise agreement, signed copy"></label>
+<label>Reference<input id="docReference" maxlength="300" placeholder="Contract or invoice reference"></label>
+</div>
+<label>Note<textarea id="docNote" maxlength="1000" placeholder="Where the original is kept, who confirmed it, or what it covers. No identity numbers."></textarea></label>
+<p style="margin-top:14px"><button class="btn sm" id="addDoc">Add to archive</button></p>
+<div class="msg" id="docMsg"></div>
+</div>
+<div class="formgrid" style="max-width:520px">
+<label>Show<select id="docFilter"><option value="">All records</option><option value="contract">Contracts</option><option value="invoice">Invoices</option><option value="statement">Statements</option><option value="other">Other</option></select></label>
+<label>Search<input id="docSearch" placeholder="Title, reference or note"></label>
+</div>
+<div class="scroll"><table><thead><tr><th>Saved</th><th>Type</th><th>Title</th><th>Reference</th><th>Note</th><th></th></tr></thead><tbody id="docs"></tbody></table></div>
+</section>
+
+<section id="recommendSection">
+<div class="kick">Semi-custom setup</div>
+<h2>Which live model fits the job?</h2>
+<p class="sub">A short, deterministic check against the four models that are live today. It will tell you plainly when a requirement cannot be delivered yet, instead of selling around it.</p>
+<div id="habit2" class="sub" style="margin-top:10px"></div>
+<div class="formgrid">
+<label>What are you making?<select id="rTask">
+<option value="ad">Advertising mood film</option>
+<option value="broll">Product-scene B-roll / empty shots</option>
+<option value="social">Social short video</option>
+<option value="poster">Poster or key visual</option>
+<option value="copy">Copy or script</option>
+<option value="multilingual">Multilingual text</option>
+<option value="other">Something else</option>
+</select></label>
+<label>Output you need<select id="rOutput"><option value="video">Video</option><option value="image">Image</option><option value="text">Text</option></select></label>
+<label id="durationWrap">Clip length<select id="rDuration"><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option></select></label>
+<label id="qualityWrap">Quality<select id="rQuality"></select></label>
+<label id="ratioWrap">Aspect ratio<select id="rRatio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>3:4</option></select></label>
+<label>Volume<select id="rVolume"><option value="pilot">Pilot: a few pieces</option><option value="weekly">Regular weekly output</option><option value="high">High volume / many variants</option></select></label>
+<label>First priority<select id="rPriority"><option value="quality">Final quality</option><option value="turnaround">Turnaround</option><option value="volume">Volume</option><option value="simple">Simplest integration</option></select></label>
+</div>
+<h3 style="font-family:inherit;font-size:16px;margin-top:22px">Does the job require any of these?</h3>
+<label class="check"><input type="checkbox" class="hard" value="starting from your own image (image-to-video)"><span>Starting from my own image (image-to-video)</span></label>
+<label class="check"><input type="checkbox" class="hard" value="the same character staying consistent across shots"><span>The same character, consistent across shots</span></label>
+<label class="check"><input type="checkbox" class="hard" value="an exact product, packaging or logo kept faithful"><span>Exact product, packaging or logo fidelity</span></label>
+<label class="check"><input type="checkbox" class="hard" value="a real, identifiable person or face"><span>A real, identifiable person or face</span></label>
+<p style="margin-top:18px"><button class="btn gold" id="recommend">Show my setup</button></p>
+<div id="recommendResult"></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">Support and refunds: <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/contract/">Contract</a></div></footer>
+
+<script>
+"use strict";
+const API="https://api.aaronalphax.com";
+const $=id=>document.getElementById(id);
+const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const noCJK=s=>/[\u3400-\u9fff\uf900-\ufaff]/.test(String(s||""))?"":String(s||"");
+let tok=localStorage.getItem("np_tok");
+let days=90, usage=null, limited=null, documents=[], docsAvailable=false, loading=false, lastUpdated=null, lastRecommendation=null;
+
+class ApiError extends Error{constructor(message,status){super(message);this.status=status}}
+async function call(path,opt={}){
+  let r;
+  try{r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{}),...(opt.headers||{})}})}
+  catch(e){throw new ApiError("Network unavailable",0)}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new ApiError(noCJK(d.error&&d.error.message)||("Error "+r.status),r.status);
+  return d;
+}
+function signOut(){
+  tok=null;usage=null;limited=null;localStorage.removeItem("np_tok");
+  $("dash").style.display="none";$("authBox").style.display="block";
+  $("logout").style.display="none";$("who").textContent="";
+}
+$("logout").onclick=signOut;
+const fmtTime=v=>{const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("en-US")};
+const fmtNum=v=>Number.isFinite(Number(v))&&v!==null&&v!==""?Number(v).toLocaleString("en-US"):"–";
+const charged=v=>v===null||v===undefined?"not recorded":fmtNum(v);
+const tokens=v=>v===null||v===undefined?"—":fmtNum(v);
+function money(cents,currency){
+  if(!Number.isFinite(Number(cents)))return "–";
+  const n=Number(cents), amount=(Math.abs(n)/100).toFixed(2), sign=n<0?"-":"";
+  return (!currency||currency==="USD")?sign+"$"+amount:sign+currency+" "+amount;
+}
+function notice(id,text,bad){
+  $(id).innerHTML=text?'<div class="notice'+(bad?" bad":"")+'">'+E(text)+"</div>":"";
+}
+function currentUser(){return (usage&&usage.user)||(limited&&limited.user)||null}
+function currentEntries(){
+  if(usage)return usage.entries||[];
+  if(limited)return (limited.logs||[]).map(l=>({id:l.id,at:l.at,kind:"call",model:l.model||l.path||"—",status:l.status,charged_calls:null,total_tokens:null,refunded:null}));
+  return [];
+}
+function habitText(){
+  if(!usage||!(usage.by_model||[]).length)return "";
+  const rows=[...usage.by_model].filter(x=>Number(x.entries)>0).sort((a,b)=>Number(b.entries)-Number(a.entries));
+  if(!rows.length)return "";
+  return "You mostly use "+rows[0].model+" in this period ("+fmtNum(rows[0].entries)+" entries).";
+}
+function render(){
+  const u=currentUser(); if(!u)return;
+  $("who").textContent=u.email||"";
+  $("bal").textContent=fmtNum(u.balance_calls);
+  $("usd").textContent=money(u.balance_cents,"USD");
+  $("used").textContent=fmtNum(u.used_calls);
+  const stamp=usage&&usage.generated_at?new Date(usage.generated_at):lastUpdated;
+  $("asOf").textContent=(usage?"Statement for ":"Limited account view for ")+(u.email||"your account")+" · last "+days+" days · updated "+(stamp&&!isNaN(stamp)?stamp.toLocaleString("en-US"):"just now");
+  const totals=usage&&usage.totals;
+  $("periodEntries").textContent=totals?fmtNum(totals.entries):"–";
+  $("periodCharged").textContent=totals?charged(totals.charged_calls):"–";
+  $("periodRefunded").textContent=totals?fmtNum(totals.refunded_calls):"–";
+  const notes=usage?(usage.notes||[]).map(noCJK).filter(Boolean):[];
+  $("serverNotes").innerHTML=notes.map(n=>'<p class="muted" style="margin-top:8px">'+E(n)+"</p>").join("");
+  const habit=habitText();
+  $("habit").textContent=habit;
+  $("habit2").textContent=habit;
+
+  $("summarySection").style.display=usage?"block":"none";
+  if(usage){
+    const models=usage.by_model||[], maxM=Math.max(1,...models.map(x=>Number(x.entries)||0));
+    $("byModel").innerHTML=models.length?models.map(x=>"<tr><td>"+E(x.model)+"</td><td>"+fmtNum(x.entries)+'</td><td><div class="bar"><i style="width:'+Math.round((Number(x.entries)||0)/maxM*100)+'%"></i></div></td><td>'+charged(x.charged_calls)+"</td><td>"+tokens(x.total_tokens)+"</td><td>"+fmtNum(x.refunded_calls)+"</td></tr>").join(""):'<tr><td colspan="6" style="color:var(--mut)">No usage in this period.</td></tr>';
+    const byDay=usage.by_day||[], maxD=Math.max(1,...byDay.map(x=>Number(x.entries)||0));
+    $("byDay").innerHTML=byDay.length?byDay.map(x=>"<tr><td>"+E(x.day)+"</td><td>"+fmtNum(x.entries)+'</td><td><div class="bar"><i style="width:'+Math.round((Number(x.entries)||0)/maxD*100)+'%"></i></div></td><td>'+charged(x.charged_calls)+"</td><td>"+tokens(x.total_tokens)+"</td></tr>").join(""):'<tr><td colspan="5" style="color:var(--mut)">No usage in this period.</td></tr>';
+  }
+  $("entriesTitle").textContent=usage?"Call-by-call record":"Recent calls (limited view)";
+  const rows=currentEntries();
+  $("entries").innerHTML=rows.length?rows.map(x=>"<tr><td>"+E(fmtTime(x.at))+"</td><td>"+E(x.kind||"call")+"</td><td>"+E(x.model||"—")+"</td><td>"+E(x.status??"—")+"</td><td>"+E(charged(x.charged_calls))+"</td><td>"+E(tokens(x.total_tokens))+"</td><td>"+(x.refunded===null||x.refunded===undefined?"—":x.refunded?"Yes":"No")+"</td></tr>").join(""):'<tr><td colspan="7" style="color:var(--mut)">No calls recorded.</td></tr>';
+  const pays=(usage&&usage.payments)||(limited&&limited.payments)||[];
+  $("pays").innerHTML=pays.length?pays.map(x=>"<tr><td>"+E(fmtTime(x.at))+"</td><td>"+E(money(x.amount_cents,x.currency))+"</td><td>"+E(x.status||"—")+"</td></tr>").join(""):'<tr><td colspan="3" style="color:var(--mut)">No payment records.</td></tr>';
+  $("snapshot").disabled=!usage;
+  $("snapshot").title=usage?"":"Available when the full usage record is available";
+}
+async function loadUsage(){
+  if(!tok||loading)return;
+  loading=true;$("refresh").disabled=true;
+  try{
+    try{
+      usage=await call("/api/user/usage?days="+days);
+      limited=null;lastUpdated=new Date();notice("usageNotice","");
+    }catch(e){
+      if(e.status===401){signOut();return}
+      if(usage){
+        notice("usageNotice","Refresh failed. Showing the last full record received"+(lastUpdated?" at "+lastUpdated.toLocaleString("en-US"):"")+". Nothing below has been estimated.");
+      }else{
+        try{
+          limited=await call("/api/user/me");lastUpdated=new Date();
+          notice("usageNotice","The full usage record is currently unavailable. This is a limited view from your account summary: balance, recent calls and payments only. Per-call charges, token counts and period summaries are not shown because they were not returned.");
+        }catch(e2){
+          if(e2.status===401){signOut();return}
+          notice("usageNotice","Usage is currently unavailable, and the limited account view could not be loaded either. Please refresh in a moment or email hisoaaronc@gmail.com.",true);
+          $("asOf").textContent="Usage unavailable.";
+        }
+      }
+    }
+    render();
+  }finally{loading=false;$("refresh").disabled=false}
+}
+document.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>{
+  days=Number(b.dataset.days);usage=null;
+  document.querySelectorAll("[data-days]").forEach(x=>x.classList.toggle("on",x===b));
+  loadUsage();
+});
+$("refresh").onclick=()=>{loadUsage();loadDocuments()};
+$("printBtn").onclick=()=>window.print();
+setInterval(()=>{if(tok&&!document.hidden)loadUsage()},15000);
+document.addEventListener("visibilitychange",()=>{
+  $("refreshNote").textContent=document.hidden?"Auto-refresh paused while this page is hidden.":"Auto-refresh every 15 seconds while this page is visible. It pauses when the page is hidden.";
+  if(tok&&!document.hidden)loadUsage();
+});
+$("csv").onclick=()=>{
+  const rows=currentEntries(); if(!currentUser())return;
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const lines=[["time","type","model","status","charged_calls","total_tokens_returned","refunded","view"].join(",")];
+  rows.forEach(x=>lines.push([q(isNaN(new Date(x.at))?x.at:new Date(x.at).toISOString()),q(x.kind||"call"),q(x.model),q(x.status),x.charged_calls??"",x.total_tokens??"",x.refunded===null||x.refunded===undefined?"":x.refunded?"yes":"no",usage?"full":"limited"].join(",")));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"}));
+  a.download="nanhai-usage-"+days+"d.csv";a.click();URL.revokeObjectURL(a.href);
+};
+
+/* Document archive: metadata only */
+function renderDocuments(){
+  const kind=$("docFilter").value, q=$("docSearch").value.trim().toLowerCase();
+  const rows=documents.filter(d=>(!kind||d.kind===kind)&&(!q||[d.title,d.reference,d.note,d.kind].join(" ").toLowerCase().includes(q)));
+  $("docs").innerHTML=!docsAvailable?'<tr><td colspan="6" style="color:var(--mut)">Archive unavailable.</td></tr>':
+    rows.length?rows.map(d=>"<tr><td>"+E(fmtTime(d.created))+"</td><td>"+E(d.kind)+"</td><td>"+E(d.title)+"</td><td>"+E(d.reference||"—")+"</td><td>"+E(d.note||"—")+'</td><td><button class="btn ghost sm" data-doc-del="'+E(d.id)+'">Delete</button></td></tr>').join(""):
+    '<tr><td colspan="6" style="color:var(--mut)">No records match.</td></tr>';
+  document.querySelectorAll("[data-doc-del]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("Delete this archive record? The original document in your email is not affected."))return;
+    try{await call("/api/user/documents/"+encodeURIComponent(b.dataset.docDel),{method:"DELETE"});await loadDocuments()}
+    catch(e){if(e.status===401)signOut();else{$("docMsg").className="msg bad";$("docMsg").textContent="Could not delete that record. Please try again."}}
+  });
+  $("addDoc").disabled=!docsAvailable;
+}
+async function loadDocuments(){
+  if(!tok)return;
+  try{
+    const d=await call("/api/user/documents");
+    documents=d.documents||[];docsAvailable=true;notice("docNotice","");
+  }catch(e){
+    if(e.status===401){signOut();return}
+    docsAvailable=false;documents=[];
+    notice("docNotice","The document archive is currently unavailable. Your usage above is unaffected; signed originals remain in your email thread. Use Refresh now to try again.");
+  }
+  renderDocuments();
+}
+$("docFilter").onchange=renderDocuments;
+$("docSearch").oninput=renderDocuments;
+async function addDocument(payload,successText){
+  const m=$("docMsg");m.className="msg";m.textContent="";
+  try{
+    const d=await call("/api/user/documents",{method:"POST",body:JSON.stringify(payload)});
+    if(Array.isArray(d.documents)){documents=d.documents;docsAvailable=true;renderDocuments()}else await loadDocuments();
+    m.className="msg good";m.textContent=successText;return true;
+  }catch(e){
+    if(e.status===401){signOut();return false}
+    m.className="msg bad";m.textContent="The archive could not save that record right now. Nothing was added.";return false;
+  }
+}
+$("addDoc").onclick=async()=>{
+  const title=$("docTitle").value.trim();
+  if(!title){$("docMsg").className="msg bad";$("docMsg").textContent="Give the record a title first.";return}
+  const ok=await addDocument({kind:$("docKind").value,title,reference:$("docReference").value.trim(),note:$("docNote").value.trim()},"Saved to your archive.");
+  if(ok){$("docTitle").value="";$("docReference").value="";$("docNote").value=""}
+};
+$("snapshot").onclick=async()=>{
+  if(!usage){$("docMsg").className="msg bad";$("docMsg").textContent="A snapshot needs the full usage record, which is currently unavailable.";return}
+  const end=usage.generated_at?new Date(usage.generated_at):new Date();
+  const start=new Date(end.getTime()-days*86400000);
+  const day=d=>d.toISOString().slice(0,10), t=usage.totals||{};
+  const reference=day(start)+" to "+day(end)+" ("+days+" days) · entries "+(t.entries??"not recorded")+" · charged calls "+(t.charged_calls??"not recorded")+" · tokens returned "+(t.total_tokens??"not recorded")+" · refunded calls "+(t.refunded_calls??"not recorded");
+  await addDocument({kind:"statement",title:"Usage statement snapshot, "+day(end),reference,note:"Snapshot saved from the usage page. Billing unit: calls. Token count only where a text model returned one."},"Statement snapshot saved to your archive.");
+};
+
+/* Semi-custom recommendation: four live models, deterministic rules */
+const taskOutput={ad:"video",broll:"video",social:"video",poster:"image",copy:"text",multilingual:"text",other:"video"};
+const taskNames={ad:"Advertising mood film",broll:"Product-scene B-roll / empty shots",social:"Social short video",poster:"Poster or key visual",copy:"Copy or script",multilingual:"Multilingual text",other:"Something else"};
+function syncRecommendForm(){
+  const out=$("rOutput").value;
+  $("durationWrap").style.display=out==="video"?"block":"none";
+  $("ratioWrap").style.display=out==="text"?"none":"block";
+  $("qualityWrap").style.display=out==="text"?"none":"block";
+  const old=$("rQuality").value;
+  const options=out==="image"?["1K","2K","4K"]:["720p","1080p"];
+  $("rQuality").innerHTML=options.map(x=>"<option>"+x+"</option>").join("");
+  $("rQuality").value=options.includes(old)?old:(out==="image"?"2K":"720p");
+}
+$("rTask").onchange=()=>{$("rOutput").value=taskOutput[$("rTask").value];syncRecommendForm()};
+$("rOutput").onchange=syncRecommendForm;
+syncRecommendForm();
+
+function apiExample(model,out){
+  const ratio=$("rRatio").value, quality=$("rQuality").value;
+  const prompts={
+    ad:"A quiet harbour at dusk, warm light on calm water, slow cinematic camera move, no text, no logo",
+    broll:"An empty studio table by a window, soft morning light and gentle shadows, slow camera move, no text, no logo",
+    social:"A bright city street after rain, reflections on the pavement, energetic short scene, no text, no logo",
+    poster:"A calm sea horizon at dawn with generous empty sky for headline text, no words, no logo",
+    other:"Describe the scene, light, camera move and mood here. No text, no logo"
+  };
+  if(out==="video"){
+    const body={model,prompt:prompts[$("rTask").value]||prompts.other,duration:Number($("rDuration").value),resolution:quality,aspect_ratio:ratio};
+    return "curl https://api.aaronalphax.com/v1/videos \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '"+JSON.stringify(body)+"'\n\n# Poll the returned job until it is completed\ncurl https://api.aaronalphax.com/v1/videos/JOB_ID \\\n  -H \"Authorization: Bearer YOUR_API_KEY\"";
+  }
+  if(out==="image"){
+    const body={model,prompt:prompts[$("rTask").value]||prompts.poster,resolution:quality,aspect_ratio:ratio};
+    return "curl https://api.aaronalphax.com/v1/images \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '"+JSON.stringify(body)+"'\n\n# Poll the returned job until it is completed\ncurl https://api.aaronalphax.com/v1/images/JOB_ID \\\n  -H \"Authorization: Bearer YOUR_API_KEY\"";
+  }
+  const ask=$("rTask").value==="multilingual"?"Translate and adapt the following product copy for Thai and English readers, keeping claims factual: PASTE_YOUR_TEXT":"Draft a concise script and shot list for a short product film. Audience, offer and tone: PASTE_YOUR_BRIEF";
+  const body={model,messages:[{role:"user",content:ask}]};
+  return "curl https://api.aaronalphax.com/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '"+JSON.stringify(body)+"'";
+}
+$("recommend").onclick=()=>{
+  const task=$("rTask").value,out=$("rOutput").value,priority=$("rPriority").value,volume=$("rVolume").value;
+  const hard=[...document.querySelectorAll(".hard:checked")].map(x=>x.value);
+  let model,why,alternative="";
+  if(out==="video"){
+    if(priority==="quality"){model="wan3.0-video-prime";why="Text-to-video, prime tier. You put final quality first, so pilot the prime tier on one representative prompt before committing volume."}
+    else{model="wan3.0-video";why="Text-to-video. Start with the standard live model for turnaround, volume or a simple integration, then compare the same prompt on the prime tier only if the pilot asks for it."}
+    alternative="A text-to-video mood film or empty-scene B-roll with no exact product, logo, recurring character or real face; add your real product footage, packshot and logo in your own edit.";
+  }else if(out==="image"){
+    model="wan2.7-image-pro";why="Text-to-image for posters, key visuals and scene concepts. Leave clean space in the prompt and set headline and logo yourself in layout, where they stay exact.";
+    alternative="A text-to-image background or concept visual, with the real product, logo and type composited afterwards in your design tool.";
+  }else{
+    model="Xing4.1-Preview";why="Live text model for scripts, copy, shot lists and multilingual drafts. Human review still owns claims, legal wording and final tone.";
+    alternative="Use text first to lock the script, shot list and claims, then shoot or generate only the scenes that do not depend on the unsupported requirement.";
+  }
+  const settings=[
+    "Task: "+taskNames[task],"Output: "+out,
+    out==="video"?"Clip length: "+$("rDuration").value+" seconds":"",
+    out!=="text"?"Quality: "+$("rQuality").value:"",
+    out!=="text"?"Aspect ratio: "+$("rRatio").value:"",
+    "Volume: "+$("rVolume").selectedOptions[0].textContent,
+    "Priority: "+$("rPriority").selectedOptions[0].textContent,
+    hard.length?"Requirements flagged: "+hard.join("; "):"No unsupported requirements flagged",
+    (hard.length?"Closest live alternative: ":"Recommended live model: ")+model
+  ].filter(Boolean);
+  const habit=habitText();
+  const subject="Semi-custom model setup: "+taskNames[task];
+  const body="Hello Nanhai Data Port,\n\nI would like to discuss a semi-custom setup.\n\n"+settings.join("\n")+(habit?"\n"+habit:"")+"\n\nAccount email: "+((currentUser()||{}).email||"")+"\nWhat I need next: \n";
+  const mailto="mailto:hisoaaronc@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  lastRecommendation={model,out,hard};
+  $("recommendResult").innerHTML=
+    '<div class="card result">'+
+    (hard.length?'<span class="pill warn">Cannot deliver as specified today</span><h3 style="margin-top:10px">Plainly: not yet.</h3><p style="margin-top:8px">The live gateway does not deliver '+E(hard.join("; "))+'. We will not promise image-to-video, character consistency, exact product or logo fidelity, or a real person’s face. The honest alternative is: '+E(alternative)+"</p>":
+                 '<span class="pill">Live today</span><h3 style="margin-top:10px">'+E(model)+"</h3>")+
+    (hard.length?'<h3 style="font-family:inherit;font-size:16px;margin-top:18px">Closest live alternative: '+E(model)+"</h3>":"")+
+    '<p style="margin-top:8px">'+E(why)+"</p>"+
+    (habit?'<p style="margin-top:8px">'+E(habit)+" That history is shown for context; the recommendation above follows the job you just described.</p>":"")+
+    '<p class="muted" style="margin-top:10px">Suggested start: '+(volume==="high"?"one representative pilot first, approve the look, then scale variants.":volume==="weekly"?"approve one pilot and a reusable prompt pattern before weekly output.":"one pilot, judged on the actual output.")+' Billing is per call; confirm scope and commercial terms by email before volume.</p>'+
+    "<pre id=\"apiExample\">"+E(apiExample(model,out))+"</pre>"+
+    '<p class="row" style="margin-top:14px"><button class="btn ghost sm" id="copyExample">Copy API example</button><a class="btn gold sm" href="'+E(mailto)+'">Email us about this setup</a></p>'+
+    '<p class="muted">The email is pre-filled with the task summary above. Add anything we should know before sending.</p></div>';
+  $("copyExample").onclick=()=>navigator.clipboard.writeText($("apiExample").textContent).then(()=>{$("copyExample").textContent="Copied"});
+  $("recommendResult").scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+
+if(tok){
+  $("dash").style.display="block";$("logout").style.display="inline-flex";
+  loadUsage();loadDocuments();
+}else{
+  $("authBox").style.display="block";
+}
+</script>
+</body></html>
