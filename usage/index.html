@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Usage and archive · Nanhai Data Port</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css?v=20261221-2146">
+<link rel="stylesheet" href="/style.css?v=20261221-2300">
 <style>
 select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;min-height:46px;margin-top:6px}
 textarea{min-height:76px;resize:vertical}
@@ -172,7 +172,7 @@ async function call(path,opt={}){
 }
 function signOut(){
   tok=null;usage=null;limited=null;localStorage.removeItem("np_tok");
-  $("dash").style.display="none";$("authBox").style.display="block";
+  $("dash").style.display="none";$("authBox").style.display="flex";
   $("logout").style.display="none";$("who").textContent="";
 }
 $("logout").onclick=signOut;
@@ -421,7 +421,7 @@ if(tok){
   $("dash").style.display="block";$("logout").style.display="inline-flex";
   loadUsage();loadDocuments();
 }else{
-  $("authBox").style.display="block";
+  $("authBox").style.display="flex";
 }
 </script>
 </body></html>

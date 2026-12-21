@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>My account · Nanhai Data Port</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css?v=20261221-2146">
+<link rel="stylesheet" href="/style.css?v=20261221-2300">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -19,7 +19,7 @@
 
 <main class="wrap">
 <div id="authBox" class="auth" style="display:none">
-<div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register">Register</button></div>
+<h2>Welcome back.<br><span style="color:var(--gold)">The port is open.</span></h2><p class="sub" style="margin:0 0 26px">Chinese AI tokens, contracted and metered. Sign in to your account.</p><div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register">Register</button></div>
 <label><span data-i="email">Email</span><input id="email" type="email" autocomplete="email" inputmode="email"></label>
 <label><span data-i="password">Password</span><input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters" data-i-ph="pw_ph"></label>
 <div id="pw2wrap" style="display:none"><label><span data-i="password2">Confirm password</span><input id="pw2" type="password" autocomplete="new-password"></label></div>
@@ -153,7 +153,7 @@ async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"
 $("go").onclick=async()=>{const m=$("authMsg");m.className="msg";const email=$("email").value.trim(),pw=$("pw").value;if(mode==="reg"&&pw!==$("pw2").value){m.className="msg bad";m.textContent=t("pw_mismatch");return}
 $("go").disabled=true;try{const d=await call(mode==="reg"?"/api/user/register":"/api/user/login",{method:"POST",body:JSON.stringify({email,password:pw})});tok=d.token;localStorage.setItem("np_tok",tok);show()}catch(e){m.className="msg bad";m.textContent=safeErr(e)}finally{$("go").disabled=false}};
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"&&mode==="login")$("go").click()});
-function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
+function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="flex";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
 function renderDash(){const d=lastData;if(!d)return;const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
 $("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString("en-US")}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${t(x.status==="refund"?"refunded":"received")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`;$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
@@ -171,6 +171,6 @@ function renderModels(){$("models").innerHTML=modelList.map(m=>`<tr><td>${E(m.id
 window.npLoadModels(list=>{modelList=list;renderModels()});
 document.addEventListener("langchange",()=>{setMode(mode);renderModels();renderDash()});
 if(location.hash==="#register")setMode("reg");else setMode("login");
-if(tok)show();else $("authBox").style.display="block";
+if(tok)show();else $("authBox").style.display="flex";
 </script>
 </body></html>
