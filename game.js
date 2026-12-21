@@ -6,7 +6,7 @@ var quests={"/":"Main quest · Enter the port","/models":"Quest · Choose your m
 var progress={"/":18,"/models":36,"/qualify":52,"/contract":68,"/account":86,"/console":86,"/statement":94,"/usage":94};
 var hud=document.createElement("a");hud.id="game-hud";hud.href="/";hud.setAttribute("aria-label","Aaron game HUD — return to the port");
 hud.innerHTML='<span class="face">A</span><span>Aaron<small>'+(quests[path]||"Side quest · Explore")+'</small><span class="track"><span class="fill" style="width:'+(progress[path]||44)+'%"></span></span></span>';
-document.body.appendChild(hud);
+if(path!=="/")document.body.appendChild(hud);
 var main=document.querySelector("main")||document.querySelector("section");
 if(main&&path!=="/"){var chip=document.createElement("div");chip.className="quest-chip";chip.textContent="◆ "+(quests[path]||"Side quest");main.insertBefore(chip,main.firstChild)}
 function num(id){var e=document.getElementById(id);if(!e)return NaN;return parseFloat(String(e.textContent).replace(/[^0-9.-]/g,""))}

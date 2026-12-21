@@ -240,6 +240,33 @@ footer a{color:var(--muted);text-decoration:none}
 #aaron-world.lit .boat{transform:translateX(150px)}
 @media(max-width:820px){#aaron-world .sheet{inset:0;border-radius:0;grid-template-columns:1fr;grid-template-rows:42% 58%}#aaron-world .scene{min-height:0}#aaron-world .world-head{left:18px;top:16px}#aaron-world .world-head p{display:none}#aaron-world .quest{left:18px;bottom:14px}#aaron-world .log{min-height:0}}
 @media(prefers-reduced-motion:reduce){#aaron-world .boat,#aaron-world .scene .sun,#aaron-world .scene .waves path,#aaron-world .scene .route,#aaron-world .scene .world-aaron,#aaron-world.lit .lantern-glow{animation:none!important}}
+
+/* Aaron real character + game scene (2026-12-22) */
+#aaron-pet{width:158px;right:16px;bottom:16px}
+#aaron-pet .stage{height:196px;border-radius:26px;overflow:hidden;box-shadow:0 22px 54px rgba(23,32,43,.30);border:1px solid rgba(255,255,255,.55);cursor:pointer;background:#1b2a4a}
+#aaron-pet .aaron-real{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;animation:aaronBob 3.2s ease-in-out infinite;transform-origin:50% 92%}
+#aaron-pet.jump .aaron-real{animation:aaronJump .7s ease}
+#aaron-pet.spin .aaron-real{animation:aaronSpin .85s ease}
+#aaron-pet .nameplate{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:rgba(16,24,40,.72);color:#fff;backdrop-filter:blur(8px);font-size:13px}
+#aaron-pet .nameplate small{margin-left:auto;color:#ffd9a8;font-size:11px;letter-spacing:.04em}
+#aaron-pet .nameplate b{color:#fff!important}
+#aaron-pet .bubble{margin-top:8px;padding:7px 11px;border-radius:14px;font-size:11.5px}
+#aaron-pet .msg{min-height:0}
+#aaron-pet .min{top:8px;right:8px;background:rgba(16,24,40,.55);color:#fff;border-color:rgba(255,255,255,.35);z-index:2}
+#aaron-pet.hidden .bubble,#aaron-pet.hidden .stage{display:none}
+@media(max-width:640px){#aaron-pet{width:112px;right:10px;bottom:12px}#aaron-pet .stage{height:142px;border-radius:22px}#aaron-pet .bubble{display:none}#aaron-pet .nameplate{justify-content:center;padding:7px 9px}#aaron-pet .nameplate small{display:none}nav .wrap{gap:10px;padding-left:18px;padding-right:18px}.brand{font-size:15px;gap:8px}.brand img{width:32px!important;height:32px!important}nav .links{gap:14px;font-size:13px}}
+#aaron-world{background:#101828}
+#aaron-world .sheet{inset:0;max-width:none;border-radius:0;border:0;background:url('/media/aaron-port.webp') center 38%/cover no-repeat;grid-template-columns:1.2fr .8fr}
+#aaron-world .scene{background:linear-gradient(90deg,rgba(10,16,30,.18),transparent 55%)}
+#aaron-world .scene>svg{display:none}
+#aaron-world .world-head{left:34px;top:34px;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+#aaron-world .world-head small{color:#ffd9a8}
+#aaron-world .world-head p{color:rgba(255,255,255,.92)!important}
+#aaron-world .world-head h2{color:#fff!important}
+body:has(#aaron-world.open) #themeBtn{display:none}
+#aaron-world .quest{left:34px;bottom:30px}
+#aaron-world .chat{margin:22px 22px 22px 0;border-radius:26px;background:rgba(255,253,247,.93);backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden}
+@media(max-width:820px){#aaron-world .sheet{grid-template-columns:1fr;grid-template-rows:1fr auto;background-color:#26355c;background-size:auto 76%;background-position:center top}#aaron-world .world-head{left:20px;top:20px}#aaron-world .quest{display:none}#aaron-world .chat{margin:0 12px 12px;max-height:52dvh;border-radius:24px}#aaron-world .log{min-height:90px}}
 </style>
 <link rel="alternate" hreflang="en" href="https://aaronalphax.com/"><link rel="alternate" hreflang="x-default" href="https://aaronalphax.com/"><link rel="alternate" type="text/markdown" href="https://aaronalphax.com/llms.txt" title="LLMs"><link rel="alternate" type="application/rss+xml" href="https://aaronalphax.com/feed.xml" title="Nanhai Data Port notes"><link rel="manifest" href="/manifest.webmanifest"><script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="game.css"></head>
 <body>
@@ -323,22 +350,6 @@ footer a{color:var(--muted);text-decoration:none}
   </div>
 </div></section>
 
-<section id="channel"><div class="wrap">
-  <div class="label">Live models</div>
-  <h2>Four models live. Nothing else sold.</h2>
-  <div class="models" style="margin-top:40px">
-    <div class="model"><span class="name">wan3.0-video</span><span class="what">Text-to-video · 720p tested end to end</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">wan3.0-video-prime</span><span class="what">Text-to-video, prime tier</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">wan2.7-image-pro</span><span class="what">Text-to-image</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">Xing4.1-Preview</span><span class="what">Text, code and agent tasks</span><span class="status live">● Live</span></div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin-top:52px">
-    <div style="border-top:3px solid var(--water);padding:22px;background:rgba(255,253,247,.72);border-radius:18px"><b>No silent substitution.</b><p style="color:var(--muted);margin-top:6px">The model named is the model called.</p></div>
-    <div style="border-top:3px solid var(--earth);padding:22px;background:rgba(255,253,247,.72);border-radius:18px"><b>Payment fixed in contract.</b><p style="color:var(--muted);margin-top:6px">Receiving details never change by chat.</p></div>
-    <div style="border-top:3px solid var(--metal);padding:22px;background:rgba(255,253,247,.72);border-radius:18px"><b>Every call on the ledger.</b><p style="color:var(--muted);margin-top:6px">Failed calls refunded. Unused prepaid balance reconciled.</p></div>
-  </div>
-  <p class="lede" style="margin-top:44px">Enterprise. Contract first, prepayment second, key third. Minimum confirmed in writing.</p><div class="actions"><a class="btn" href="/contract/">Generate the contract</a><a class="quiet" href="/qualify/">Qualify</a></div>
-</div></section>
 
 <footer><div class="wrap"><div>Nanhai Data Port<div style="margin-top:14px;line-height:1.9;color:var(--muted)">Hong Kong office — 22/F, Holiday Inn Golden Mile, 50 Nathan Road, Tsim Sha Tsui, Kowloon, Hong Kong<br>United States office — 12000 Southwest 49th Avenue, Portland, OR 97219, United States</div></div><div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/models/">Models</a> · <a href="/contract/">Contract</a> · <a href="/account/">Sign in</a></div><div class="mono" style="font-size:12px">© 2026</div></div></footer>
 
@@ -352,48 +363,13 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
 
 <div id="aaron-pet" aria-label="Aaron, live companion at Nanhai Data Port">
   <button class="wake" type="button">Aaron ●</button>
-  <div class="bubble"><b><span class="dot"></span>Aaron · at the port</b><div class="msg" id="aaron-msg">Tap me — enter the port, talk with Aaron.</div><div class="clock" id="aaron-clock">Hong Kong —</div><button class="min" type="button" aria-label="Minimize Aaron">−</button></div>
-  <div class="stage" id="aaron-stage" title="Tap Aaron — enter his port and talk">
-  <svg viewBox="0 0 160 170" role="img" aria-label="Aaron with black hair holding a glowing token, with a cat">
-    <ellipse class="shadow" cx="80" cy="160" rx="42" ry="7" fill="rgba(23,32,43,.14)"/>
-    <!-- cat -->
-    <g><ellipse cx="126" cy="146" rx="18" ry="13" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><circle cx="139" cy="136" r="11" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><path d="M132 128 L130 118 L139 124 M144 126 L148 117 L150 128" fill="#f4ead8" stroke="#a9713f" stroke-width="2" stroke-linejoin="round"/><circle cx="136" cy="136" r="1.6" fill="#17202b"/><circle cx="144" cy="136" r="1.6" fill="#17202b"/><path class="tail" d="M110 146 Q96 138 101 124" fill="none" stroke="#a9713f" stroke-width="4" stroke-linecap="round"/></g>
-    <!-- legs / boots -->
-    <path d="M68 122 L64 151 L76 151 L79 128 L84 151 L96 151 L91 122 Z" fill="#5b4632"/>
-    <path d="M60 151 H78 V158 H58 Z M82 151 H100 V158 H82 Z" fill="#3d2c20"/>
-    <!-- coat -->
-    <path d="M55 72 Q80 60 105 72 L112 126 Q80 136 48 126 Z" fill="#2e7d4f"/>
-    <path d="M80 66 L80 130" stroke="#1f5c39" stroke-width="3"/>
-    <rect x="52" y="104" width="56" height="9" rx="4" fill="#b8912a"/>
-    <circle cx="80" cy="108.5" r="5" fill="#f2c94c" stroke="#8a6d1f"/>
-    <!-- arms -->
-    <path class="arm-l" d="M56 76 Q38 94 45 112" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
-    <path class="arm-r" d="M104 76 Q122 88 118 104" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
-    <circle cx="46" cy="114" r="7" fill="#f2c9a4"/><circle cx="118" cy="106" r="7" fill="#f2c9a4"/>
-    <!-- glowing token -->
-    <circle class="token-glow" cx="122" cy="94" r="17" fill="rgba(232,118,44,.22)"/>
-    <circle class="token-core" cx="122" cy="94" r="10" fill="#f2a541" stroke="#d6452c" stroke-width="2"/>
-    <text x="122" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">A</text>
-    <!-- head -->
-    <g class="head">
-    <circle cx="80" cy="42" r="27" fill="#f2c9a4"/>
-    <circle cx="53" cy="44" r="6" fill="#f2c9a4"/><circle cx="107" cy="44" r="6" fill="#f2c9a4"/>
-    <!-- black hair, side part -->
-    <path d="M52 42 Q50 12 82 12 Q111 14 108 44 Q104 27 88 25 Q66 23 58 34 Q54 39 52 42Z" fill="#11151c"/>
-    <path d="M58 30 Q78 18 103 29" fill="none" stroke="#2b3442" stroke-width="4" stroke-linecap="round"/>
-    <circle class="eye" cx="70" cy="45" r="2.6" fill="#17202b"/><circle class="eye" cx="91" cy="45" r="2.6" fill="#17202b"/>
-    <path d="M73 57 Q80 62 88 57" fill="none" stroke="#9a5b3c" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="61" cy="54" r="4" fill="rgba(214,69,44,.25)"/><circle cx="100" cy="54" r="4" fill="rgba(214,69,44,.25)"/>
-    </g>
-  </svg><span class="spark" style="background:#f2a541;--dx:-52px;--dy:-46px"></span><span class="spark" style="background:#d6452c;--dx:48px;--dy:-54px"></span><span class="spark" style="background:#2e7d4f;--dx:-62px;--dy:8px"></span><span class="spark" style="background:#1d6f8e;--dx:60px;--dy:4px"></span><span class="spark" style="background:#b8912a;--dx:0px;--dy:-68px"></span>
+  <div class="stage" id="aaron-stage" title="Tap Aaron — enter his port and talk" role="button" tabindex="0" aria-label="Enter Aaron's port">
+    <img class="aaron-real" src="/media/aaron-character.webp" alt="Aaron, black-haired little prince at the harbour with his orange cat" width="753" height="900">
+    <span class="nameplate"><span class="dot"></span><b>Aaron</b><small>Enter the port</small></span>
+    <button class="min" type="button" aria-label="Minimize Aaron">−</button>
+    <span class="spark" style="background:#f2a541;--dx:-52px;--dy:-46px"></span><span class="spark" style="background:#d6452c;--dx:48px;--dy:-54px"></span><span class="spark" style="background:#2e7d4f;--dx:-62px;--dy:8px"></span><span class="spark" style="background:#1d6f8e;--dx:60px;--dy:4px"></span><span class="spark" style="background:#b8912a;--dx:0px;--dy:-68px"></span>
   </div>
-  <div class="elements5" aria-label="Five elements status">
-    <div class="el"><span>Water</span><span class="bar"><i style="width:100%;background:var(--water)"></i></span><span>100+</span></div>
-    <div class="el"><span>Wood</span><span class="bar"><i style="width:98%;background:var(--wood)"></i></span><span>98</span></div>
-    <div class="el"><span>Fire</span><span class="bar"><i style="width:3%;background:var(--fire)"></i></span><span>○</span></div>
-    <div class="el"><span>Earth</span><span class="bar"><i style="width:98%;background:var(--earth)"></i></span><span>98</span></div>
-    <div class="el"><span>Metal</span><span class="bar"><i style="width:97%;background:var(--metal)"></i></span><span>97</span></div>
-  </div>
+  <div class="bubble" aria-live="polite"><div class="msg" id="aaron-msg">Gateway live.</div><div class="clock" id="aaron-clock">Hong Kong —</div></div>
 </div>
 
 <div id="aaron-world" role="dialog" aria-modal="true" aria-label="Aaron's port — talk with Aaron" hidden>
@@ -505,6 +481,7 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function act(cls,ms){pet.classList.remove(cls);void pet.offsetWidth;pet.classList.add(cls);setTimeout(function(){pet.classList.remove(cls)},ms)}
  function roam(){
+   return;
    if(calm||drag||placed||pet.classList.contains('hidden')||document.hidden)return;
    var w=pet.offsetWidth,maxX=innerWidth-w-14,minX=Math.max(10,innerWidth-Math.min(460,innerWidth*.72));
    if(maxX-minX<50)return;
@@ -519,6 +496,7 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
    if(r<.42)roam();else if(r<.62)act('wave',2300);else if(r<.8)act('jump',750);else act('spin',900);
  }
  if(!calm){setTimeout(play,2600);setInterval(play,7200)}
+ stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(window.openAaronWorld)window.openAaronWorld()}});
  stage.addEventListener('pointerenter',function(){if(!calm)act('wave',2300)});
  stage.addEventListener('pointerdown',function(e){var r=pet.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};moved=false;pet.classList.add('dragging');pet.classList.remove('walking');stage.setPointerCapture(e.pointerId)});
  stage.addEventListener('pointermove',function(e){if(!drag)return;var x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x-pet.offsetLeft)+Math.abs(y-pet.offsetTop)>4)moved=true;pet.style.left=Math.max(4,Math.min(innerWidth-pet.offsetWidth-4,x))+'px';pet.style.top=Math.max(4,Math.min(innerHeight-pet.offsetHeight-4,y))+'px';pet.style.right='auto';pet.style.bottom='auto'});
