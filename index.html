@@ -142,10 +142,41 @@ footer a{color:var(--muted);text-decoration:none}
 #aaron-pet .clock{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:5px}
 #aaron-pet .stage{position:relative;height:142px;cursor:grab}
 #aaron-pet .stage:active{cursor:grabbing}
-#aaron-pet svg{width:132px;height:142px;display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 12px 14px rgba(23,32,43,.18));animation:aaronBob 3.2s ease-in-out infinite}
-#aaron-pet.jump svg{animation:aaronJump .65s ease}
-@keyframes aaronBob{50%{transform:translateY(-6px)}}
-@keyframes aaronJump{35%{transform:translateY(-24px) rotate(-3deg)}70%{transform:translateY(2px)}}
+#aaron-pet{transition:left 3.6s ease-in-out,top 3.6s ease-in-out}
+#aaron-pet.dragging{transition:none}
+#aaron-pet .bubble{animation:bubbleFloat 4.5s ease-in-out infinite;transform-origin:20% 100%}
+@keyframes bubbleFloat{50%{transform:translateY(-3px) rotate(-.4deg)}}
+#aaron-pet .dot{animation:dotPulse 1.8s ease-in-out infinite}
+@keyframes dotPulse{50%{transform:scale(1.35)}}
+#aaron-pet svg{width:132px;height:142px;display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 12px 14px rgba(23,32,43,.18));animation:aaronBob 2.6s ease-in-out infinite;transform-origin:50% 92%}
+#aaron-pet.jump svg{animation:aaronJump .7s ease}
+#aaron-pet.spin svg{animation:aaronSpin .85s ease}
+#aaron-pet.walking svg{animation:aaronWalk .42s ease-in-out infinite}
+#aaron-pet.walking.face-left svg{animation:aaronWalkL .42s ease-in-out infinite}
+@keyframes aaronBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+@keyframes aaronJump{30%{transform:translateY(-28px) rotate(-4deg) scale(1.04)}55%{transform:translateY(-30px) rotate(3deg)}75%{transform:translateY(3px) scale(1.05,.92)}}
+@keyframes aaronSpin{40%{transform:translateY(-18px) rotate(-8deg) scaleX(-1)}80%{transform:translateY(-6px) rotate(4deg) scaleX(1)}}
+@keyframes aaronWalk{0%,100%{transform:translateY(0) rotate(2.5deg)}50%{transform:translateY(-9px) rotate(-2.5deg)}}
+@keyframes aaronWalkL{0%,100%{transform:translateY(0) rotate(-2.5deg) scaleX(-1)}50%{transform:translateY(-9px) rotate(2.5deg) scaleX(-1)}}
+#aaron-pet .eye{transform-box:fill-box;transform-origin:center;animation:aaronBlink 4.4s infinite}
+@keyframes aaronBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+#aaron-pet .head{transform-box:fill-box;transform-origin:50% 85%;animation:headTilt 5.2s ease-in-out infinite}
+@keyframes headTilt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.4deg) translateY(-1px)}}
+#aaron-pet .arm-l{transform-box:fill-box;transform-origin:85% 8%;animation:armSway 2.6s ease-in-out infinite}
+#aaron-pet .arm-r{transform-box:fill-box;transform-origin:12% 8%;animation:armSway 2.6s ease-in-out -1.3s infinite}
+@keyframes armSway{50%{transform:rotate(7deg)}}
+#aaron-pet.wave .arm-l,#aaron-pet .stage:hover .arm-l{animation:armWave .55s ease-in-out 4}
+@keyframes armWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-42deg)}}
+#aaron-pet .tail{transform-box:fill-box;transform-origin:90% 90%;animation:tailWag 1.5s ease-in-out infinite}
+@keyframes tailWag{50%{transform:rotate(14deg)}}
+#aaron-pet .token-glow{transform-box:fill-box;transform-origin:center;animation:tokenPulse 1.9s ease-in-out infinite}
+#aaron-pet .token-core{transform-box:fill-box;transform-origin:center;animation:tokenPulse 1.9s ease-in-out infinite}
+@keyframes tokenPulse{50%{transform:scale(1.22);opacity:.75}}
+#aaron-pet .shadow{transform-box:fill-box;transform-origin:center;animation:shadowPulse 2.6s ease-in-out infinite}
+@keyframes shadowPulse{50%{transform:scaleX(.82);opacity:.65}}
+#aaron-pet .spark{position:absolute;left:50%;top:38%;width:8px;height:8px;border-radius:50%;pointer-events:none;opacity:0}
+#aaron-pet.burst .spark{animation:sparkFly .8s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
 #aaron-pet .elements5{display:grid;gap:4px;background:rgba(255,253,247,.88);border:1px solid var(--line);border-radius:14px;padding:9px 11px;backdrop-filter:blur(8px)}
 #aaron-pet .el{display:grid;grid-template-columns:38px 1fr 30px;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;color:var(--muted)}
 #aaron-pet .bar{height:5px;border-radius:99px;background:rgba(23,32,43,.1);overflow:hidden}
@@ -156,7 +187,7 @@ footer a{color:var(--muted);text-decoration:none}
 #aaron-pet .wake{display:none;border:1px solid rgba(169,113,63,.4);background:#fffdf7;color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:650;cursor:pointer;box-shadow:0 12px 30px rgba(23,32,43,.16)}
 #aaron-pet.hidden .wake{display:block}
 @media(max-width:640px){#aaron-pet{right:10px;bottom:10px;width:148px}#aaron-pet .stage{height:122px}#aaron-pet svg{width:112px;height:122px}#aaron-pet .bubble{font-size:12px}}
-@media(prefers-reduced-motion:reduce){#aaron-pet svg{animation:none}}
+@media(prefers-reduced-motion:reduce){#aaron-pet,#aaron-pet svg,#aaron-pet .bubble,#aaron-pet .eye,#aaron-pet .head,#aaron-pet .arm-l,#aaron-pet .arm-r,#aaron-pet .tail,#aaron-pet .token-glow,#aaron-pet .token-core,#aaron-pet .shadow,#aaron-pet .dot{animation:none!important;transition:none!important}}
 /* Aaron world panel */
 #aaron-world{position:fixed;inset:0;z-index:90;display:none;background:rgba(23,32,43,.42);backdrop-filter:blur(8px);font-family:var(--sans)}
 #aaron-world.open{display:block}
@@ -187,12 +218,28 @@ footer a{color:var(--muted);text-decoration:none}
 #aaron-world form button{border:0;border-radius:999px;padding:13px 20px;background:var(--fire);color:#fff;font-weight:700;cursor:pointer}
 #aaron-world .note{padding:0 22px 16px;color:var(--faint);font-size:12px}
 #aaron-world .note a{color:var(--warm);font-weight:650}
+#aaron-world .scene .sun{transform-box:fill-box;transform-origin:center;animation:sunPulse 4s ease-in-out infinite}
+@keyframes sunPulse{50%{transform:scale(1.07)}}
+#aaron-world .scene .waves path{animation:waveDrift 5s linear infinite}
+@keyframes waveDrift{to{stroke-dashoffset:-60}}
+#aaron-world .scene .route{stroke-dasharray:2 10;animation:routeMarch 1.4s linear infinite}
+@keyframes routeMarch{to{stroke-dashoffset:-24}}
+#aaron-world .scene .world-aaron{animation:worldBob 2.8s ease-in-out infinite}
+@keyframes worldBob{0%,100%{transform:translate(395px,300px) scale(1.15)}50%{transform:translate(395px,292px) scale(1.15)}}
+#aaron-world.talking .scene .world-aaron{animation:worldTalk .5s ease-in-out 6}
+@keyframes worldTalk{0%,100%{transform:translate(395px,300px) scale(1.15)}50%{transform:translate(395px,288px) scale(1.15) rotate(-1.5deg)}}
+#aaron-world .scene .boat{animation:boatBob 3.4s ease-in-out infinite}
+@keyframes boatBob{50%{transform:translateY(-7px) rotate(-.8deg)}}
+#aaron-world.lit .scene .boat{animation:boatSail 2.2s ease forwards}
+@keyframes boatSail{to{transform:translate(150px,-6px) rotate(-1deg)}}
 #aaron-world .lantern-glow{opacity:0;transition:opacity .8s}
+#aaron-world.lit .lantern-glow{animation:lanternFlicker 1.6s ease-in-out infinite}
+@keyframes lanternFlicker{50%{opacity:.65}}
 #aaron-world.lit .lantern-glow{opacity:1}
 #aaron-world .boat{transition:transform 1.6s ease}
 #aaron-world.lit .boat{transform:translateX(150px)}
 @media(max-width:820px){#aaron-world .sheet{inset:0;border-radius:0;grid-template-columns:1fr;grid-template-rows:42% 58%}#aaron-world .scene{min-height:0}#aaron-world .world-head{left:18px;top:16px}#aaron-world .world-head p{display:none}#aaron-world .quest{left:18px;bottom:14px}#aaron-world .log{min-height:0}}
-@media(prefers-reduced-motion:reduce){#aaron-world .boat{transition:none}}
+@media(prefers-reduced-motion:reduce){#aaron-world .boat,#aaron-world .scene .sun,#aaron-world .scene .waves path,#aaron-world .scene .route,#aaron-world .scene .world-aaron,#aaron-world.lit .lantern-glow{animation:none!important}}
 </style>
 <link rel="alternate" hreflang="en" href="https://aaronalphax.com/"><link rel="alternate" hreflang="x-default" href="https://aaronalphax.com/"><link rel="alternate" type="text/markdown" href="https://aaronalphax.com/llms.txt" title="LLMs"><link rel="alternate" type="application/rss+xml" href="https://aaronalphax.com/feed.xml" title="Nanhai Data Port notes"><link rel="manifest" href="/manifest.webmanifest"><script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"></head>
 <body>
@@ -308,9 +355,9 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
   <div class="bubble"><b><span class="dot"></span>Aaron · at the port</b><div class="msg" id="aaron-msg">Tap me — enter the port, talk with Aaron.</div><div class="clock" id="aaron-clock">Hong Kong —</div><button class="min" type="button" aria-label="Minimize Aaron">−</button></div>
   <div class="stage" id="aaron-stage" title="Tap Aaron — enter his port and talk">
   <svg viewBox="0 0 160 170" role="img" aria-label="Aaron with black hair holding a glowing token, with a cat">
-    <ellipse cx="80" cy="160" rx="42" ry="7" fill="rgba(23,32,43,.14)"/>
+    <ellipse class="shadow" cx="80" cy="160" rx="42" ry="7" fill="rgba(23,32,43,.14)"/>
     <!-- cat -->
-    <g><ellipse cx="126" cy="146" rx="18" ry="13" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><circle cx="139" cy="136" r="11" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><path d="M132 128 L130 118 L139 124 M144 126 L148 117 L150 128" fill="#f4ead8" stroke="#a9713f" stroke-width="2" stroke-linejoin="round"/><circle cx="136" cy="136" r="1.6" fill="#17202b"/><circle cx="144" cy="136" r="1.6" fill="#17202b"/><path d="M110 146 Q96 138 101 124" fill="none" stroke="#a9713f" stroke-width="4" stroke-linecap="round"/></g>
+    <g><ellipse cx="126" cy="146" rx="18" ry="13" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><circle cx="139" cy="136" r="11" fill="#f4ead8" stroke="#a9713f" stroke-width="2"/><path d="M132 128 L130 118 L139 124 M144 126 L148 117 L150 128" fill="#f4ead8" stroke="#a9713f" stroke-width="2" stroke-linejoin="round"/><circle cx="136" cy="136" r="1.6" fill="#17202b"/><circle cx="144" cy="136" r="1.6" fill="#17202b"/><path class="tail" d="M110 146 Q96 138 101 124" fill="none" stroke="#a9713f" stroke-width="4" stroke-linecap="round"/></g>
     <!-- legs / boots -->
     <path d="M68 122 L64 151 L76 151 L79 128 L84 151 L96 151 L91 122 Z" fill="#5b4632"/>
     <path d="M60 151 H78 V158 H58 Z M82 151 H100 V158 H82 Z" fill="#3d2c20"/>
@@ -320,23 +367,25 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
     <rect x="52" y="104" width="56" height="9" rx="4" fill="#b8912a"/>
     <circle cx="80" cy="108.5" r="5" fill="#f2c94c" stroke="#8a6d1f"/>
     <!-- arms -->
-    <path d="M56 76 Q38 94 45 112" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
-    <path d="M104 76 Q122 88 118 104" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
+    <path class="arm-l" d="M56 76 Q38 94 45 112" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
+    <path class="arm-r" d="M104 76 Q122 88 118 104" fill="none" stroke="#2e7d4f" stroke-width="13" stroke-linecap="round"/>
     <circle cx="46" cy="114" r="7" fill="#f2c9a4"/><circle cx="118" cy="106" r="7" fill="#f2c9a4"/>
     <!-- glowing token -->
-    <circle cx="122" cy="94" r="17" fill="rgba(232,118,44,.22)"/>
-    <circle cx="122" cy="94" r="10" fill="#f2a541" stroke="#d6452c" stroke-width="2"/>
+    <circle class="token-glow" cx="122" cy="94" r="17" fill="rgba(232,118,44,.22)"/>
+    <circle class="token-core" cx="122" cy="94" r="10" fill="#f2a541" stroke="#d6452c" stroke-width="2"/>
     <text x="122" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">A</text>
     <!-- head -->
+    <g class="head">
     <circle cx="80" cy="42" r="27" fill="#f2c9a4"/>
     <circle cx="53" cy="44" r="6" fill="#f2c9a4"/><circle cx="107" cy="44" r="6" fill="#f2c9a4"/>
     <!-- black hair, side part -->
     <path d="M52 42 Q50 12 82 12 Q111 14 108 44 Q104 27 88 25 Q66 23 58 34 Q54 39 52 42Z" fill="#11151c"/>
     <path d="M58 30 Q78 18 103 29" fill="none" stroke="#2b3442" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="70" cy="45" r="2.6" fill="#17202b"/><circle cx="91" cy="45" r="2.6" fill="#17202b"/>
+    <circle class="eye" cx="70" cy="45" r="2.6" fill="#17202b"/><circle class="eye" cx="91" cy="45" r="2.6" fill="#17202b"/>
     <path d="M73 57 Q80 62 88 57" fill="none" stroke="#9a5b3c" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="61" cy="54" r="4" fill="rgba(214,69,44,.25)"/><circle cx="100" cy="54" r="4" fill="rgba(214,69,44,.25)"/>
-  </svg>
+    </g>
+  </svg><span class="spark" style="background:#f2a541;--dx:-52px;--dy:-46px"></span><span class="spark" style="background:#d6452c;--dx:48px;--dy:-54px"></span><span class="spark" style="background:#2e7d4f;--dx:-62px;--dy:8px"></span><span class="spark" style="background:#1d6f8e;--dx:60px;--dy:4px"></span><span class="spark" style="background:#b8912a;--dx:0px;--dy:-68px"></span>
   </div>
   <div class="elements5" aria-label="Five elements status">
     <div class="el"><span>Water</span><span class="bar"><i style="width:100%;background:var(--water)"></i></span><span>100+</span></div>
@@ -351,14 +400,14 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
   <div class="sheet">
     <div class="scene" aria-hidden="true">
       <svg viewBox="0 0 720 640" preserveAspectRatio="xMidYMid slice">
-        <circle cx="560" cy="120" r="58" fill="#f2a541" opacity=".9"/>
+        <circle class="sun" cx="560" cy="120" r="58" fill="#f2a541" opacity=".9"/>
         <circle cx="560" cy="120" r="105" fill="rgba(232,118,44,.18)"/>
-        <g fill="none" stroke="#1d6f8e" stroke-opacity=".28" stroke-width="2">
+        <g class="waves" fill="none" stroke="#1d6f8e" stroke-opacity=".28" stroke-width="2" stroke-dasharray="14 10">
           <path d="M0 330 C140 300 260 355 400 325 S640 300 720 330"/>
           <path d="M0 390 C150 360 300 415 450 385 S650 360 720 390"/>
           <path d="M0 450 C160 420 320 475 480 445 S660 420 720 450"/>
         </g>
-        <path d="M70 250 C250 190 430 230 545 360" fill="none" stroke="#d6452c" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <path class="route" d="M70 250 C250 190 430 230 545 360" fill="none" stroke="#d6452c" stroke-width="3" stroke-linecap="round"/>
         <!-- five pillars -->
         <g font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">
           <g><rect x="70" y="300" width="34" height="170" rx="8" fill="#1d6f8e"/><text x="87" y="495" fill="#4d5a6a">WATER</text></g>
@@ -379,7 +428,7 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
           <circle cx="585" cy="520" r="10" fill="#d6452c"/>
         </g>
         <!-- Aaron, little-prince type, black hair -->
-        <g transform="translate(395 300) scale(1.15)">
+        <g class="world-aaron" transform="translate(395 300) scale(1.15)">
           <ellipse cx="80" cy="160" rx="42" ry="7" fill="rgba(23,32,43,.14)"/>
           <path d="M68 122 L64 151 L76 151 L79 128 L84 151 L96 151 L91 122Z" fill="#5b4632"/>
           <path d="M60 151 H78 V158 H58Z M82 151 H100 V158 H82Z" fill="#3d2c20"/>
@@ -428,7 +477,7 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
  ];
  var fallback="That one deserves a real answer, not a canned one. Write to hisoaaronc@gmail.com and it reaches me. Or ask me about Aaron, the models, pricing, or how to start.";
  function turn(who,text){var d=document.createElement('div');d.className='turn '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
- function ask(q){turn('you',q);var a=fallback;for(var k=0;k<answers.length;k++){if(answers[k][0].test(q)){a=answers[k][1];break}}setTimeout(function(){turn('aaron',a)},260)}
+ function ask(q){turn('you',q);var a=fallback;for(var k=0;k<answers.length;k++){if(answers[k][0].test(q)){a=answers[k][1];break}}world.classList.add('talking');var t=document.createElement('div');t.className='turn aaron';t.textContent='Aaron is typing…';log.appendChild(t);log.scrollTop=log.scrollHeight;setTimeout(function(){t.remove();turn('aaron',a);world.classList.remove('talking')},650)}
  ['Who is Aaron?','What is Nanhai Data Port?','Which models are live?','How do I start?','What does it cost?','Why trust this port?'].forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',function(){ask(q)});chips.appendChild(b)});
  form.addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q)});
  var greeted=false;
@@ -452,10 +501,28 @@ if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){
  function check(){fetch('https://api.aaronalphax.com/v1/models',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var n=(d.data||d.models||[]).length;pet.classList.add('live');gateway=n?('Gateway live · '+n+' models listed.'):'Gateway live.';say(gateway)}).catch(function(){pet.classList.remove('live');gateway='Gateway check paused. The port remains.';say(gateway)})}
  check();setInterval(check,60000);
  setInterval(function(){if(!pet.classList.contains('hidden')){i=(i+1)%lines.length;say(i===0?gateway:lines[i])}},9000);
- var drag=null,moved=false;
- stage.addEventListener('pointerdown',function(e){var r=pet.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};moved=false;stage.setPointerCapture(e.pointerId)});
+ var drag=null,moved=false,placed=false;
+ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function act(cls,ms){pet.classList.remove(cls);void pet.offsetWidth;pet.classList.add(cls);setTimeout(function(){pet.classList.remove(cls)},ms)}
+ function roam(){
+   if(calm||drag||placed||pet.classList.contains('hidden')||document.hidden)return;
+   var w=pet.offsetWidth,maxX=innerWidth-w-14,minX=Math.max(10,innerWidth-Math.min(460,innerWidth*.72));
+   if(maxX-minX<50)return;
+   var r=pet.getBoundingClientRect(),x=Math.round(minX+Math.random()*(maxX-minX));
+   pet.classList.toggle('face-left',x<r.left);
+   pet.style.left=x+'px';pet.style.top=Math.max(8,innerHeight-pet.offsetHeight-14)+'px';pet.style.right='auto';pet.style.bottom='auto';
+   pet.classList.add('walking');setTimeout(function(){pet.classList.remove('walking');pet.classList.remove('face-left')},3650);
+ }
+ function play(){
+   if(calm||drag||pet.classList.contains('hidden')||document.hidden)return;
+   var r=Math.random();
+   if(r<.42)roam();else if(r<.62)act('wave',2300);else if(r<.8)act('jump',750);else act('spin',900);
+ }
+ if(!calm){setTimeout(play,2600);setInterval(play,7200)}
+ stage.addEventListener('pointerenter',function(){if(!calm)act('wave',2300)});
+ stage.addEventListener('pointerdown',function(e){var r=pet.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};moved=false;pet.classList.add('dragging');pet.classList.remove('walking');stage.setPointerCapture(e.pointerId)});
  stage.addEventListener('pointermove',function(e){if(!drag)return;var x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x-pet.offsetLeft)+Math.abs(y-pet.offsetTop)>4)moved=true;pet.style.left=Math.max(4,Math.min(innerWidth-pet.offsetWidth-4,x))+'px';pet.style.top=Math.max(4,Math.min(innerHeight-pet.offsetHeight-4,y))+'px';pet.style.right='auto';pet.style.bottom='auto'});
- stage.addEventListener('pointerup',function(){drag=null;if(!moved){pet.classList.remove('jump');void pet.offsetWidth;pet.classList.add('jump');if(window.openAaronWorld)window.openAaronWorld()}});
+ stage.addEventListener('pointerup',function(){drag=null;pet.classList.remove('dragging');if(moved){placed=true;setTimeout(function(){placed=false},45000)}else{act('jump',750);act('burst',850);setTimeout(function(){if(window.openAaronWorld)window.openAaronWorld()},calm?0:380)}});
  pet.querySelector('.min').addEventListener('click',function(){pet.classList.add('hidden')});
  pet.querySelector('.wake').addEventListener('click',function(){pet.classList.remove('hidden');say(gateway)});
 })();
