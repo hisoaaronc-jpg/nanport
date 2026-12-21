@@ -13,9 +13,9 @@ Models are everywhere. Passage is not. The port carries a Teochew merchant tradi
 
 Models marked Onboarding in the catalogue are not callable and are not charged.
 
-## Shelf, on request
+## On request
 
-The models page lists China's leading families as a shelf: Alibaba Qwen, ByteDance Seedance and Doubao, Baidu ERNIE, Zhipu GLM, and Telecom Xing video/VL are on request, with quota subject to supplier confirmation in…
+The models page lists China's leading families in one catalogue: Alibaba Qwen, ByteDance Seedance and Doubao, Baidu ERNIE, Zhipu GLM, and Telecom Xing video/VL are on request, with quota subject to supplier confirmation in…
 
 ## API
 
@@ -83,7 +83,7 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic; 
 - [wan-api-indonesia](https://aaronalphax.com/wan-api-indonesia/)
 - [chinese-ai-api-hong-kong](https://aaronalphax.com/chinese-ai-api-hong-kong/)
 - [openai-compatible-chinese-models](https://aaronalphax.com/openai-compatible-chinese-models/)
-- [notes/a-shelf-is-not-a-promise](https://aaronalphax.com/notes/a-shelf-is-not-a-promise/)
+- [notes/on-request-is-not-live](https://aaronalphax.com/notes/on-request-is-not-live/)
 - [notes/contract-before-quota](https://aaronalphax.com/notes/contract-before-quota/)
 
 - [Qualify](https://aaronalphax.com/qualify/) — company, use case, volume; fit or no fit in writing.
