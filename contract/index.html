@@ -268,7 +268,7 @@ var lines=["Nanhai Data Port Token Exchange — signed contract submission","",
 "Country: "+val("countryB"),"Document: "+val("regType")+" "+val("regNo"),"Email: "+val("emailB"),
 "Address: "+val("addressB"),"Phone: "+val("phoneB"),"Contract No.: "+val("contractNo"),
 "Resource account: "+val("account"),"Term: "+val("termStart")+" to "+val("termEnd"),
-"Minimum commitment: "+fmtUSD(minAmount())+" per month","Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
+"Minimum commitment: "+fmtUSD(Math.max(30000,minAmount()||30000))+" per month","Prepaid amount: "+val("prepay"),"Authorised representative: "+val("signatory")+" ("+val("title")+")",
 "Signing date: "+val("signDate"),"Contract language signed: English","",
 "The signed contract PDF is attached. Please countersign and confirm in writing."];
 var subj="[Contract] "+val("partyB")+" — Nanhai Data Port Token Exchange";
