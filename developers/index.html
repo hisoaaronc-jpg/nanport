@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Developers — Chinese AI API Quickstart | Nanhai Data Port</title><meta name="description" content="Curl, Python, JavaScript, OpenAPI, MCP and HTTP integrations for four live Chinese AI models through one key."><meta name="robots" content="index,follow"><link rel="canonical" href="https://aaronalphax.com/developers/"><meta property="og:title" content="Developers — Chinese AI API Quickstart | Nanhai Data Port"><meta property="og:description" content="Curl, Python, JavaScript, OpenAPI, MCP and HTTP integrations for four live Chinese AI models through one key."><meta property="og:url" content="https://aaronalphax.com/developers/"><link rel="icon" href="/favicon.svg"><style>body{background:#070b12;color:#f0ece3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.7;margin:0}.wrap{max-width:860px;margin:auto;padding:72px 28px 110px}.label{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#5d6b7d}h1{font-size:clamp(34px,5vw,54px);line-height:1.1;letter-spacing:-.025em;margin:20px 0}h2{font-size:24px;margin:54px 0 10px}p,li{color:#93a1b3}strong{color:#f0ece3}a{color:#e8b36a}code{color:#e8b36a;font-family:ui-monospace,Menlo,monospace;font-size:14px}pre{background:#0e1622;border:1px solid rgba(240,236,227,.1);border-radius:12px;padding:18px;overflow:auto;font-size:13px;line-height:1.55;color:#d8dee8}.card{border:1px solid rgba(240,236,227,.12);border-radius:14px;padding:20px;margin:14px 0}.live{color:#7ee2a8;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.15em}.cta{display:inline-block;background:#e8b36a;color:#111;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:650}.foot{color:#5d6b7d;font-size:14px;margin-top:60px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid rgba(240,236,227,.1);padding:12px 8px;text-align:left;color:#93a1b3}</style></head><body><main class="wrap"><div class="label"><a href="/" style="color:#5d6b7d;text-decoration:none">Nanhai Data Port</a></div><h1>First call in minutes. Contract before quota.</h1><p>One base URL, one key, ordinary HTTP. No Chinese real-name account and no RMB payment setup for your team.</p>
+<h2>1. Check the live catalogue — no key</h2><pre>curl https://api.aaronalphax.com/v1/models</pre>
+<h2>2. Video</h2><pre>curl https://api.aaronalphax.com/v1/videos \
+  -H "Authorization: Bearer $NANHAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"wan3.0-video","prompt":"A harbour at night, one lighthouse, slow push-in","duration":4,"resolution":"720p"}'
+# Poll the returned job: GET /v1/videos/{id}</pre>
+<h2>3. Image and text</h2><pre>POST /v1/images            {"model":"wan2.7-image-pro","prompt":"..."}
+POST /v1/chat/completions  {"model":"Xing4.1-Preview","messages":[{"role":"user","content":"..."}]}</pre>
+<h2>Python</h2><pre>import os, requests
+r = requests.post("https://api.aaronalphax.com/v1/chat/completions",
+  headers={"Authorization": f"Bearer {os.environ['NANHAI_API_KEY']}"},
+  json={"model":"Xing4.1-Preview","messages":[{"role":"user","content":"One line on ports."}]}, timeout=120)
+print(r.json())</pre>
+<h2>JavaScript</h2><pre>const r = await fetch("https://api.aaronalphax.com/v1/videos", {
+  method:"POST",
+  headers:{"Authorization":`Bearer ${process.env.NANHAI_API_KEY}`,"Content-Type":"application/json"},
+  body:JSON.stringify({model:"wan3.0-video",prompt:"...",duration:4,resolution:"720p"})
+});</pre>
+<h2>Integrations that work today</h2><table><tr><th>Route</th><th>How</th></tr>
+<tr><td>OpenAPI / Postman</td><td>Import <a href="/openapi.json">openapi.json</a></td></tr>
+<tr><td>MCP</td><td>Stdio server in the <a href="/examples/README.md">examples</a>; key from your environment</td></tr>
+<tr><td>n8n, Make, Zapier</td><td>Generic HTTP node, Bearer key, poll the job endpoint. No official app is claimed.</td></tr>
+<tr><td>Any backend</td><td>REST + JSON. Keep the key server-side, never in a browser.</td></tr>
+<tr><td>AI agents</td><td><a href="/llms.txt">llms.txt</a> and the public catalogue</td></tr></table>
+<h2>Errors and money</h2><p>No balance means calls stop — no silent overage. Failed jobs return their deduction. Onboarding models return an honest unavailable status instead of a substitute model. Usage and statements stay readable line by line.</p>
+<h2>Who this fits</h2><p>Teams with recurring monthly volume who need a Chinese entity to open and answer for the route, a contract, and a ledger. It does not fit a one-off clip, image-to-video, or anyone who needs a free visitor quota.</p><p><a class="cta" href="mailto:hisoaaronc@gmail.com?subject=Nanhai%20API%20volume%20enquiry&body=Company%3A%0ACountry%3A%0AModel%3A%0AMonthly%20volume%3A%0AUse%20case%3A%0ACurrent%20route%20and%20problem%3A">Send your volume</a></p><p>Five lines are enough: company, country, model, monthly volume, current problem. We answer with fit or no fit — not a sequence.</p><p class="foot">Enterprise access follows contract and prepayment. Status is stated as tested. <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p></main></body></html>
