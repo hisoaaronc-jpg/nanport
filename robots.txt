@@ -5,5 +5,69 @@ Disallow: /account/
 Disallow: /console/
 Disallow: /statement/
 Disallow: /token/
+Disallow: /usage/
 
 Sitemap: https://aaronalphax.com/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /admin-quota/
+Disallow: /account/
+Disallow: /console/
+Disallow: /statement/
