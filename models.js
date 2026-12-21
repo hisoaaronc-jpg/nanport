@@ -1,4 +1,4 @@
-// Static model fallback: the Wan and Xing IDs returned by https://api.aaronalphax.com/v1/models
+// Static model fallback: the four live Wan and Xing IDs only (onboarding models are never offered in the console) returned by https://api.aaronalphax.com/v1/models
 // (checked 2026-12-19). Pages render these immediately, then refresh from the
 // API if it responds; a failed or empty response leaves this list in place,
 // so the page never sits on "loading".
@@ -8,10 +8,7 @@ window.NP_MODELS = [
   { id: "wan3.0-video", zh: "Wan 3.0 video model", en: "Wan 3.0 video model" },
   { id: "wan3.0-video-prime", zh: "Wan 3.0 video model, Prime", en: "Wan 3.0 video model, Prime" },
   { id: "wan2.7-image-pro", zh: "Wan 2.7 image model, Pro", en: "Wan 2.7 image model, Pro" },
-  { id: "wan2.7-image", zh: "Wan 2.7 image model", en: "Wan 2.7 image model" },
-  { id: "Xing-Video2.0", zh: "Xing video model", en: "Xing video model" },
   { id: "Xing4.1-Preview", zh: "Xing model, Preview", en: "Xing model, Preview" },
-  { id: "Xing-VL2.0", zh: "Xing multimodal model", en: "Xing multimodal model" }
 ];
 // Calls render(list) now with the static list, and again only if the API
 // returns a non-empty list (known descriptions are kept by ID).
@@ -22,7 +19,7 @@ window.npLoadModels = function (render) {
   fetch("https://api.aaronalphax.com/v1/models")
     .then(function (r) { return r.json(); })
     .then(function (d) {
-      var list = ((d && d.data) || []).filter(function (m) { return /^(wan|Xing)/i.test(m.id || ""); });
+      var list = ((d && d.data) || []).filter(function (m) { return ["wan3.0-video","wan3.0-video-prime","wan2.7-image-pro","Xing4.1-Preview"].indexOf(m.id) >= 0; });
       if (!list.length) return;
       var known = {};
       window.NP_MODELS.forEach(function (m) { known[m.id] = m; });

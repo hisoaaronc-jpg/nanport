@@ -26,11 +26,16 @@ Models marked Onboarding in the catalogue are not callable and are not charged. 
 
 - Enterprise contracts from US$30,000 per month, one year, prepaid; unused balance reconciled the following month and returned by the original route.
 - Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
-- A pilot is three steps: you bring a real scene from your own work, we run it once in front of you, and if the shot holds we open a key against a small prepayment.
+- A pilot, where one is agreed, runs at the same US$30,000 monthly minimum, with its duration written into the contract. There is no smaller prepayment, no lower tier and no visitor quota. Before any contract, verify the public proof: https://aaronalphax.com/proof/
 
 ## Pages
 
 - [Home](https://aaronalphax.com/)
+- [Proof before contract](https://aaronalphax.com/proof/)
+- [Pricing](https://aaronalphax.com/pricing/)
+- [Models](https://aaronalphax.com/models/)
+- [Measured data](https://aaronalphax.com/data/)
+- [Status](https://aaronalphax.com/status/)
 - [Wan API](https://aaronalphax.com/wan-3-api/)
 - [Wan API for Thailand teams](https://aaronalphax.com/wan-api-thailand/) — remote service; no Bangkok office is claimed.
 - [Chinese AI API for Southeast Asia](https://aaronalphax.com/chinese-ai-api-southeast-asia/)
@@ -40,4 +45,4 @@ Models marked Onboarding in the catalogue are not callable and are not charged. 
 
 ## Contact
 
-- Aaron Huang, Nanhai Data Port — hisoaaronc@gmail.com — https://aaronalphax.com
+- Nanhai Data Port — hisoaaronc@gmail.com — https://aaronalphax.com — X: https://x.com/NanhaiDataPort (@NanhaiDataPort)
