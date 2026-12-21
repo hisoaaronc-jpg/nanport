@@ -9,5 +9,5 @@
 3. Failed jobs are refunded and both lines appear in the statement.
 
 Four models live: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview.
-Image-to-video is not open. US$30,000 minimum order, upstream enterprise contract.
+Image-to-video is not open. Enterprise minimum, confirmed in writing, upstream enterprise contract.
 Measured data: https://aaronalphax.com/data/
