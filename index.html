@@ -86,8 +86,8 @@ nav .links a:hover{color:var(--ink)}
 .row p{color:var(--muted);max-width:52ch}
 @media(max-width:720px){.row{grid-template-columns:1fr;gap:10px}section{padding:76px 0}}
 /* code + ledger */
-.panel{background:var(--sea2);border:1px solid var(--line);border-radius:14px;padding:36px;margin-top:64px;overflow-x:auto}
-.panel pre{font-family:var(--mono);font-size:13.5px;line-height:2;color:var(--muted);white-space:pre}
+.panel{background:var(--sea2);border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:48px;overflow:hidden}
+.panel pre{font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--muted);white-space:pre-wrap;word-break:break-all;margin:0}
 .panel .k{color:var(--ink)} .panel .w{color:var(--warm)} .panel .c{color:var(--faint)}
 table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;min-width:560px}
 th{font-weight:400;color:var(--faint);text-align:left;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;padding:0 16px 16px 0}
@@ -219,9 +219,10 @@ footer a{color:var(--muted);text-decoration:none}
     <div class="model"><span class="name">wan2.7-image-pro</span><span class="what">Text-to-image</span><span class="status live">● Live</span></div>
     <div class="model"><span class="name">Xing4.1-Preview</span><span class="what">Text, code and agent tasks</span><span class="status live">● Live</span></div>
   </div>
-  <div class="panel"><pre><span class="c"># base_url</span>   <span class="k">https://api.aaronalphax.com/v1</span>
-<span class="w">POST</span>  <span class="k">/v1/videos</span>              <span class="c">model: wan3.0-video</span>
-<span class="w">GET</span>   <span class="k">/v1/videos/{id}</span>         <span class="c">poll until completed</span></pre></div>
+  <div class="panel"><pre><span class="c"># base_url</span>
+<span class="k">https://api.aaronalphax.com/v1</span>
+<span class="w">POST</span> <span class="k">/v1/videos</span> <span class="c">model: wan3.0-video</span>
+<span class="w">GET</span> <span class="k">/v1/videos/{id}</span> <span class="c">poll until completed</span></pre></div>
   <p style="margin-top:26px;color:var(--faint);font-size:14px">Image-to-video is not open. <a href="/models/">Catalogue</a> · <a href="/developers/">Developers</a></p>
 </div></section>
 

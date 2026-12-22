@@ -107,3 +107,15 @@ p{margin:0 0 var(--space-2)}
 .auth input{min-height:86px;padding:22px 24px;font-size:22px;border-radius:20px}
 .auth .btn{min-height:86px;font-size:23px;border-radius:20px;margin-top:26px!important}
 @media(max-width:640px){.auth{padding:52px 22px 72px}.auth h2{font-size:58px}.tabs button{min-height:72px;font-size:20px}.auth input{min-height:80px;font-size:20px}.auth .btn{min-height:80px;font-size:21px}}
+
+/* 2026-12-22 slim account, compact original */
+.auth{padding:36px 22px 44px;min-height:auto;justify-content:flex-start}
+.auth>*{max-width:520px}.auth::before{max-width:520px;font-size:11px;margin-bottom:12px}
+.auth h2{font-size:clamp(30px,7vw,42px);line-height:1.1;margin-bottom:10px}
+.auth .sub{font-size:15px!important;line-height:1.55}
+.tabs{padding:5px;border-radius:13px;margin-bottom:8px}.tabs button{min-height:46px;font-size:16px;border-radius:10px}
+.auth label{margin-top:16px;font-size:13px}
+.auth input{min-height:50px;padding:12px 14px;font-size:16px;border-radius:12px}
+.auth .btn{min-height:50px;font-size:16px;border-radius:12px;margin-top:16px!important}
+.panel pre{white-space:pre-wrap;word-break:break-all;overflow-x:hidden;font-size:12.5px;line-height:1.7}
+@media(max-width:640px){.auth{padding:30px 20px 40px;min-height:auto}.auth h2{font-size:34px}.tabs button{min-height:46px;font-size:16px}.auth input{min-height:50px;font-size:16px}.auth .btn{min-height:50px;font-size:16px}.panel{padding:18px}.panel pre{font-size:12px}}
