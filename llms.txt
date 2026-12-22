@@ -32,6 +32,8 @@ The models page lists China's leading families in one catalogue: Alibaba Qwen, B
 - Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
 - A pilot, where one is agreed, runs at the same contracted minimum, with its duration written into the contract. There is no smaller prepayment, no lower tier and no visitor quota. Before any contract, verify the…
 
+- Moat: named contracting party (Guangzhou Xinqiao Technology Development Company Limited), receiving account fixed in contract Appendix 1 and never changed by chat, call-by-call ledger reconciled to the contract, and no silent model substitution — Live means tested end to end, On request means not yet sold.
+
 ## Pages
 
 - [Home](https://aaronalphax.com/)
