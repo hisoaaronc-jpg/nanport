@@ -22,8 +22,14 @@
 <main class="wrap">
 <section><div class="kick">Demo</div><h2>Real output, not a mockup</h2>
 <p class="sub">Generated end to end through the Nanhai Data Port gateway on Wan 3.0 — registered account, API key, POST /v1/videos, 720p.</p>
-<video src="/media/wan3-gateway.mp4" poster="/media/wan3-gateway-poster.jpg" autoplay muted loop controls playsinline preload="metadata" style="width:100%;max-width:854px;border-radius:12px"></video>
-<p class="sub" style="margin-top:10px">Model: wan3.0-video · Text to video · 720p · 4 seconds, looped with harbour sound · via api.aaronalphax.com</p></section>
+<figure style="margin:0;max-width:854px">
+<video id="demoVideo" src="/media/wan3-gateway.mp4" poster="/media/wan3-gateway-poster.jpg" muted loop controls playsinline preload="metadata" aria-label="Real Wan 3.0 output generated through the Nanhai Data Port gateway" style="display:block;width:100%;max-width:854px;aspect-ratio:16/9;border-radius:12px;background:#000"></video>
+<figcaption class="sub" style="margin-top:10px">Model: wan3.0-video · Text to video · 720p · 4-second clip looped to 8 seconds · harbour sound added · via api.aaronalphax.com<br>Caption: a lighthouse and a cargo ship on calm water at dusk; harbour sound, no spoken words.</figcaption>
+<p style="margin-top:14px"><button class="btn gold" id="demoPlay" type="button" aria-controls="demoVideo">Play video</button></p>
+</figure>
+<script>
+(function(){var v=document.getElementById('demoVideo'),b=document.getElementById('demoPlay');if(!v||!b)return;b.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}});v.addEventListener('play',function(){b.textContent='Pause video';});v.addEventListener('pause',function(){b.textContent='Play video';});})();
+</script></section>
 <section id="qualify"><div class="kick">Qualification</div><h2>Enterprise qualification</h2>
 <p class="sub">Enterprise minimum, confirmed in writing. There is no lower tier and no visitor quota. Three fields are required.</p>
 <div class="card" style="max-width:640px">
