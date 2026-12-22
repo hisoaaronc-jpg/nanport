@@ -54,7 +54,7 @@ The models page lists China's leading families in one catalogue: Alibaba Qwen, B
 - [Privacy](https://aaronalphax.com/privacy/) / [Terms](https://aaronalphax.com/terms/)
 
 - [About](https://aaronalphax.com/about/)
-- [Examples](https://aaronalphax.com/examples/)
+- [Developers and examples](https://aaronalphax.com/developers/)
 - [Wan API for Malaysia](https://aaronalphax.com/wan-api-malaysia/)
 - [Wan API for Singapore](https://aaronalphax.com/wan-3-api-singapore/)
 - [Wan text-to-video API](https://aaronalphax.com/wan-3-text-to-video-api/)
