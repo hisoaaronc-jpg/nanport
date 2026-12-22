@@ -8,6 +8,8 @@
 # Poll: GET /v1/videos/{id}</pre>
 <h2>Image · Text</h2><pre>POST /v1/images            {"model":"wan2.7-image-pro","prompt":"..."}
 POST /v1/chat/completions  {"model":"Xing4.1-Preview","messages":[{"role":"user","content":"..."}]}</pre>
+<h2>Usage, ledger, reconciliation</h2><p>Every charged call belongs in the statement. Reconcile three records: the gateway response, the account statement, and the contract balance.</p><table><tr><th>Record</th><th>Check</th></tr><tr><td>Model</td><td>The exact model ID returned — no silent substitution.</td></tr><tr><td>Call</td><td>Time, endpoint, success or failure.</td></tr><tr><td>Charge</td><td>Units charged; failed calls refunded or not deducted.</td></tr><tr><td>Balance</td><td>Used and remaining move by the same amount.</td></tr></table><p>Our billed-call check moved Used 0 to 1 and Remaining 20 to 19. That is the standard every enterprise statement must meet.</p>
+<h2>Order states</h2><p><code>qualify → contract → prepaid → key active → calling → reconciled</code></p><p>No quota opens before contract and prepayment. Unused balance is reconciled and returned by the original route under the agreement. A failed call does not become revenue.</p>
 <p style="margin-top:44px"><a class="cta" href="/qualify/">Start qualification</a></p>
 <p class="foot"><a href="/openapi.json">OpenAPI</a> · <a href="/status/">Status</a> · <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p>
 </main><script src="../game.js" defer></script></body></html>
