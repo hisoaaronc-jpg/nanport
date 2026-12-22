@@ -101,10 +101,15 @@ td{padding:18px 16px 18px 0;border-top:1px solid var(--line);color:var(--muted)}
 td:first-child{color:var(--ink)}
 .status{font-family:var(--mono);font-size:12px}
 .live{color:var(--live)} .soon{color:var(--faint)}
-.models{margin-top:64px;border-top:1px solid var(--line)}
-.model{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.model{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sea2);display:flex;flex-direction:column}
+.model figure{margin:0}
+.model img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.model .body{display:flex;justify-content:space-between;align-items:baseline;gap:10px 18px;flex-wrap:wrap;padding:20px 22px 22px}
 .model .name{font-family:var(--mono);font-size:15px}
-.model .what{color:var(--muted);font-size:15px;flex:1;min-width:200px}
+.model .what{color:var(--muted);font-size:15px;flex:1;min-width:170px}
+.models-note{margin-top:18px;color:var(--faint);font-size:13px;font-family:var(--mono);letter-spacing:.03em}
+@media(max-width:720px){.models{grid-template-columns:1fr}}
 /* serif band */
 .band{background:var(--deep);text-align:center;padding:130px 0}
 .band .dot{width:7px;height:7px;border-radius:50%;background:var(--warm);margin:0 auto 56px;box-shadow:0 0 34px 10px rgba(240,236,227,.35)}
@@ -237,12 +242,13 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
 <section id="channel"><div class="wrap">
   <div class="label">Live models</div>
   <h2>Four models. Nothing else sold.</h2>
-  <div class="models" style="margin-top:40px">
-    <div class="model"><span class="name">wan3.0-video</span><span class="what">Text-to-video · 720p tested end to end</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">wan3.0-video-prime</span><span class="what">Text-to-video, prime tier</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">wan2.7-image-pro</span><span class="what">Text-to-image</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">Xing4.1-Preview</span><span class="what">Text, code and agent tasks</span><span class="status live">● Live</span></div>
+  <div class="models">
+    <article class="model"><figure><img src="/media/model-wan3.0-video.webp" width="1280" height="720" loading="lazy" alt="wan3.0-video · Text-to-Video · Live — showcase visual"></figure><div class="body"><span class="name">wan3.0-video</span><span class="what">Text-to-video · 720p tested end to end</span><span class="status live">● Live</span></div></article>
+    <article class="model"><figure><img src="/media/model-wan3.0-video-prime.webp" width="1280" height="720" loading="lazy" alt="wan3.0-video-prime · Prime Text-to-Video · Live — showcase visual"></figure><div class="body"><span class="name">wan3.0-video-prime</span><span class="what">Text-to-video, prime tier</span><span class="status live">● Live</span></div></article>
+    <article class="model"><figure><img src="/media/model-wan2.7-image-pro.webp" width="1280" height="720" loading="lazy" alt="wan2.7-image-pro · Text-to-Image · Live — showcase visual"></figure><div class="body"><span class="name">wan2.7-image-pro</span><span class="what">Text-to-image</span><span class="status live">● Live</span></div></article>
+    <article class="model"><figure><img src="/media/model-xing4.1-preview.webp" width="1280" height="720" loading="lazy" alt="Xing4.1-Preview · Text · Code · Agent · Live — showcase visual"></figure><div class="body"><span class="name">Xing4.1-Preview</span><span class="what">Text, code and agent tasks</span><span class="status live">● Live</span></div></article>
   </div>
+  <p class="models-note">Showcase visuals, one per model. Live status is verified on the catalogue and the gateway.</p>
   <div class="panel"><pre><span class="c"># base_url</span>
 <span class="k">https://api.aaronalphax.com/v1</span>
 <span class="w">POST</span> <span class="k">/v1/videos</span> <span class="c">model: wan3.0-video</span>
