@@ -76,13 +76,15 @@ nav .links a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 /* film */
 .film{padding-top:40px}
-.film-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.85fr);gap:22px;align-items:start}
+.film-grid{display:grid;grid-template-columns:1fr;gap:52px;align-items:start}
+.film-grid figure{margin:0}
+.film-grid figure+figure{width:min(100%,520px);margin-inline:auto}
 .frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 120px rgba(240,236,227,.07)}
 .frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .frame.portrait video{aspect-ratio:3/4}
 .caption{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--faint);letter-spacing:.04em}
 .caption b{color:var(--muted);font-weight:400}
-@media(max-width:720px){.film-grid{grid-template-columns:1fr}.frame.portrait{max-width:420px}}
+@media(max-width:720px){.frame.portrait{max-width:420px}}
 /* rows */
 .rows{margin-top:70px;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding:42px 0;border-bottom:1px solid var(--line)}
@@ -206,21 +208,21 @@ footer a{color:var(--muted);text-decoration:none}
 
 <section class="film" id="film"><div class="wrap reveal">
   <div class="film-grid">
-    <figure style="margin:0">
+    <figure>
       <div class="frame">
         <video data-gateway-clip autoplay muted loop playsinline controls preload="metadata" aria-label="Real Wan 3.0 output generated through the Nanhai Data Port gateway"></video>
       </div>
       <figcaption class="caption">
-        <span><b>wan3.0-video</b> · generated through the Nanhai gateway</span>
+        <span>Model: <b>wan3.0-video</b> · generated through the Nanhai gateway</span>
         <span>720p · 20 Dec 2026 · harbour sound added · not a mock-up</span>
       </figcaption>
     </figure>
-    <figure style="margin:0">
+    <figure>
       <div class="frame portrait">
         <video src="/media/wan22-i2v-test.mp4" poster="/media/wan22-i2v-test-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Image-to-video test generated with Wan 2.2"></video>
       </div>
       <figcaption class="caption">
-        <span><b>Wan2.2 I2V</b> · image-to-video test</span>
+        <span>Model: <b>Wan2.2 I2V</b> · image-to-video test</span>
         <span>22 Dec 2026 · water sound on unmute · evaluation only, not a Live model</span>
       </figcaption>
     </figure>
