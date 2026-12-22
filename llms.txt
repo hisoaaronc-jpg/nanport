@@ -97,6 +97,6 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic. 
 - [DeepSeek API enterprise](https://aaronalphax.com/deepseek-api-enterprise/) — DeepSeek chat and reasoning on request, confirmed in writing before quota opens.
 - [Image-to-video API](https://aaronalphax.com/image-to-video-api/) — image-to-video not open, not sold today; register interest only. Text-to-video live today.
 
-- Patch pack: searchable model catalogue at https://aaronalphax.com/models/ ; usage, ledger reconciliation and order states at https://aaronalphax.com/developers/ ; public evidence table at https://aaronalphax.com/architecture/ . External gaps remain external until verified.
+- [Architecture](https://aaronalphax.com/architecture/) — five-element self-audit, honest scores, what is missing stated plainly.
 - [Changelog](https://aaronalphax.com/changelog/) — dated model-status changes: live, onboarding, on request; no silent substitution.
 - [models.json](https://aaronalphax.com/models.json) — machine-readable catalogue: four live routes, on-request boundary, no silent substitution.

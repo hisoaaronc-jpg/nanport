@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><title>Wan 3.0 Video API Demo — Nanhai Data Port</title>
+<meta name="color-scheme" content="dark"><title>Wan 3.0 Video API Demo — Nanhai Data Port</title><meta property="og:image" content="https://aaronalphax.com/media/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <!-- seo:start -->
 <meta name="description" content="See a Wan 3.0 video output sample and check enterprise qualification for the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
 <meta name="robots" content="index, follow">
@@ -11,7 +11,7 @@
 <meta property="og:description" content="See a Wan 3.0 video output sample and check enterprise qualification for the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
 <meta property="og:url" content="https://aaronalphax.com/demo/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aaronalphax.com/media/og-default.png">
 <meta name="twitter:title" content="Wan 3.0 Video API Demo — Nanhai Data Port">
 <meta name="twitter:description" content="See a Wan 3.0 video output sample and check enterprise qualification for the Nanhai Data Port Chinese model API — one OpenAI-compatible key for Wan and Xing models.">
 <!-- seo:end -->
@@ -22,7 +22,7 @@
 <main class="wrap">
 <section><div class="kick">Demo</div><h2>Real output, not a mockup</h2>
 <p class="sub">Generated end to end through the Nanhai Data Port gateway on Wan 3.0 — registered account, API key, POST /v1/videos, 720p.</p>
-<video autoplay muted loop controls playsinline preload="metadata" data-gateway-clip style="width:100%;max-width:854px;border-radius:12px"></video>
+<video src="/media/wan3-gateway.mp4" poster="/media/wan3-gateway-poster.jpg" autoplay muted loop controls playsinline preload="metadata" style="width:100%;max-width:854px;border-radius:12px"></video>
 <p class="sub" style="margin-top:10px">Model: wan3.0-video · Text to video · 720p · 4 seconds, looped with harbour sound · via api.aaronalphax.com</p></section>
 <section id="qualify"><div class="kick">Qualification</div><h2>Enterprise qualification</h2>
 <p class="sub">Enterprise minimum, confirmed in writing. There is no lower tier and no visitor quota. Three fields are required.</p>
@@ -51,4 +51,4 @@ Volume, use case and current route: '+v('u');
 location.href='mailto:hisoaaronc@gmail.com?subject='+encodeURIComponent('Enterprise qualification - '+c)+'&body='+encodeURIComponent(body);
 };
 document.getElementById('cp').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()};var t='Company: '+v('c')+'\nCountry: '+v('ct')+'\nEmail: '+v('e')+'\nModel: '+v('m')+'\nMeets enterprise minimum: '+v('q')+'\nVolume: '+v('u');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('msg').textContent='Copied. Send it to hisoaaronc@gmail.com.'},function(){document.getElementById('msg').textContent=t})};
-</script><script src="/demo/wan3-gateway.js?v=20261221-horn"></script><script src="../game.js" defer></script></body></html>
+</script><script src="../game.js" defer></script></body></html>

@@ -16,8 +16,8 @@
 <meta property="og:description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and Xing, for teams in Southeast Asia and Thailand. Access follows contract and prepayment.">
 <meta property="og:url" content="https://aaronalphax.com/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://aaronalphax.com/favicon.svg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://aaronalphax.com/media/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aaronalphax.com/media/og-default.png">
 <meta name="twitter:site" content="@NanhaiDataPort">
 <meta name="twitter:title" content="Wan 3.0 &amp; Chinese Video Model API — Nanhai Data Port">
 <meta name="twitter:description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and Xing, for teams in Southeast Asia and Thailand. Access follows contract and prepayment.">
@@ -220,7 +220,7 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
   <div class="film-grid">
     <figure>
       <div class="frame">
-        <video data-gateway-clip autoplay muted loop playsinline controls preload="metadata" aria-label="Real Wan 3.0 output generated through the Nanhai Data Port gateway"></video>
+        <video src="/media/wan3-gateway.mp4" poster="/media/wan3-gateway-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Real Wan 3.0 output generated through the Nanhai Data Port gateway"></video>
       </div>
       <figcaption class="caption">
         <span>Model: <b>wan3.0-video</b> · generated through the Nanhai gateway</span>
@@ -342,11 +342,5 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
 </div></footer>
 
 
-<script>
-// Film script carries the clip itself (~2.8 MB); load it only as the film approaches.
-(function(){var v=document.querySelector('video[data-gateway-clip]');if(!v)return;
-function load(){var sc=document.createElement('script');sc.src='/demo/wan3-gateway.js?v=20261221-horn';document.body.appendChild(sc);}
-if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:'600px'});o.observe(v);}else load();})();
-</script>
 </body>
 </html>
