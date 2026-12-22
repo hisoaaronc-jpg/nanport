@@ -1,0 +1,44 @@
+{
+  "provider": "Nanhai Data Port",
+  "base_url": "https://api.aaronalphax.com/v1",
+  "terms": "Enterprise minimum, confirmed in writing. Contract first, prepayment second, key third. No visitor quota.",
+  "live": [
+    {
+      "id": "wan3.0-video",
+      "modality": "text-to-video",
+      "status": "live"
+    },
+    {
+      "id": "wan3.0-video-prime",
+      "modality": "text-to-video",
+      "status": "live"
+    },
+    {
+      "id": "wan2.7-image-pro",
+      "modality": "text-to-image",
+      "status": "live"
+    },
+    {
+      "id": "Xing4.1-Preview",
+      "modality": "text",
+      "status": "live"
+    }
+  ],
+  "on_request": [
+    {
+      "id": "deepseek",
+      "status": "on_request_not_sold"
+    },
+    {
+      "id": "qwen",
+      "status": "on_request_not_sold"
+    },
+    {
+      "id": "image-to-video",
+      "status": "not_open_not_sold"
+    }
+  ],
+  "policy": "No silent substitution, including version swaps under the same model name. Failed jobs refunded or not deducted. Onboarding means listed in the API catalogue but not callable and not charged.",
+  "changelog": "https://aaronalphax.com/changelog/",
+  "status_page": "https://aaronalphax.com/status/"
+}
