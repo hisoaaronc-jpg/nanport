@@ -93,3 +93,6 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic; 
 - [Failed calls are refunded](https://aaronalphax.com/notes/failed-calls-refunded/)
 
 - [One key, one contract, one ledger](https://aaronalphax.com/notes/one-key-one-ledger/)
+
+- [DeepSeek API enterprise](https://aaronalphax.com/deepseek-api-enterprise/) — DeepSeek chat and reasoning on request, confirmed in writing before quota opens.
+- [Image-to-video API](https://aaronalphax.com/image-to-video-api/) — image-to-video on Wan routes, opened per contract after end-to-end testing; text-to-video live today.
