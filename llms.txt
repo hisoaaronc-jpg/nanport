@@ -65,13 +65,13 @@ The models page lists China's leading families in one catalogue: Alibaba Qwen, B
 - [RSS](https://aaronalphax.com/feed.xml)
 
 - [Architecture](https://aaronalphax.com/architecture/) — five-element self-audit with honest scores; fire (first real order) is zero until it happens.
-- [Chinese AI API for US teams](https://aaronalphax.com/chinese-ai-api-for-us-teams/) — Hong Kong and Portland bridge, English contract.
+- [Chinese AI API for US teams](https://aaronalphax.com/chinese-ai-api-for-us-teams/) — remote enterprise contract, English documents.
 - [Enterprise Wan video API](https://aaronalphax.com/wan-video-api-enterprise/) — qualification, contract, prepayment, ledger.
 
-## Offices
+## Presence
 
-- Hong Kong office — 22/F, Holiday Inn Golden Mile, 50 Nathan Road, Tsim Sha Tsui, Kowloon, Hong Kong
-- United States office — 12000 Southwest 49th Avenue, Portland, OR 97219
+- Remote enterprise service. Thailand and Southeast Asia first; no overseas office is claimed where none is verified.
+- Contracting entity: Guangzhou Xinqiao Technology Development Company Limited.
 
 ## Contact
 
@@ -100,3 +100,24 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic. 
 - [Architecture](https://aaronalphax.com/architecture/) — five-element self-audit, honest scores, what is missing stated plainly.
 - [Changelog](https://aaronalphax.com/changelog/) — dated model-status changes: live, onboarding, on request; no silent substitution.
 - [models.json](https://aaronalphax.com/models.json) — machine-readable catalogue: four live routes, on-request boundary, no silent substitution.
+
+## Trust, procurement and proof
+
+- [Trust pack](https://aaronalphax.com/trust/) — named entity, document hierarchy, data flow, metering, remedy. No unearned certification claim.
+- [DPA summary](https://aaronalphax.com/dpa/) — roles, cross-border transfer to China, breach notice and deletion in the signed DPA.
+- [Procurement pack](https://aaronalphax.com/procurement/) — qualify, fit note, structure meeting, term sheet, contract, prepayment, key, ledger.
+- [Structure meeting](https://aaronalphax.com/structure-meeting/) — thirty minutes; model, meter and destination fixed.
+- [Proof log](https://aaronalphax.com/proof-log/) — dated checks with limits, failures included.
+- [Postman collection](https://aaronalphax.com/postman.json) and [llms-full.txt](https://aaronalphax.com/llms-full.txt).
+
+## Model cards
+
+- [wan3.0-video](https://aaronalphax.com/models/wan3.0-video/)
+- [wan3.0-video-prime](https://aaronalphax.com/models/wan3.0-video-prime/)
+- [wan2.7-image-pro](https://aaronalphax.com/models/wan2.7-image-pro/)
+- [Xing4.1-Preview](https://aaronalphax.com/models/Xing4.1-Preview/)
+
+## Regional routes
+
+- [Southeast Asia](https://aaronalphax.com/southeast-asia/) · [Philippines](https://aaronalphax.com/wan-api-philippines/) · [UAE](https://aaronalphax.com/wan-api-uae/) · [Europe](https://aaronalphax.com/wan-api-europe/) · [Latin America](https://aaronalphax.com/wan-api-latam/)
+- Remote service in every region. No local office or local payment method is claimed before written confirmation.

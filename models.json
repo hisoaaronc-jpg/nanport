@@ -1,27 +1,113 @@
 {
   "provider": "Nanhai Data Port",
   "base_url": "https://api.aaronalphax.com/v1",
+  "last_verified": "2026-12-23",
   "terms": "Enterprise minimum, confirmed in writing. Contract first, prepayment second, key third. No visitor quota.",
+  "version_pinning": "The exact model ID sent is pinned in the ledger as the served model. No silent substitution, including version swaps under the same model name.",
+  "support": {
+    "email": "hisoaaronc@gmail.com",
+    "timezone": "UTC+8",
+    "note": "Support hours and any SLA exist only in a signed annex."
+  },
   "live": [
     {
       "id": "wan3.0-video",
       "modality": "text-to-video",
-      "status": "live"
+      "status": "live",
+      "endpoint": "POST /v1/videos",
+      "completion": "async_polling",
+      "poll_endpoint": "GET /v1/videos/{id}",
+      "metering": "per completed job, by duration and resolution",
+      "catalogue_limits": {
+        "durations_seconds": [
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "resolutions": [
+          "720p",
+          "1080p"
+        ],
+        "optional_sound": true
+      },
+      "docs_url": "https://aaronalphax.com/models/wan3.0-video/",
+      "last_verified": "2026-12-23"
     },
     {
       "id": "wan3.0-video-prime",
       "modality": "text-to-video",
-      "status": "live"
+      "tier": "prime",
+      "status": "live",
+      "endpoint": "POST /v1/videos",
+      "completion": "async_polling",
+      "poll_endpoint": "GET /v1/videos/{id}",
+      "metering": "per completed job, by duration and resolution",
+      "catalogue_limits": {
+        "durations_seconds": [
+          4,
+          5,
+          6,
+          8,
+          10
+        ],
+        "resolutions": [
+          "720p",
+          "1080p"
+        ],
+        "optional_sound": true
+      },
+      "docs_url": "https://aaronalphax.com/models/wan3.0-video-prime/",
+      "last_verified": "2026-12-23"
     },
     {
       "id": "wan2.7-image-pro",
       "modality": "text-to-image",
-      "status": "live"
+      "status": "live",
+      "endpoint": "POST /v1/images",
+      "completion": "async_polling",
+      "poll_endpoint": "GET /v1/images/{id}",
+      "metering": "per completed image",
+      "catalogue_limits": {
+        "output_sizes": [
+          "1K",
+          "2K",
+          "4K"
+        ],
+        "image_editing": false
+      },
+      "docs_url": "https://aaronalphax.com/models/wan2.7-image-pro/",
+      "last_verified": "2026-12-23"
     },
     {
       "id": "Xing4.1-Preview",
       "modality": "text",
-      "status": "live"
+      "status": "live",
+      "endpoint": "POST /v1/chat/completions",
+      "completion": "synchronous",
+      "streaming": false,
+      "metering": "per token, input and output",
+      "docs_url": "https://aaronalphax.com/models/Xing4.1-Preview/",
+      "last_verified": "2026-12-23"
+    }
+  ],
+  "onboarding": [
+    {
+      "id": "wan2.7-image",
+      "status": "onboarding_not_callable_not_charged"
+    },
+    {
+      "id": "Xing-Video2.0",
+      "status": "onboarding_not_callable_not_charged"
+    },
+    {
+      "id": "TeleChat3-438B-A24B",
+      "status": "onboarding_not_callable_not_charged"
+    },
+    {
+      "id": "Xing-VL2.0",
+      "status": "onboarding_not_callable_not_charged"
     }
   ],
   "on_request": [
@@ -35,10 +121,27 @@
     },
     {
       "id": "image-to-video",
-      "status": "not_open_not_sold"
+      "status": "not_open_not_sold_register_interest_only"
     }
   ],
-  "policy": "No silent substitution, including version swaps under the same model name. Failed jobs refunded or not deducted. Onboarding means listed in the API catalogue but not callable and not charged.",
+  "status_levels": {
+    "live": "Callable after contract and prepayment; charged per meter; failed jobs refunded or not deducted.",
+    "preview": "Named in writing before use; never silently substituted for a live ID.",
+    "onboarding": "Listed in the catalogue, not callable, not charged.",
+    "on_request": "Not in the catalogue; confirmed in writing before anything opens.",
+    "deprecated": "Dated on the changelog before removal."
+  },
+  "promotion_gates": [
+    "written upstream terms",
+    "end-to-end test",
+    "ledger reconciliation",
+    "failure-refund check",
+    "documentation"
+  ],
+  "policy": "No silent substitution. Failed jobs refunded or not deducted. Polling is the supported completion mechanism; no webhook guarantee is published.",
+  "regions_served": "Remote enterprise service. Thailand and Southeast Asia first; UAE, Europe, Latin America and US teams on the same contract-first route. No local office claimed where none is verified.",
   "changelog": "https://aaronalphax.com/changelog/",
-  "status_page": "https://aaronalphax.com/status/"
+  "status_page": "https://aaronalphax.com/status/",
+  "proof_log": "https://aaronalphax.com/proof-log/",
+  "trust": "https://aaronalphax.com/trust/"
 }

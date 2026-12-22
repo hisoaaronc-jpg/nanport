@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "Nanhai Data Port",
+    "description": "Four live models. Contract first, prepayment second, key third. No visitor quota. Enterprise minimum, confirmed in writing.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "NANHAI_API_KEY",
+      "value": ""
+    },
+    {
+      "key": "JOB_ID",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalogue (no key)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.aaronalphax.com/v1/models"
+        }
+      }
+    },
+    {
+      "name": "Create video job",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{NANHAI_API_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.aaronalphax.com/v1/videos"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"model\": \"wan3.0-video\", \"prompt\": \"A harbour at night\", \"duration\": 4, \"resolution\": \"720p\"}"
+        }
+      }
+    },
+    {
+      "name": "Poll video job",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{NANHAI_API_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.aaronalphax.com/v1/videos/{{JOB_ID}}"
+        }
+      }
+    },
+    {
+      "name": "Create image job",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{NANHAI_API_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.aaronalphax.com/v1/images"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"model\": \"wan2.7-image-pro\", \"prompt\": \"A product photograph on deep navy, one gold rim light\"}"
+        }
+      }
+    },
+    {
+      "name": "Poll image job",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{NANHAI_API_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.aaronalphax.com/v1/images/{{JOB_ID}}"
+        }
+      }
+    },
+    {
+      "name": "Chat completion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{NANHAI_API_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.aaronalphax.com/v1/chat/completions"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"model\": \"Xing4.1-Preview\", \"messages\": [{\"role\": \"user\", \"content\": \"Hello\"}]}"
+        }
+      }
+    }
+  ]
+}
