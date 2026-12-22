@@ -8,6 +8,25 @@
 # Poll: GET /v1/videos/{id}</pre>
 <h2>Image · Text</h2><pre>POST /v1/images            {"model":"wan2.7-image-pro","prompt":"..."}
 POST /v1/chat/completions  {"model":"Xing4.1-Preview","messages":[{"role":"user","content":"..."}]}</pre>
+<h2>Python</h2><pre>import os, requests
+r = requests.post("https://api.aaronalphax.com/v1/chat/completions",
+    headers={"Authorization": f"Bearer {os.environ['NANHAI_API_KEY']}"},
+    json={"model": "Xing4.1-Preview",
+          "messages": [{"role": "user", "content": "Hello"}]})
+print(r.status_code, r.json())</pre>
+<h2>JavaScript</h2><pre>const r = await fetch("https://api.aaronalphax.com/v1/videos", {
+  method: "POST",
+  headers: { "Authorization": `Bearer ${process.env.NANHAI_API_KEY}`,
+             "Content-Type": "application/json" },
+  body: JSON.stringify({ model: "wan3.0-video",
+    prompt: "A harbour at night", duration: 4, resolution: "720p" })
+});
+const job = await r.json();  // then poll job.poll</pre>
+<h2>Polling</h2><pre>curl https://api.aaronalphax.com/v1/videos/$JOB_ID \
+  -H "Authorization: Bearer $NANHAI_API_KEY"
+# Repeat until status is terminal. A failed job is refunded
+# or not deducted, and the statement shows it that way.</pre>
+<h2>Errors</h2><p>One error shape on every endpoint:</p><pre>{"error": {"message": "invalid api key", "type": "nanport_error"}}</pre><table><tr><th>Status</th><th>Meaning</th></tr><tr><td>401</td><td>Invalid API key.</td></tr><tr><td>402</td><td>No balance. Quota opens after contract and prepayment.</td></tr><tr><td>404</td><td>Job not found.</td></tr><tr><td>503</td><td>Model onboarding, not callable, not charged.</td></tr></table><p>DeepSeek and image-to-video are on request only. They are not live and are not callable until contracted and end-to-end tested.</p>
 <h2>Usage, ledger, reconciliation</h2><p>Every charged call belongs in the statement. Reconcile three records: the gateway response, the account statement, and the contract balance.</p><table><tr><th>Record</th><th>Check</th></tr><tr><td>Model</td><td>The exact model ID returned — no silent substitution.</td></tr><tr><td>Call</td><td>Time, endpoint, success or failure.</td></tr><tr><td>Charge</td><td>Units charged; failed calls refunded or not deducted.</td></tr><tr><td>Balance</td><td>Used and remaining move by the same amount.</td></tr></table><p>Our billed-call check moved Used 0 to 1 and Remaining 20 to 19. That is the standard every enterprise statement must meet.</p>
 <h2>Order states</h2><p><code>qualify → contract → prepaid → key active → calling → reconciled</code></p><p>No quota opens before contract and prepayment. Unused balance is reconciled and returned by the original route under the agreement. A failed call does not become revenue.</p>
 <p style="margin-top:44px"><a class="cta" href="/qualify/">Start qualification</a></p>

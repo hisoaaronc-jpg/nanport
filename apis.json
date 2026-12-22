@@ -1,14 +1,14 @@
 {
   "name": "Nanhai Data Port",
-  "description": "One OpenAI-compatible key for live Chinese AI models. Wan video and image, Xing text. Contract, prepay, reconcile.",
+  "description": "One OpenAI-compatible key for live Chinese AI models. Wan video and image, Xing text. DeepSeek and image-to-video on request, not live. Contract, prepay, reconcile.",
   "url": "https://aaronalphax.com/apis.json",
   "created": "2026-12-21",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "specificationVersion": "0.19",
   "apis": [
     {
       "name": "Nanhai Data Port API",
-      "description": "OpenAI-compatible access to live Chinese AI models for enterprise teams in Southeast Asia and the US. Enterprise minimum confirmed in writing.",
+      "description": "OpenAI-compatible access to live Chinese AI models for enterprise teams in Southeast Asia and the US. Live: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. DeepSeek and image-to-video are on request only and are not callable until contracted and tested. Enterprise minimum confirmed in writing.",
       "humanURL": "https://aaronalphax.com/developers/",
       "baseURL": "https://api.aaronalphax.com",
       "properties": [

@@ -3,7 +3,7 @@
   "info": {
     "title": "Nanhai Data Port Token Gateway",
     "version": "1.0.0",
-    "description": "One key to four live Chinese models: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Keys opened manually after contract and prepayment; no visitor quota. Charged per call, failed calls refunded. Image-to-video is not open and is not sold.",
+    "description": "One key to four live Chinese models: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Keys opened manually after contract and prepayment; no visitor quota. Charged per call, failed calls refunded. DeepSeek and image-to-video are on request only: not live, not callable, not sold until contracted and end-to-end tested. Errors return {\"error\":{\"message\":\"...\",\"type\":\"nanport_error\"}}.",
     "contact": {
       "name": "Nanhai Data Port",
       "email": "hisoaaronc@gmail.com",
@@ -79,10 +79,34 @@
             "description": "Completion"
           },
           "402": {
-            "description": "No balance"
+            "description": "No balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "503": {
-            "description": "Onboarding"
+            "description": "Onboarding",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -152,10 +176,34 @@
             }
           },
           "402": {
-            "description": "No balance"
+            "description": "No balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "503": {
-            "description": "Onboarding"
+            "description": "Onboarding",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -212,7 +260,24 @@
             }
           },
           "402": {
-            "description": "No balance"
+            "description": "No balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -243,7 +308,24 @@
             }
           },
           "404": {
-            "description": "Not found"
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -274,7 +356,24 @@
             }
           },
           "404": {
-            "description": "Not found"
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -310,6 +409,32 @@
           },
           "poll": {
             "type": "string"
+          }
+        },
+        "description": "Async job. Poll the poll URL until status is terminal; a failed job is refunded or not deducted and appears that way on the statement."
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "message",
+              "type"
+            ],
+            "properties": {
+              "message": {
+                "type": "string",
+                "example": "invalid api key"
+              },
+              "type": {
+                "type": "string",
+                "example": "nanport_error"
+              }
+            }
           }
         }
       }
