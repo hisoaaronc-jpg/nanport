@@ -1,6 +1,6 @@
 # Nanhai Data Port
 
-> A narrow, accountable channel for Chinese AI models. One key, opened through a Chinese entity, so overseas teams need no Chinese real-name registration and no RMB payment setup. We list four live models. All four…
+> A narrow, accountable channel for Chinese AI models. One key, opened through a Chinese entity, so overseas teams need no Chinese real-name registration and no RMB payment setup. We list four live models, each tested end to end through this gateway; everything else is onboarding or on request and not sold as live.
 
 Models are everywhere. Passage is not. The port carries a Teochew merchant tradition and Thai-Chinese descent: Teochew merchants built the route south, their Thai-Chinese descendants kept it.
 
@@ -15,11 +15,11 @@ Models marked Onboarding in the catalogue are not callable and are not charged.
 
 ## On request
 
-The models page lists China's leading families in one catalogue: Alibaba Qwen, ByteDance Seedance and Doubao, Baidu ERNIE, Zhipu GLM, and Telecom Xing video/VL are on request, with quota subject to supplier confirmation in…
+The models page lists China's leading families in one catalogue: Alibaba Qwen, ByteDance Seedance and Doubao, Baidu ERNIE, Zhipu GLM, and Telecom Xing video/VL are on request, with quota subject to supplier confirmation in writing before anything is sold.
 
 ## API
 
-- Base URL: https://api.aaronalphax.com
+- Base URL: https://api.aaronalphax.com/v1
 - [OpenAPI 3.1](https://aaronalphax.com/openapi.json): the public contract.
 - [API catalogue](https://aaronalphax.com/.well-known/api-catalog): machine-readable discovery (RFC 9727).
 - [Models](https://api.aaronalphax.com/v1/models): live catalogue, no key required.
@@ -30,7 +30,7 @@ The models page lists China's leading families in one catalogue: Alibaba Qwen, B
 
 - Enterprise contracts under a contracted minimum, one year, prepaid; unused balance reconciled the following month and returned by the original route.
 - Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
-- A pilot, where one is agreed, runs at the same contracted minimum, with its duration written into the contract. There is no smaller prepayment, no lower tier and no visitor quota. Before any contract, verify the…
+- A pilot, where one is agreed, runs at the same contracted minimum, with its duration written into the contract. There is no smaller prepayment, no lower tier and no visitor quota. Before any contract, verify the route yourself: public catalogue, live status, measured data and labelled samples.
 
 - Moat: named contracting party (Guangzhou Xinqiao Technology Development Company Limited), receiving account fixed in contract Appendix 1 and never changed by chat, call-by-call ledger reconciled to the contract, and no silent model substitution — Live means tested end to end, On request means not yet sold.
 

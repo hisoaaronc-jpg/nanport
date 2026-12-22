@@ -151,6 +151,7 @@
                   },
                   "resolution": {
                     "type": "string",
+                    "description": "720p verified end to end on this gateway. Other values only where confirmed in your signed annex.",
                     "enum": [
                       "720p",
                       "1080p"
@@ -237,6 +238,7 @@
                   },
                   "resolution": {
                     "type": "string",
+                    "description": "Values beyond those verified on this gateway only where confirmed in your signed annex.",
                     "enum": [
                       "1K",
                       "2K",
