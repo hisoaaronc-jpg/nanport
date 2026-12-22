@@ -38,15 +38,14 @@
 </div>
 <p class="sub" id="topupNote" style="margin-top:14px"></p>
 <p style="margin-top:12px"><a class="btn ghost sm" href="/statement/" data-i="statement_link">Statement</a></p>
-<div class="card" style="margin-top:18px"><h3 data-i="contract_h">Enterprise contract</h3><p data-i="contract_sub">Enter your company details and any special terms to generate the agreement online, sign by hand and send it back for confirmation.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">Generate contract online</a></p></div>
-<div class="card" style="margin-top:18px"><h3>Payment path</h3><p>1. Generate and sign the contract online. 2. Prepay against the signed contract and invoice. 3. Your key opens; every call lands on the ledger.</p><p style="margin-top:10px"><strong>USD.</strong> Beneficiary: GUANG ZHOU XIN QIAO KE JI FA ZHAN YOU XIAN GONG SI. Account number: 8483166502 (Checking). Bank: Community Federal Savings Bank, 5 Penn Plaza, 14th Floor, New York, NY 10001, USA. ACH routing: 026073150. Fedwire routing: 026073008. SWIFT/BIC: CMFGUS33. Remit only against a signed contract and invoice; beneficiary details never change by chat.</p><p style="margin-top:10px"><strong>CNY.</strong> WeChat QR below; put your registered email in the payment note.</p><p style="margin-top:10px"><strong>Technical support.</strong> WeChat: scan to add us, or <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p><img src="/wechat-qr.jpg" alt="WeChat support QR code" style="width:220px;max-width:100%;border-radius:12px;margin-top:12px;display:block"></div>
-<section style="border:0;padding-top:24px" id="topup">
-<h2 data-i="topup">Top up</h2>
-<p class="sub" data-i="topup_sub">Pay by WeChat QR code and put your registered email in the payment note. We credit your balance after receipt, usually within one working hour. <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p>
-<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" data-i-alt="qr_alt" style="width:240px;max-width:100%;border-radius:12px;margin-top:14px;display:block">
+<div class="card" style="margin-top:18px"><h3>Contract</h3><p style="margin-top:12px"><a class="btn gold sm" href="/contract/">Generate contract online</a></p></div>
+<div class="card" style="margin-top:18px"><h3>Pay</h3>
+<p><strong>USD — wire transfer.</strong> Against a signed contract and invoice only.</p>
+<p style="margin-top:10px;line-height:2">Beneficiary: GUANG ZHOU XIN QIAO KE JI FA ZHAN YOU XIAN GONG SI<br>Account: 8483166502 (Checking)<br>Bank: Community Federal Savings Bank, 5 Penn Plaza, 14th Floor, New York, NY 10001, USA<br>ACH routing: 026073150 · Fedwire routing: 026073008<br>SWIFT/BIC: CMFGUS33</p>
+<p style="margin-top:18px"><strong>CNY — WeChat Pay.</strong> Put your registered email in the payment note.</p>
+<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" style="width:220px;max-width:100%;border-radius:12px;margin-top:12px;display:block">
 <div class="msg" id="payMsg"></div>
-<table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table>
-</section>
+<table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table></div>
 
 <section style="border:0;padding-top:30px">
 <div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey" data-i="new_key">Generate new key</button></div>
@@ -74,7 +73,7 @@ curl https://api.aaronalphax.com/v1/videos/JOB_ID -H "Authorization: Bearer YOUR
 </section>
 </div>
 </main>
-<footer><div class="wrap"><span data-i="support_refunds">Support and refunds: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/" data-i="privacy">Privacy Policy</a> · <a href="/terms/" data-i="terms">Terms of Service</a> · <a href="/contract/" data-i="contract">Contract</a></div></footer>
+<footer><div class="wrap"><a href="/privacy/" data-i="privacy">Privacy Policy</a> · <a href="/terms/" data-i="terms">Terms of Service</a> · <a href="/contract/" data-i="contract">Contract</a></div></footer>
 
 <script>
 window.I18N={
@@ -84,10 +83,6 @@ window.I18N={
  "privacy": "Privacy Policy",
  "terms": "Terms of Service",
  "contract": "Contract",
- "support": "Support",
- "support_title": "Technical support",
- "support_scan": "WeChat: scan to add us",
- "no_wechat": "No WeChat: ",
  "close": "Close",
  "home": "Back to home",
  "statement_link": "Statement",
@@ -124,7 +119,6 @@ window.I18N={
  "base_url": "Base URL: <code>https://api.aaronalphax.com/v1</code>, OpenAI-compatible.",
  "available_models": "Available models",
  "recent_calls": "Recent calls",
- "support_refunds": "Support and refunds: ",
  "pw_mismatch": "The two passwords do not match",
  "error": "Error ",
  "refunded": "Refunded",

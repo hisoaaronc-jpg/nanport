@@ -47,3 +47,33 @@ html[data-theme="light"] .npnav a:hover,html[data-theme="light"] .npnav .b{color
 html[data-theme="light"] .card,html[data-theme="light"] .cta{border-color:rgba(169,113,63,.3)!important}
 html[data-theme="light"] .cta{background:linear-gradient(135deg,#d6452c,#e8762c)!important;color:#fff!important}
 html[data-theme="light"] code{color:#1d6f8e!important}
+
+/* Night: truly dark route — deep sea, lit route, lighthouse fire. */
+html[data-theme="dark"]{color-scheme:dark;
+  --bg:#05090f;--bg2:#0a1220;--panel:#0a1220;--sea:#05090f;--sea2:#0a1220;--raise:#0d1626;--deep:#081020;
+  --line:rgba(190,214,235,.16);--line2:rgba(190,214,235,.32);
+  --tx:#eef3f7;--ink:#eef3f7;--mut:#a9b8c6;--muted:#a9b8c6;--faint:#7e93a8;
+  --acc:#ff7a45;--gold:#e8b36a;--warm:#ff7a45;--water:#4fc3e8;--wood:#5fce8f;--fire:#ff5a36;--earth:#d29a5b;--metal:#e8c766;--good:#5fce8f;--live:#5fce8f;--bad:#ff8a70;--code:#0d1626}
+html[data-theme="dark"] body{background:radial-gradient(900px 520px at 82% 8%,rgba(255,90,54,.20),transparent 62%),radial-gradient(700px 500px at 10% 90%,rgba(29,111,142,.28),transparent 65%),linear-gradient(180deg,#04070d 0,#071120 420px,#04101c 100%)!important;color:#eef3f7!important}
+html[data-theme="dark"] body::before{content:"";position:fixed;inset:0 0 auto;height:4px;z-index:200;
+ background:linear-gradient(90deg,#1d6f8e 0 20%,#2e7d4f 20% 40%,#ff5a36 40% 62%,#a9713f 62% 82%,#e8c766 82% 100%);box-shadow:0 0 18px rgba(255,90,54,.55)}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] strong,html[data-theme="dark"] b{color:#eef3f7}
+html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] td,html[data-theme="dark"] .sub,html[data-theme="dark"] .lede,html[data-theme="dark"] .muted,html[data-theme="dark"] footer,html[data-theme="dark"] label,html[data-theme="dark"] .support span{color:#a9b8c6!important}
+html[data-theme="dark"] a{color:#4fc3e8}
+html[data-theme="dark"] .brand,html[data-theme="dark"] footer .fbrand,html[data-theme="dark"] nav .links a:hover{color:#eef3f7!important}
+html[data-theme="dark"] .label,html[data-theme="dark"] .kick{color:#e8b36a!important}
+html[data-theme="dark"] .caption,html[data-theme="dark"] th,html[data-theme="dark"] .foot,html[data-theme="dark"] .soon{color:#7e93a8!important}
+html[data-theme="dark"] .top{background:rgba(5,9,15,.94)!important;border-bottom-color:rgba(190,214,235,.16)!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .faq details{background:#0a1220!important;border-color:rgba(190,214,235,.18)!important}
+html[data-theme="dark"] .band{background:#081020!important}
+html[data-theme="dark"] pre,html[data-theme="dark"] code{background:#0d1626!important;color:#cfe3f2!important;border-color:rgba(190,214,235,.18)!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0d1626!important;color:#eef3f7!important;border-color:rgba(190,214,235,.32)!important}
+html[data-theme="dark"] .btn{background:linear-gradient(135deg,#ff5a36,#e8762c)!important;color:#fff!important;box-shadow:0 10px 34px rgba(255,90,54,.38)}
+html[data-theme="dark"] .btn.ghost{background:transparent!important;color:#eef3f7!important;border-color:rgba(190,214,235,.4)!important}
+html[data-theme="dark"] .auth{background:linear-gradient(160deg,#0a1220,#05090f 58%)!important}
+html[data-theme="dark"] .tabs{background:#0d1626!important}
+html[data-theme="dark"] .tabs button.on{background:#16263e!important;color:#eef3f7!important}
+html[data-theme="dark"] svg.sea{opacity:.9;filter:brightness(.55) saturate(1.3)}
+html[data-theme="dark"] section,html[data-theme="dark"] footer,html[data-theme="dark"] .rows,html[data-theme="dark"] .row,html[data-theme="dark"] .models,html[data-theme="dark"] .model,html[data-theme="dark"] td,html[data-theme="dark"] .settle div{border-color:rgba(190,214,235,.16)!important}
+html[data-theme="dark"] .npnav a{color:#a9b8c6!important}
+html[data-theme="dark"] .npnav a:hover,html[data-theme="dark"] .npnav .b{color:#eef3f7!important}

@@ -54,7 +54,7 @@ footer .fbrand img{height:40px;width:auto;display:block}
 nav .links{margin-left:auto;display:flex;gap:32px;font-size:14px;color:var(--muted)}
 nav .links a{text-decoration:none}
 nav .links a:hover{color:var(--ink)}
-@media(max-width:720px){nav .wrap{gap:16px;padding-top:22px;padding-bottom:22px}.brand{white-space:nowrap}nav .links{gap:18px;font-size:14px}.hero{padding:140px 0 80px}section{padding:64px 0}}
+@media(max-width:720px){nav .wrap{gap:10px;padding:22px 20px}.brand{white-space:nowrap;font-size:15px}nav .links{gap:14px;font-size:13.5px;white-space:nowrap}.hero{padding:140px 0 80px}section{padding:64px 0}}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:170px 0 120px}
 .hero svg.sea{position:absolute;inset:0;width:100%;height:100%}
@@ -133,23 +133,13 @@ footer a{color:var(--muted);text-decoration:none}
 
 
 
-/* split hero: left page, right register/login */
-.wrap.hero-split{max-width:1240px;display:grid;grid-template-columns:1.05fr .82fr;gap:64px;align-items:center}
-.hero h1{font-size:clamp(44px,5.6vw,78px)}
-.auth-card{background:rgba(255,253,247,.94);border:1px solid rgba(169,113,63,.35);border-radius:28px;padding:34px;box-shadow:0 28px 80px rgba(23,32,43,.16);backdrop-filter:blur(10px)}
-.auth-card h2{font-size:clamp(30px,3vw,42px);margin:14px 0 10px;max-width:none}
-.auth-sub{color:var(--muted);font-size:15px!important}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#efe9db;border-radius:999px;padding:6px;margin:24px 0 20px}
-.auth-tabs button{border:0;border-radius:999px;padding:13px;background:transparent;font:inherit;font-weight:650;color:var(--muted);cursor:pointer}
-.auth-tabs button.on{background:#fffdf7;color:var(--ink);box-shadow:0 4px 16px rgba(23,32,43,.12)}
-.auth-card label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-top:16px}
-.auth-card input{display:block;width:100%;height:58px;margin-top:8px;border:1px solid var(--line);border-radius:16px;padding:0 16px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-.auth-card input:focus{outline:2px solid rgba(214,69,44,.45);border-color:transparent}
-.auth-go{width:100%;justify-content:center;margin-top:22px;border:0;cursor:pointer;font:inherit}
-.auth-go:disabled{opacity:.6}
-.auth-msg{min-height:24px;margin-top:12px;font-size:14px!important;color:var(--warm)}
-.auth-note{margin-top:6px;font-size:13px!important;color:var(--faint)}
-@media(max-width:900px){.wrap.hero-split{grid-template-columns:1fr;gap:44px}.hero{padding:140px 0 80px}.auth-card{padding:28px 22px}}
+/* one module only: left page, no register card */
+.wrap.hero-split{max-width:1060px}
+.support{display:flex;align-items:center;gap:18px;margin-top:52px}
+.support img{width:84px;height:84px;border-radius:14px;border:1px solid var(--line);display:block}
+.support b{display:block;font-size:15px}
+.support span{color:var(--muted);font-size:14px}
+.support a{color:var(--water);text-decoration:none}
 </style>
 <link rel="alternate" hreflang="en" href="https://aaronalphax.com/"><link rel="alternate" hreflang="x-default" href="https://aaronalphax.com/"><link rel="alternate" type="text/markdown" href="https://aaronalphax.com/llms.txt" title="LLMs"><link rel="alternate" type="application/rss+xml" href="https://aaronalphax.com/feed.xml" title="Nanhai Data Port notes"><link rel="manifest" href="/manifest.webmanifest"><script src="/theme.js"></script><link rel="stylesheet" href="/theme.css"></head>
 <body>
@@ -220,51 +210,16 @@ footer a{color:var(--muted);text-decoration:none}
     <a class="btn" href="/qualify/">Start qualification</a>
     <a class="quiet" href="/models/">See the models</a>
   </div>
- </div>
- <aside class="auth-card" aria-label="Register or sign in">
-  <div class="label">Enter the port</div>
-  <h2>Register. Sign in.</h2>
-  <p class="auth-sub">Email only. No Chinese ID, real-name account or phone number.</p>
-  <div class="auth-tabs" role="tablist">
-    <button id="tLogin" class="on" type="button">Sign in</button>
-    <button id="tReg" type="button">Register</button>
+  <div class="support">
+    <img src="/wechat-qr.jpg" alt="WeChat technical support QR code">
+    <div><b>Technical support</b><span>WeChat: scan to add us.<br><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></span></div>
   </div>
-  <label>Email<input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"></label>
-  <label>Password<input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
-  <div id="pw2wrap" style="display:none"><label>Confirm password<input id="pw2" type="password" autocomplete="new-password"></label></div>
-  <button class="btn auth-go" id="go" type="button">Sign in</button>
-  <p class="auth-msg" id="authMsg" aria-live="polite"></p>
-  <p class="auth-note">Qualification first. Contract second. Prepayment third. Key opens.</p>
- </aside>
+ </div>
 </div>
 </header>
 
 <footer><div class="wrap"><div>Nanhai Data Port<div style="margin-top:14px;line-height:1.9;color:var(--muted)">Hong Kong office — 22/F, Holiday Inn Golden Mile, 50 Nathan Road, Tsim Sha Tsui, Kowloon, Hong Kong<br>United States office — 12000 Southwest 49th Avenue, Portland, OR 97219, United States</div></div><div><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/models/">Models</a> · <a href="/contract/">Contract</a> · <a href="/account/">Sign in</a></div><div class="mono" style="font-size:12px">© 2026</div></div></footer>
 
 
-<script>
-(function(){
-var API="https://api.aaronalphax.com",$=function(id){return document.getElementById(id)},mode="login";
-if(localStorage.getItem("np_tok")){$("authMsg").innerHTML='Signed in. <a href="/account/">Open your account</a>.'}
-function setMode(m){mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=m==="reg"?"Register":"Sign in";$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
-$("tLogin").onclick=function(){setMode("login")};$("tReg").onclick=function(){setMode("reg")};
-if(location.hash==="#register")setMode("reg");
-$("go").onclick=async function(){
- var email=$("email").value.trim(),pw=$("pw").value,msg=$("authMsg");
- if(mode==="reg"&&pw!==$("pw2").value){msg.textContent="The two passwords do not match.";return}
- if(!email||pw.length<8){msg.textContent="Enter your email and a password of at least 8 characters.";return}
- $("go").disabled=true;msg.textContent=mode==="reg"?"Registering…":"Signing in…";
- try{
-  var r=await fetch(API+(mode==="reg"?"/api/user/register":"/api/user/login"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:email,password:pw})});
-  var d=await r.json().catch(function(){return{}});
-  if(!r.ok)throw new Error((d.error&&d.error.message)||"Please check your details and try again.");
-  localStorage.setItem("np_tok",d.token);location.href="/account/";
- }catch(e){msg.textContent=String(e.message||e).replace(/[^\x00-\x7F]/g,"")||"Please check your details and try again."}
- finally{$("go").disabled=false}
-};
-$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
-$("pw2").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
-})();
-</script>
 </body>
 </html>
