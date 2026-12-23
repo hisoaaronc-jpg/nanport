@@ -135,6 +135,16 @@ td:first-child{color:var(--ink)}
 .settle div{padding:26px 0;border-top:1px solid var(--line)}
 .settle h3{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--faint);font-weight:400;margin-bottom:8px}
 .settle p{color:var(--muted);font-size:15.5px}
+/* illustrations */
+.illus{margin:0}
+.illus img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.illus figcaption{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint)}
+.hero .illus{margin-top:56px;max-width:880px}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;margin-top:40px}
+.split .rows{margin-top:0}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:32px}}
+.steps{font-family:var(--mono);font-size:clamp(14px,2vw,17px);letter-spacing:.06em;color:var(--ink);margin-top:36px;line-height:2}
+.steps span{color:var(--warm)}
 footer{border-top:1px solid var(--line);padding:70px 0 60px;color:var(--faint);font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}
@@ -204,14 +214,17 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
 </svg>
 <div class="wrap">
   <div class="label">Nanhai Data Port · Token Exchange</div>
-  <h1>China's video models. <em>One accountable channel.</em></h1>
-  <p>One OpenAI-compatible key. Wan and Xing. No Chinese real-name account.</p>
+  <h1>One key. One contract. <em>One ledger.</em></h1>
+  <p>Accountable access to China's leading image and video generation models, for companies outside China. No Chinese real-name account.</p>
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise · Contract · Prepayment · Key</p>
   <div class="actions">
     <a class="btn" href="/qualify/">Start qualification</a>
     <a class="quiet" href="#film">Watch the film</a> <a class="quiet" href="/proof/">Check the proof</a>
   </div>
-  
+  <figure class="illus">
+    <img src="/media/hero-port.jpg" width="1376" height="768" fetchpriority="high" alt="Illustration: a container port at night with light trails heading out to sea">
+    <figcaption>Illustration · not model output</figcaption>
+  </figure>
 </div>
 </header>
 
@@ -240,6 +253,26 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
   </div>
 </div></section>
 
+<section id="what"><div class="wrap">
+  <div class="label">What we do</div>
+  <h2>Accountable access to China's visual AI.</h2>
+  <p class="lede">We give overseas companies accountable access to China's leading image and video generation models. Today that means Alibaba's Wan text-to-video and text-to-image, live through one OpenAI-compatible API key, tested end to end. Alongside the API, we offer AI video production and editing for teams that want finished content rather than an integration.</p>
+  <div class="rows" style="margin-top:40px">
+    <div class="row"><h3>Why now</h3><p>Chinese visual AI has already won paying customers abroad. Kling (Kuaishou) passed US$20 million in monthly revenue in December 2025, most of it from outside China (Kuaishou announcement). MiniMax booked 60.8% of its first-half 2026 revenue overseas (MiniMax interim report).</p></div>
+    <div class="row"><h3>The gap</h3><p>The big platforms serve mass-market users and the very largest accounts. Growing teams in Southeast Asia and the US that need these models — but have no Chinese real-name account and no one to guide them — are underserved.</p></div>
+  </div>
+</div></section>
+
+<section id="problem"><div class="wrap">
+  <div class="label">The problem</div>
+  <h2>Three walls between your team and the models.</h2>
+  <div class="rows" style="margin-top:40px">
+    <div class="row"><h3>1 · The account</h3><p>No account without a Chinese phone number and real-name verification.</p></div>
+    <div class="row"><h3>2 · The counterparty</h3><p>Legal needs a named, accountable counterparty — not a cloud sign-up.</p></div>
+    <div class="row"><h3>3 · The ledger and the data</h3><p>Finance needs every call reconciled. Lawyers need to know where data goes before anything is signed.</p></div>
+  </div>
+</div></section>
+
 <section id="channel"><div class="wrap">
   <div class="label">Live models</div>
   <h2>Four models. Nothing else sold.</h2>
@@ -257,6 +290,28 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
   <p style="margin-top:26px;color:var(--faint);font-size:14px">Image-to-video is not open. <a href="/models/">Catalogue</a> · <a href="/developers/">Developers</a></p>
 </div></section>
 
+<section id="serve"><div class="wrap">
+  <div class="label">Who we serve</div>
+  <h2>The API, or finished video.</h2>
+  <div class="split">
+    <div>
+      <p class="lede">Ad and content agencies, e-commerce sellers, short-drama and creator studios, AI app builders — starting with Thailand, Southeast Asia and the United States.</p>
+      <p style="color:var(--muted);margin-top:20px;max-width:52ch">Integrate the models through one key, or hand us the brief: AI video production and editing for teams that want finished content rather than an integration.</p>
+    </div>
+    <figure class="illus">
+      <img src="/media/creative-studio.jpg" width="1376" height="768" loading="lazy" alt="Illustration: an editor cutting a product video in a studio at night">
+      <figcaption>Illustration · not model output</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="label">How we work</div>
+  <h2>No prepayment, no key.</h2>
+  <p class="steps">Qualify <span>→</span> Contract <span>→</span> Prepayment <span>→</span> Key <span>→</span> Ledger</p>
+  <p class="lede" style="margin-top:20px">Pricing is confirmed in writing, based on volume.</p>
+</div></section>
+
 <section id="routes"><div class="wrap">
   <div class="label">Routes and procurement</div>
   <h2>Built for Southeast Asia. Open to the world.</h2>
@@ -268,7 +323,7 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
     <div class="row"><h3><a href="/trust/">Trust pack</a> · <a href="/dpa/">DPA summary</a></h3><p>Named entity, document hierarchy, data flow, metering and remedy. Prompts go to China, stated before payment. No certification badge we have not earned.</p></div>
     <div class="row"><h3><a href="/proof-log/">Proof log</a></h3><p>Dated checks with their limits, failures included. Catalogue, metered call, public posts and labelled samples — reproducible by your engineers.</p></div>
   </div>
-  <p style="margin-top:26px;color:var(--muted);font-size:15.5px">Chinese AI model API without a Chinese real-name account: Wan text-to-video, Wan text-to-image and Xing text through one OpenAI-compatible key, under an enterprise contract with a per-call ledger. That is the whole offer, and the boundary is part of it.</p>
+  <p style="margin-top:26px;color:var(--muted);font-size:15.5px">Chinese AI model API without a Chinese real-name account: Wan text-to-video, Wan text-to-image and Xing text through one OpenAI-compatible key, under an enterprise contract with a per-call ledger. The boundary is part of the offer.</p>
 </div></section>
 
 <section id="evidence"><div class="wrap">
@@ -290,15 +345,21 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
 </div></section>
 
 <section id="moat"><div class="wrap">
-  <div class="label">The moat</div>
+  <div class="label">How we're different</div>
   <h2>Models are everywhere. Trust is not.</h2>
   <p class="lede">Anyone can relay a model. Few can sign for it. Nanhai sells the accountable channel — not the cheapest token.</p>
-  <div class="rows" style="margin-top:40px">
-    <div class="row"><h3>Contract, with a named party</h3><p>Guangzhou Xinqiao Technology Development Company Limited signs. Rates, term and receiving account are fixed in the contract — Appendix 1. Never changed by chat, never by a new link.</p></div>
-    <div class="row"><h3>Ledger, call by call</h3><p>Model, job, charge and balance on one statement. Failed calls returned, never silently billed. Finance can reconcile every line against the contract.</p></div>
-    <div class="row"><h3>No silent substitution</h3><p>The model you call is the model that runs. Live means tested end to end. On request means not yet sold. Nothing is swapped behind the key.</p></div>
-    <div class="row"><h3>No Chinese real-name account</h3><p>Overseas teams register without a Chinese phone number or real-name verification. Qualification, contract and prepayment come first — then the key.</p></div>
-    <div class="row"><h3>A Southeast Asia coordinate</h3><p>Built for Thailand and Southeast Asia enterprise teams, in their working hours, on one OpenAI-compatible interface. A port, not a marketplace.</p></div>
+  <div class="split">
+    <div class="rows">
+      <div class="row"><h3>A named company signs</h3><p>Guangzhou Xinqiao Technology Development Company Limited signs the contract. Rates, term and receiving account are fixed in writing — never changed by chat.</p></div>
+      <div class="row"><h3>Every call on the ledger</h3><p>Model, charge, balance. Failed calls are returned, never silently billed.</p></div>
+      <div class="row"><h3>No silent substitution</h3><p>The model you call is the model that runs. Live means tested end to end.</p></div>
+      <div class="row"><h3>Data flow stated up front</h3><p>Prompts are processed in China, and we say so before you pay.</p></div>
+      <div class="row"><h3>Focus</h3><p>Image and video only.</p></div>
+    </div>
+    <figure class="illus">
+      <img src="/media/one-key.jpg" width="1376" height="768" loading="lazy" alt="Illustration: a brass key, a ledger book and a wax-sealed contract on a desk">
+      <figcaption>Illustration · not model output</figcaption>
+    </figure>
   </div>
   <div class="panel">
     <table>
@@ -313,7 +374,7 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
 
 <section id="platform"><div class="wrap">
   <div class="label">The platform</div>
-  <h2>One key. One contract. One ledger.</h2>
+  <h2>Change the endpoint. Keep your code.</h2>
   <div class="rows" style="margin-top:40px">
     <div class="row"><h3>Unified interface</h3><p>OpenAI-compatible base URL. Change the endpoint, keep your code.</p></div>
     <div class="row"><h3>Precise metering</h3><p>Every call on the statement. Failed calls returned, never silently billed. <a href="/statement/">See the statement</a>.</p></div>
@@ -332,6 +393,16 @@ footer .extlinks img{height:42px;width:auto;max-width:150px;object-fit:contain;d
   </div>
 </div></section>
 
+
+<section id="next"><div class="wrap">
+  <div class="label">Where we're going</div>
+  <h2>A channel first. Then an exchange.</h2>
+  <div class="rows" style="margin-top:40px">
+    <div class="row"><h3>First</h3><p>A clean, trusted channel.</p></div>
+    <div class="row"><h3>Then</h3><p>A platform with more vetted Chinese suppliers, added only when they pass the same tests.</p></div>
+    <div class="row"><h3>Long term</h3><p>The Nanhai Data Port Token Exchange: a trusted marketplace for Chinese AI capacity sold to the world.</p></div>
+  </div>
+</div></section>
 
 <section id="qualification"><div class="wrap">
   <div class="label">Qualification</div>
