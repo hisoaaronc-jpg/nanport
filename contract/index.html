@@ -121,7 +121,7 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 </div>
 <p class="msg" id="genMsg"></p>
 <div id="signActions" style="display:none">
-<label class="agree"><input type="checkbox" id="agree"><span>I have read and agree to all terms of this Contract (including Appendices 1 and 2), and I confirm I am authorised to sign for Party B.</span></label>
+<label class="agree"><input type="checkbox" id="agree"><span>I have read and agree to all terms of this Contract (including Appendices 1, 2 and 3), and I confirm I am authorised to sign for Party B.</span></label>
 <div class="row">
 <button class="btn gold" id="printBtn" type="button">Print / Save PDF</button>
 <button class="btn" id="mailBtn" type="button">Submit by email (attach the PDF)</button>
@@ -212,6 +212,16 @@ Date: <span class="fill" data-fill="signDate" data-ph="____________">___________
 <p>(c) <b>The threshold is the threshold.</b> The minimum above is required by the upstream enterprise contract through which capacity is opened. It may be raised by written agreement; it is not lowered. There is no lower tier, no pay-as-you-go and no visitor quota. Below the threshold, Party A will say there is no fit and stop, and no account will be activated.</p>
 <p>(d) <b>No service level is promised on this page.</b> The platform status page is evidence of reachability, not a service-level promise. Capacity, concurrency and any service level apply only if expressly written in a signed supplementary appendix.</p>
 <p>(e) <b>The ledger stays open.</b> Usage, charges and refunds are recorded for Party B to inspect; the specific rate schedule and quota are confirmed in writing before activation. In the event of any inconsistency between this Appendix and a general description of the services elsewhere in this Contract, the model list and boundaries in this Appendix prevail.</p></div>
+<div id="disclosure"><h3>Appendix 3: Pre-Signature Disclosure — DPA, Data Flow, Ledger, Failed Calls, No Model Swaps</h3>
+<p>This disclosure is generated with the details entered above and forms part of this Contract. It is disclosed to <span class="fill" data-fill="partyB" data-ph="____________">____________</span> before signature, before prepayment and before any key is issued.</p>
+<p><b>1. Named, liable counterparty.</b> Party A is Guangzhou Xinqiao Technology Development Company Limited, operating the Nanhai Data Port platform. Party A signs this Contract and remains liable under it, including for its sub-processors. There is no anonymous reseller between Party B and Party A.</p>
+<p><b>2. Data flow.</b> Party B sends requests to Party A's API gateway. Party A authenticates, meters and routes each request to an upstream model provider in China for inference; the output returns through the gateway to Party B. Party A keeps metering and security logs. Prompt and output retention for Party B's selected models is stated in writing before activation; no zero-retention claim is made unless that written statement says so. Party B acknowledges processing in China under this flow. The full <a href="/dpa/">Data Processing Addendum</a> forms part of this Contract; upstream identities are disclosed under confidentiality on written request before signature.</p>
+<p><b>3. Models.</b> Only the models in Appendix 2, while marked live, are covered. Models Party B asks to enable are recorded in the Special Terms when entered above; enabling any model still requires both parties' written confirmation.</p>
+<p><b>4. Invoice and per-call ledger.</b> Every metered call is recorded with model, job, charge and balance on Party B's statement. The monthly invoice is issued against that statement, so Party B's finance team can reconcile line by line. Unused prepaid balance is reconciled and returned the following month as stated in this Contract.</p>
+<p><b>5. Failed calls returned.</b> A failed generation is not charged; credits for failed calls return to Party B's balance.</p>
+<p><b>6. No silent model swaps.</b> Party A will not substitute a different model for the model Party B selected without Party B's prior written consent. Routing and failover run only across models Party B approved in writing, and every metered call records the model actually invoked.</p>
+<p><b>7. Coverage.</b> Party A provides fixed 20-hour coverage every day; if Party B's tokens stop working overnight, a person takes over the incident. This is coverage, not a 24/7 service-level promise; capacity and service levels apply only as expressly written in a signed supplementary appendix.</p>
+<p><b>8. Minimum.</b> The minimum commitment is <span class="fill" translate="no" data-fill="minimum" data-ph="US$30,000">US$30,000</span> per month; a pilot runs at the same minimum. Unit rates are confirmed in writing before activation and are not published on this page.</p></div>
 <div id="specialSection" style="display:none">
 <h3>Special Terms</h3>
 <p id="row_purpose" style="display:none"><b>Intended use: </b><span id="out_purpose"></span></p>
