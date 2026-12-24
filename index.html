@@ -158,7 +158,7 @@ h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-
   <a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port Token Exchange</a>
   <div class="links">
     <a href="/models/">Models</a><a href="/proof/">Proof</a>
-<a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/developers/">Developers</a><a href="/about/">About</a><a href="/contract/">Contract</a>
+<a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/developers/">Developers</a><a href="/about/">About</a>
     <a href="/account/">Sign in / Register</a>
   </div>
 </div></nav>
@@ -216,7 +216,7 @@ h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise only · US$30,000 / month minimum</p>
   <div class="actions">
     <a class="btn" href="#film">Enter</a>
-    <a class="quiet" href="/contract/">Contract</a>
+    <a class="quiet" href="/account/">Sign in</a>
   </div>
 </div>
 </header>
@@ -251,75 +251,30 @@ h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-
   <p style="margin-top:26px;color:var(--faint);font-size:14px">Image-to-video is not open. <a href="/models/">Catalogue</a> · <a href="/developers/">Developers</a></p>
 </div></section>
 
-<section id="evidence"><div class="wrap">
-  <div class="label">Evidence</div>
-  <h2>Verify before you sign.</h2>
-  <div class="rows" style="margin-top:40px">
-    <div class="row"><h3><a href="/proof/">Proof</a></h3><p>Test the public endpoints yourself. Ten minutes.</p></div>
-    <div class="row"><h3><a href="/status/">Status</a></h3><p>Reads the gateway itself. Evidence, not an SLA.</p></div>
-    <div class="row"><h3><a href="/data/">Measured data</a></h3><p>Latency and raw samples, published as measured.</p></div>
-  </div>
-  <div class="panel">
-    <table>
-      <tr><th>Model</th><th>Job</th><th>Charged</th><th>Balance</th><th>Date</th></tr>
-      <tr><td>wan3.0-video</td><td>4s · 720p · 16:9 · completed</td><td>1 credit</td><td>3 → 2</td><td>20 Dec 2026</td></tr>
-    </table>
-  </div>
-  <p style="margin-top:26px;color:var(--muted);font-size:15.5px">A real gateway call, on the ledger. Every call charged per call; failed calls returned. <a href="/statement/">Statement</a></p>
-</div></section>
 
 <section id="trust"><div class="wrap">
-  <div class="label">Trust, as acceptance criteria</div>
-  <h2>A channel with a signature. We carry the burden.</h2>
-  <p class="lede">Built for mid-volume enterprise teams, Southeast Asia first. Every clause below is written into the contract and testable before you scale.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px"><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3 style="margin:12px 0 8px">Named entity, liable</h3><p style="color:var(--muted)">Guangzhou Xinqiao Technology Development Company Limited signs as Party A. It stays liable. No anonymous reseller.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg><h3 style="margin:12px 0 8px">DPA &amp; data flow</h3><p style="color:var(--muted)">You see the data flow before you sign. It is Appendix 3 of the contract. <a href="/contract/#disclosure">Generate it live</a> &middot; <a href="/dpa/">Read the DPA</a></p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><h3 style="margin:12px 0 8px">Invoice &amp; ledger</h3><p style="color:var(--muted)">Each API request is listed: model, job, charge, balance. The monthly invoice matches the <a href="/statement/">statement</a>.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2-5"/><path d="M4 4v5h5"/></svg><h3 style="margin:12px 0 8px">Failed calls returned</h3><p style="color:var(--muted)">A failed generation is not charged. The credit returns to your balance.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h11l-3-3M17 16H6l3 3"/></svg><h3 style="margin:12px 0 8px">No silent model swaps</h3><p style="color:var(--muted)">We run only the models you approved in writing. No quiet change to another model.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h3 style="margin:12px 0 8px">20-hour coverage</h3><p style="color:var(--muted)">A person picks up, 20 hours every day. Finance, legal, production. Not a 24/7 promise.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><h3 style="margin:12px 0 8px">Project memory</h3><p style="color:var(--muted)">Your prompts and delivery history stay on your project record. The next batch starts where the last one ended.</p></div></div><p style="margin-top:22px;color:var(--muted)">Why it matters: on 4 December 2026, buyers of unofficial Seedance API access were defrauded of over RMB 7 million. Five resellers were pursued. Over 100 resale cases were acted on in six months. (<a href="https://finance.eastmoney.com/a/202612043947557939.html" rel="noopener">National Business Daily report</a>)</p></div></section>
+  <div class="label">Why this port</div>
+  <h2>Signed. Accountable. Human-backed.</h2>
+  
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px"><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3 style="margin:12px 0 8px">Named entity, liable</h3><p style="color:var(--muted)">Guangzhou Xinqiao Technology Development Company Limited signs as Party A. It stays liable. No anonymous reseller.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg><h3 style="margin:12px 0 8px">DPA &amp; data flow</h3><p style="color:var(--muted)">You see the data flow before you sign. It is Appendix 3 of the contract.<a href="/dpa/">Read the DPA</a></p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><h3 style="margin:12px 0 8px">Invoice &amp; ledger</h3><p style="color:var(--muted)">Each API request is listed: model, job, charge, balance. The monthly invoice matches the <a href="/statement/">statement</a>.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2-5"/><path d="M4 4v5h5"/></svg><h3 style="margin:12px 0 8px">Failed calls returned</h3><p style="color:var(--muted)">A failed generation is not charged. The credit returns to your balance.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h11l-3-3M17 16H6l3 3"/></svg><h3 style="margin:12px 0 8px">No silent model swaps</h3><p style="color:var(--muted)">We run only the models you approved in writing. No quiet change to another model.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h3 style="margin:12px 0 8px">20-hour coverage</h3><p style="color:var(--muted)">A person picks up, 20 hours every day. Finance, legal, production. Not a 24/7 promise.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><h3 style="margin:12px 0 8px">Project memory</h3><p style="color:var(--muted)">Your prompts and delivery history stay on your project record. The next batch starts where the last one ended.</p></div></div><p style="margin-top:22px;color:var(--muted)">Why it matters: on 4 December 2026, buyers of unofficial Seedance API access were defrauded of over RMB 7 million. Five resellers were pursued. Over 100 resale cases were acted on in six months. (<a href="https://finance.eastmoney.com/a/202612043947557939.html" rel="noopener">National Business Daily report</a>)</p></div></section>
 
 
-<section id="how-signing-works"><div class="wrap">
-  <div class="label">Benchmark case — how signing works</div>
-  <h2>Anonymous channel, or a signature you can enforce?</h2>
-  <p class="lede">Buyers fear one thing: wiring money to a channel with no name. Same purchase. Two ways.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px">
-<div class="panel" style="margin:0;opacity:.75"><h3>Anonymous channel</h3><p style="color:var(--muted);line-height:2">No legal entity.<br>No invoice finance can book.<br>Data flow not disclosed.<br>Failed calls charged anyway.<br>Quiet model substitution.<br>Silence at 3 a.m.</p></div>
-<div class="panel" style="margin:0;border-color:#e8b36a"><h3>Nanhai Data Port &mdash; named signing</h3><p style="color:var(--muted);line-height:2">Named entity signs and stays liable.<br>Monthly invoice, per-request ledger.<br>DPA and data flow disclosed before signature.<br>Failed generations not charged.<br>No silent swaps.<br>20-hour coverage, a person picks up.</p></div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px">
-<div class="panel" style="margin:0"><h3>1 &middot; Generate</h3><p style="color:var(--muted)">Your company. Your models. Appendix 3 disclosure, generated live.</p></div>
-<div class="panel" style="margin:0"><h3>2 &middot; Review</h3><p style="color:var(--muted)">One document: contract, appendices, disclosure. US$30,000/month minimum.</p></div>
-<div class="panel" style="margin:0"><h3>3 &middot; Sign</h3><p style="color:var(--muted)">Named entity. Named signer. Invoice and payment terms in writing.</p></div>
-<div class="panel" style="margin:0"><h3>4 &middot; Run</h3><p style="color:var(--muted)">Statement each month. Failed calls returned. A person on coverage.</p></div>
-</div>
-  <div class="actions">
-    <a class="btn" href="/contract/#disclosure">Generate your disclosure &amp; agreement</a>
-    <a class="quiet" href="/dpa/">Read the DPA</a>
-    <a class="quiet" href="/proof/">See the statement format</a>
-  </div>
-</div></section>
 
 <section id="pricing"><div class="wrap">
-  <div class="label">Pricing and contract</div>
+  <div class="label">Pricing</div>
   <div class="amount" style="margin-top:36px">US$30,000 <small>/ month, minimum</small></div>
-  <p class="lede" style="margin-top:24px">One-year agreement, prepaid monthly. A pilot runs at the same minimum. Unit rates are confirmed in writing before activation, not published. Unused balance is reconciled and returned the following month.</p>
-  <h3 style="margin-top:40px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--faint)">PAYMENT — UNDER THE CONTRACT</h3><p style="color:var(--muted);margin-top:14px;max-width:62ch">One payment zone, under the contract: <a href="/contract/#payment">pay here</a>. CNY by WeChat Pay against an invoice. USD wire details only on the signed invoice, after written confirmation.</p>
+  <p class="lede" style="margin-top:24px">One year. Prepaid monthly. Pilot at the same minimum.</p>
+  
   <div class="actions">
-    <a class="btn" href="/contract/">Generate the contract</a>
+    <a class="btn" href="/account/">Sign in / Register</a>
     <a class="quiet" href="/pricing/">Pricing, in full</a>
   </div>
   
 </div></section>
 
-
-<section aria-label="Explore"><div class="wrap"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:28px 0">
-<a href="/models/" style="border:1px solid rgba(240,236,227,.16);border-radius:16px;padding:18px;text-decoration:none;color:inherit"><div style="font-size:26px">◈</div><b>Models</b><div style="opacity:.75;font-size:13px">Four live. Nothing else sold.</div></a>
-<a href="/proof/" style="border:1px solid rgba(240,236,227,.16);border-radius:16px;padding:18px;text-decoration:none;color:inherit"><div style="font-size:26px">✓</div><b>Proof</b><div style="opacity:.75;font-size:13px">Verify before you sign.</div></a>
-<a href="/work/" style="border:1px solid rgba(240,236,227,.16);border-radius:16px;padding:18px;text-decoration:none;color:inherit"><div style="font-size:26px">▶</div><b>Work</b><div style="opacity:.75;font-size:13px">What the channel produces.</div></a>
-<a href="/pricing/" style="border:1px solid rgba(240,236,227,.16);border-radius:16px;padding:18px;text-decoration:none;color:inherit"><div style="font-size:26px">US$</div><b>Pricing</b><div style="opacity:.75;font-size:13px">US$30,000 / month minimum.</div></a>
-<a href="/developers/" style="border:1px solid rgba(240,236,227,.16);border-radius:16px;padding:18px;text-decoration:none;color:inherit"><div style="font-size:26px">&lt;/&gt;</div><b>Developers</b><div style="opacity:.75;font-size:13px">One key. OpenAI-compatible.</div></a>
-<a href="/about/" style="border:1px solid rgba(240,236,227,.16);border-radius:16px;padding:18px;text-decoration:none;color:inherit"><div style="font-size:26px">◎</div><b>About</b><div style="opacity:.75;font-size:13px">A channel with a signature.</div></a>
-<a href="/contract/" style="border:1px solid rgba(240,236,227,.16);border-radius:16px;padding:18px;text-decoration:none;color:inherit"><div style="font-size:26px">✎</div><b>Contract</b><div style="opacity:.75;font-size:13px">Contract and payment, one place.</div></a>
-</div></div></section><footer id="support"><div class="wrap">
+<footer id="support"><div class="wrap">
   <div><div class="fbrand"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port</div>12000 Southwest 49th Avenue</div>
-  <div><a href="/models/">Models</a> · <a href="/pricing/">Pricing</a> · <a href="/about/">About</a> · <a href="/demo/">Demo</a> · <a href="/status/">Status</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="/account/">Console</a><br><a href="https://x.com/NanhaiDataPort" target="_blank" rel="noopener me">X · @NanhaiDataPort</a> · <a href="/proof/">Proof</a> · <a href="/data/">Measured data</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
+  <div><a href="/models/">Models</a> · <a href="/pricing/">Pricing</a> · <a href="/about/">About</a> · <a href="/demo/">Demo</a> · <a href="/status/">Status</a> · <a href="/statement/">Statement</a> ·  · <a href="/account/">Console</a><br><a href="https://x.com/NanhaiDataPort" target="_blank" rel="noopener me">X · @NanhaiDataPort</a> · <a href="/proof/">Proof</a> · <a href="/data/">Measured data</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
   <div style="text-align:right"><details style="position:relative;display:inline-block;text-align:right"><summary style="cursor:pointer;color:var(--ink);font-weight:600;list-style:none">Technical support</summary><div style="margin-top:14px;display:grid;gap:10px;justify-items:end"><a href="https://wa.me/8619510655537?text=Hello%2C%20I%20would%20like%20to%20discuss%20enterprise%20access%20to%20China%20AI%20models%20through%20Nanhai%20Data%20Port.%20Company%3A%20/%20Models%20needed%3A%20/%20Expected%20monthly%20usage%3A" target="_blank" rel="noopener">Tap to chat on WhatsApp</a><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></div></details><div class="mono" style="font-size:12px;margin-top:18px">© 2026 Nanhai Data Port · Global API Platform</div></div>
 </div></footer>
 
