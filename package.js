@@ -90,10 +90,7 @@
   function render() {
     var s = summary();
     $("pkg-summary").textContent = s;
-    $("pkg-send").href =
-      "mailto:hisoaaronc@gmail.com?subject=" +
-      encodeURIComponent("Token package qualification — " + (val("pkg-company") || email())) +
-      "&body=" + encodeURIComponent(s);
+    $("pkg-send").href = "/";
     try {
       var d = {};
       ["pkg-company", "pkg-country", "pkg-calls", "pkg-seconds", "pkg-term", "pkg-start", "pkg-use"]

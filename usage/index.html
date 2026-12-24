@@ -150,7 +150,7 @@ textarea{min-height:76px;resize:vertical}
 </section>
 </div>
 </main>
-<footer><div class="wrap">Support and refunds: <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/contract/">Contract</a></div></footer>
+<footer><div class="wrap">Support and refunds:  · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/contract/">Contract</a></div></footer>
 
 <script>
 "use strict";
@@ -250,7 +250,7 @@ async function loadUsage(){
           notice("usageNotice","The full usage record is currently unavailable. This is a limited view from your account summary: balance, recent calls and payments only. Per-call charges, token counts and period summaries are not shown because they were not returned.");
         }catch(e2){
           if(e2.status===401){signOut();return}
-          notice("usageNotice","Usage is currently unavailable, and the limited account view could not be loaded either. Please refresh in a moment or email hisoaaronc@gmail.com.",true);
+          notice("usageNotice","Usage is currently unavailable, and the limited account view could not be loaded either. Please refresh in a moment or the home page.",true);
           $("asOf").textContent="Usage unavailable.";
         }
       }
@@ -400,7 +400,7 @@ $("recommend").onclick=()=>{
   const habit=habitText();
   const subject="Semi-custom model setup: "+taskNames[task];
   const body="Hello Nanhai Data Port,\n\nI would like to discuss a semi-custom setup.\n\n"+settings.join("\n")+(habit?"\n"+habit:"")+"\n\nAccount email: "+((currentUser()||{}).email||"")+"\nWhat I need next: \n";
-  const mailto="mailto:hisoaaronc@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  const mailto="/";
   lastRecommendation={model,out,hard};
   $("recommendResult").innerHTML=
     '<div class="card result">'+
