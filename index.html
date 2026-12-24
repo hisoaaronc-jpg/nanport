@@ -158,7 +158,7 @@ h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-
   <a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port Token Exchange</a>
   <div class="links">
     <a href="/models/">Models</a><a href="/proof/">Proof</a>
-<a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/developers/">Developers</a><a href="/about/">About</a>
+<a href="/work/">Work</a><a href="#enterprise">Enterprise</a><a href="/pricing/">Pricing</a><a href="/developers/">Developers</a><a href="/about/">About</a>
     <a href="/account/">Sign in / Register</a>
   </div>
 </div></nav>
@@ -216,6 +216,7 @@ h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise only · US$30,000 / month minimum</p>
   <div class="actions">
     <a class="btn" href="#qualify">Apply for enterprise access</a>
+    <a class="quiet" href="#enterprise">Contract &amp; payment</a>
     <a class="quiet" href="#film">Watch the film</a>
     <a class="quiet" href="/account/">Sign in</a>
   </div>
@@ -246,6 +247,23 @@ h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-
 document.getElementById('qf-go').onclick=function(){if(!v('qf-c')||!v('qf-e')||!v('qf-q')){document.getElementById('qf-msg').textContent='Please add your company, work email, and whether your volume meets the minimum.';return;}location.href='mailto:sales@aaronalphax.com?subject='+encodeURIComponent('Enterprise qualification — '+v('qf-c'))+'&body='+encodeURIComponent(text());};
 document.getElementById('qf-cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(text()):Promise.reject()).then(function(){document.getElementById('qf-msg').textContent='Copied. Send it to sales@aaronalphax.com.'},function(){document.getElementById('qf-msg').textContent=text()})};})();
 </script>
+
+<section id="enterprise" style="padding:72px 0 8px"><div class="wrap">
+  <div class="label">Enterprise trust center</div>
+  <h2>Contract. Payment. Qualification. In the open.</h2>
+  <p class="lede" style="margin-top:18px">The way large enterprises buy: qualify first, sign with a named entity, pay only against an invoice, then receive keys. Nothing is hidden in a chat thread.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px">
+    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">01 · Qualification</div><h3 style="margin:12px 0 8px">Enterprise minimum, in writing</h3><p style="color:var(--muted)">US$30,000 / month minimum, pilot at the same minimum. Company, work email and volume are confirmed before any contract is issued.</p><p style="margin-top:14px"><a href="#qualify">Apply for enterprise access</a></p></div>
+    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">02 · Contract &amp; disclosure</div><h3 style="margin:12px 0 8px">One contract, six modules</h3><p style="color:var(--muted)">Master agreement, order &amp; pricing, and the DPA / data-flow disclosure as Appendix 3 — disclosed and signed together, before prepayment.</p><p style="margin-top:14px"><a href="/contract/#disclosure">Read the disclosure</a> · <a href="/dpa/">DPA</a></p></div>
+    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">03 · Payment account</div><h3 style="margin:12px 0 8px">Pay only against an invoice</h3><p style="color:var(--muted)">CNY WeChat Pay code lives inside your signed-in account. USD wire details are given only on the signed invoice, after written confirmation. No account number is published on this site.</p><p style="margin-top:14px"><a href="/account/#payment">Payment, inside your account</a></p></div>
+    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">04 · Keys &amp; ledger</div><h3 style="margin:12px 0 8px">Keys third. Every call listed.</h3><p style="color:var(--muted)">Keys are issued after signed contract and received prepayment. Each call is listed on your statement; failed generations are not charged; no silent model swaps.</p><p style="margin-top:14px"><a href="/statement/">Statement format</a></p></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="label" style="color:var(--warm)">Party A · Enterprise credentials</div>
+    <p style="margin-top:14px;color:var(--muted)"><strong style="color:var(--ink)">Guangzhou Xinqiao Technology Development Company Limited</strong> signs as Party A and stays liable. No anonymous reseller. Official registration verification is shown inside your signed-in account, next to the payment routes. Enterprise contact: <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a></p>
+  </div>
+</div></section>
+
 <section class="film" id="film"><div class="wrap reveal">
   <div class="frame">
     <video data-tea-film controls playsinline preload="metadata" aria-label="Nanhai Data Port - brand film with sound"></video>
@@ -298,7 +316,7 @@ document.getElementById('qf-cp').onclick=function(){(navigator.clipboard?navigat
 
 <footer id="support"><div class="wrap">
   <div><div class="fbrand"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port</div>12000 Southwest 49th Avenue</div>
-  <div><a href="/models/">Models</a> · <a href="/pricing/">Pricing</a> · <a href="/about/">About</a> · <a href="/demo/">Demo</a> · <a href="/status/">Status</a> · <a href="/statement/">Statement</a> ·  · <a href="/account/">Console</a><br><a href="https://x.com/NanhaiDataPort" target="_blank" rel="noopener me">X · @NanhaiDataPort</a> · <a href="/proof/">Proof</a> · <a href="/data/">Measured data</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
+  <div><a href="/models/">Models</a> · <a href="/pricing/">Pricing</a> · <a href="/about/">About</a> · <a href="/demo/">Demo</a> · <a href="/status/">Status</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="#enterprise">Enterprise trust</a> · <a href="/account/">Console</a><br><a href="https://x.com/NanhaiDataPort" target="_blank" rel="noopener me">X · @NanhaiDataPort</a> · <a href="/proof/">Proof</a> · <a href="/data/">Measured data</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
   <div style="text-align:right"><div class="mono" style="font-size:12px;margin-top:18px">© 2026 Nanhai Data Port · Global API Platform</div></div>
 </div></footer>
 
