@@ -15,7 +15,7 @@ The boundary, plainly: image-to-video is not open, so we do not sell it, and we 
 
 - Site: https://aaronalphax.com · OpenAPI: https://aaronalphax.com/openapi.json · llms.txt: https://aaronalphax.com/llms.txt
 - Catalogue, no key: `curl https://api.aaronalphax.com/v1/models`
-- Contact: hisoaaronc@gmail.com — if volume is the question, tell us the volume first.
+- Contact: sales@aaronalphax.com — if volume is the question, tell us the volume first.
 
 ## Run
 
