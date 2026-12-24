@@ -42,7 +42,21 @@
 <section style="border:0;padding-top:24px" id="topup">
 <h2 data-i="topup">Top up</h2>
 <p class="sub" data-i="topup_sub">Pay by WeChat QR code and put your <b>registered email</b> in the payment note. We credit your balance after receipt, usually within one working hour.</p>
-<p style="margin-top:14px"><a href="/contract/#payment" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#e8b36a;color:#111;font-weight:700;text-decoration:none">Pay in the contract payment zone</a></p>
+<div class="card" id="payment" style="margin-top:18px">
+<h3>Payment — one place</h3>
+<p class="sub" style="margin-top:8px">Pay only against a signed contract and an invoice. All payment routes live here, inside your account.</p>
+<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;margin-top:16px">
+<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" width="220" height="220" loading="lazy" style="border-radius:12px;max-width:100%">
+<div style="flex:1;min-width:240px;line-height:1.9">
+<p><strong>CNY — WeChat Pay.</strong> Scan the code. Write your registered email and invoice number in the payment note.</p>
+<p><strong>USD — corporate wire.</strong> Bank details are given only on the signed invoice, after written confirmation. No account number is published on this site.</p>
+<p><strong>Invoice &amp; ledger.</strong> Each API request is listed on your <a href="/statement/">statement</a>. The monthly invoice matches that statement, line by line.</p>
+<p>Questions: sales@aaronalphax.com</p>
+</div></div>
+<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:22px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px">
+<div style="flex:1;min-width:220px"><h3>Party A registration</h3><p class="sub" style="margin-top:8px">Official verification code — scan or tap.</p></div>
+<a href="https://air.scjgj.gz.gov.cn/publicity/#/?uniscid=inRUL3Ur61lCZG7NQv3fyZWD9LAOymYbubDqo2tJ0YBbZbSPfLp8TeDkhG%2FBc%2BzN" target="_blank" rel="noopener"><img src="/contract/official-verification-qr.svg" alt="Official company verification QR code" width="180" height="180" loading="lazy" style="background:#fff;border-radius:12px"></a>
+</div></div>
 <div class="msg" id="payMsg"></div>
 <table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table>
 </section>

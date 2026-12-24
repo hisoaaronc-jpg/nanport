@@ -215,13 +215,37 @@ h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-
   <p>Enter the port. One key for China's image &amp; video AI.</p>
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise only · US$30,000 / month minimum</p>
   <div class="actions">
-    <a class="btn" href="#film">Enter</a>
+    <a class="btn" href="#qualify">Apply for enterprise access</a>
+    <a class="quiet" href="#film">Watch the film</a>
     <a class="quiet" href="/account/">Sign in</a>
   </div>
 </div>
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="track"><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment</span><span>Contract-first</span><span>Per-call ledger</span><span>WhatsApp support</span><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment</span><span>Contract-first</span><span>Per-call ledger</span><span>WhatsApp support</span></div></div>
+<section id="qualify" style="padding:64px 0 8px"><div class="wrap">
+  <div class="label">Qualification</div>
+  <h2>Enterprise qualification</h2>
+  <p class="lede" style="margin-top:18px">Enterprise minimum US$30,000 / month, confirmed in writing. No lower tier. No visitor quota. Three fields are required.</p>
+  <div class="panel" style="margin-top:32px;max-width:760px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+      <label>Company *<br><input id="qf-c" style="width:100%;margin-top:8px" autocomplete="organization"></label>
+      <label>Country (optional)<br><input id="qf-ct" style="width:100%;margin-top:8px" autocomplete="country-name"></label>
+      <label>Work email *<br><input id="qf-e" type="email" style="width:100%;margin-top:8px" autocomplete="email"></label>
+      <label>Live model you need<br><select id="qf-m" style="width:100%;margin-top:8px"><option>wan3.0-video — text-to-video</option><option>wan3.0-video-prime — text-to-video</option><option>wan2.7-image-pro — text-to-image</option><option>Xing4.1-Preview — text</option></select></label>
+    </div>
+    <p style="margin-top:16px"><label>Does your order meet the enterprise minimum? *<br><select id="qf-q" style="width:100%;margin-top:8px"><option value="">Select one</option><option>Yes — at or above the enterprise minimum</option><option>Not yet — below the minimum</option><option>Unsure — volume below, please judge</option></select></label></p>
+    <p style="margin-top:16px"><label>Volume, use case, current route (optional)<br><textarea id="qf-u" rows="3" style="width:100%;margin-top:8px" placeholder="Calls or minutes a month, what you produce, how you reach the model today"></textarea></label></p>
+    <div class="actions" style="margin-top:20px"><button class="btn" id="qf-go" type="button">Send qualification</button><button class="quiet" id="qf-cp" type="button">Copy instead</button></div>
+    <p style="margin-top:14px;color:var(--faint);font-size:14px">Sends to sales@aaronalphax.com. Contract first, prepayment second, keys third.</p>
+    <p id="qf-msg" style="margin-top:10px"></p>
+  </div>
+</div></section>
+<script>
+(function(){var v=function(i){return document.getElementById(i).value.trim()};var text=function(){return 'Company: '+v('qf-c')+'\nCountry: '+v('qf-ct')+'\nEmail: '+v('qf-e')+'\nModel: '+v('qf-m')+'\nMeets enterprise minimum: '+v('qf-q')+'\nVolume, use case and current route: '+v('qf-u')};
+document.getElementById('qf-go').onclick=function(){if(!v('qf-c')||!v('qf-e')||!v('qf-q')){document.getElementById('qf-msg').textContent='Please add your company, work email, and whether your volume meets the minimum.';return;}location.href='mailto:sales@aaronalphax.com?subject='+encodeURIComponent('Enterprise qualification — '+v('qf-c'))+'&body='+encodeURIComponent(text());};
+document.getElementById('qf-cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(text()):Promise.reject()).then(function(){document.getElementById('qf-msg').textContent='Copied. Send it to sales@aaronalphax.com.'},function(){document.getElementById('qf-msg').textContent=text()})};})();
+</script>
 <section class="film" id="film"><div class="wrap reveal">
   <div class="frame">
     <video data-tea-film controls playsinline preload="metadata" aria-label="Nanhai Data Port - brand film with sound"></video>
