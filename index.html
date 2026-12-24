@@ -132,17 +132,16 @@ footer a{color:var(--muted);text-decoration:none}
 .ticker .track{display:flex;gap:56px;width:max-content;animation:tick 38s linear infinite;font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .ticker b{color:var(--warm);font-weight:400}
 @keyframes tick{to{transform:translateX(-50%)}}
-.langbtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
 
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port <span style="color:var(--warm)">南海数港</span></a>
+  <a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port</a>
   <div class="links">
     <a href="/models/">Models</a><a href="/proof/">Proof</a><a href="/pricing/">Pricing</a><a href="/developers/">Developers</a><a href="/about/">About</a><a href="/contract/">Contract</a>
-    <a href="/account/">Sign in / Register</a><button class="langbtn" id="langbtn" type="button">中文</button>
+    <a href="/account/">Sign in / Register</a>
   </div>
 </div></nav>
 
@@ -193,9 +192,9 @@ footer a{color:var(--muted);text-decoration:none}
   <path d="M0 900 L0 846 C 240 828, 420 852, 700 838 C 900 828, 1030 760, 1130 702 C 1220 760, 1330 800, 1440 812 L1440 900 Z" fill="#0a0f17"/>
 </svg>
 <div class="wrap">
-  <div class="label" data-zh="南海数港 · 全球 API 平台">Nanhai Data Port · Global API Platform</div>
-  <h1 data-zh="全球部署的 AI API 平台。一个 Key，接通世界。">A globally deployed AI API platform. <em>One key. Everywhere.</em></h1>
-  <p>One OpenAI-compatible key for Wan and Xing video, image and text models — contract, ledger, a team that answers on WhatsApp. 全球部署，合同与账本齐全，WhatsApp 直接对接。</p>
+  <div class="label">Nanhai Data Port · Global API Platform</div>
+  <h1>A globally deployed AI API platform. <em>One key. Everywhere.</em></h1>
+  <p>One OpenAI-compatible key for Wan and Xing video, image and text models — contract, ledger, a team that answers on WhatsApp.</p>
   <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise only · US$30,000 / month minimum · No lower tier</p>
   <p style="margin-top:12px;font-size:15.5px;max-width:54ch">The minimum is set by the upstream enterprise contract. Below it, we are not your port.</p>
   <div class="actions">
@@ -206,7 +205,7 @@ footer a{color:var(--muted);text-decoration:none}
 </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div class="track"><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment · 全球部署</span><span>Contract-first · 先合同后开通</span><span>Per-call ledger · 逐笔对账</span><span>WhatsApp support</span><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment · 全球部署</span><span>Contract-first · 先合同后开通</span><span>Per-call ledger · 逐笔对账</span><span>WhatsApp support</span></div></div>
+<div class="ticker" aria-hidden="true"><div class="track"><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment</span><span>Contract-first</span><span>Per-call ledger</span><span>WhatsApp support</span><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment</span><span>Contract-first</span><span>Per-call ledger</span><span>WhatsApp support</span></div></div>
 <section class="film" id="film"><div class="wrap reveal">
   <div class="frame">
     <video data-gateway-clip autoplay muted loop playsinline controls preload="metadata" aria-label="Real Wan 3.0 output generated through the Nanhai Data Port gateway"></video>
@@ -226,9 +225,6 @@ footer a{color:var(--muted);text-decoration:none}
     <div class="model"><span class="name">wan2.7-image-pro</span><span class="what">Text-to-image</span><span class="status live">● Live</span></div>
     <div class="model"><span class="name">Xing4.1-Preview</span><span class="what">Text, code and agent tasks</span><span class="status live">● Live</span></div>
   </div>
-  <div class="panel"><pre><span class="c"># base_url</span>   <span class="k">https://api.aaronalphax.com/v1</span>
-<span class="w">POST</span>  <span class="k">/v1/videos</span>              <span class="c">model: wan3.0-video</span>
-<span class="w">GET</span>   <span class="k">/v1/videos/{id}</span>         <span class="c">poll until completed</span></pre></div>
   <p style="margin-top:26px;color:var(--faint);font-size:14px">Image-to-video is not open. <a href="/models/">Catalogue</a> · <a href="/developers/">Developers</a></p>
 </div></section>
 
@@ -250,16 +246,16 @@ footer a{color:var(--muted);text-decoration:none}
 </div></section>
 
 <section id="trust"><div class="wrap">
-  <div class="label" data-zh="可验收的信任条款">Trust, as acceptance criteria</div>
-  <h2 data-zh="有人签字的通道。麻烦我们承担。">A channel with a signature. We carry the burden.</h2>
+  <div class="label">Trust, as acceptance criteria</div>
+  <h2>A channel with a signature. We carry the burden.</h2>
   <p class="lede">Built for mid-volume enterprise teams, Southeast Asia first. Every clause below is written into the contract and testable before you scale.</p>
   <div class="rows" style="margin-top:40px">
-    <div class="row"><h3>Named entity · 具名主体</h3><p>The contracting party is named in full on the signed agreement, with a named signer on our side. No anonymous reseller.</p></div>
-    <div class="row"><h3>DPA &amp; data flow · 数据流向前置披露</h3><p>Before activation you receive a data processing addendum and a written data-flow map: what is sent, where it is processed, what is retained, and for how long.</p></div>
-    <div class="row"><h3>Per-call ledger · 逐次对账</h3><p>Every call appears on your statement with model, job, charge and balance. Reconcile line by line, any month.</p></div>
-    <div class="row"><h3>Failed calls returned · 失败返还</h3><p>A failed generation is not charged. Credits for failed calls return to your balance automatically.</p></div>
-    <div class="row"><h3>No silent model swaps · 不偷换模型</h3><p>Routing and failover only across models you approved in writing. If your model is down, we tell you — we never quietly substitute another.</p></div>
-    <div class="row"><h3>Project memory · 项目记忆</h3><p>Your prompts, parameters and delivery history stay on your project record, so the next batch starts where the last one ended.</p></div>
+    <div class="row"><h3>Named entity</h3><p>The contracting party is named in full on the signed agreement, with a named signer on our side. No anonymous reseller.</p></div>
+    <div class="row"><h3>DPA &amp; data flow</h3><p>Before activation you receive a data processing addendum and a written data-flow map: what is sent, where it is processed, what is retained, and for how long.</p></div>
+    <div class="row"><h3>Per-call ledger</h3><p>Every call appears on your statement with model, job, charge and balance. Reconcile line by line, any month.</p></div>
+    <div class="row"><h3>Failed calls returned</h3><p>A failed generation is not charged. Credits for failed calls return to your balance automatically.</p></div>
+    <div class="row"><h3>No silent model swaps</h3><p>Routing and failover only across models you approved in writing. If your model is down, we tell you — we never quietly substitute another.</p></div>
+    <div class="row"><h3>Project memory</h3><p>Your prompts, parameters and delivery history stay on your project record, so the next batch starts where the last one ended.</p></div>
   </div>
 </div></section>
 
@@ -267,7 +263,7 @@ footer a{color:var(--muted);text-decoration:none}
   <div class="label">Pricing and contract</div>
   <div class="amount" style="margin-top:36px">US$30,000 <small>/ month, minimum</small></div>
   <p class="lede" style="margin-top:24px">One-year agreement, prepaid monthly. A pilot runs at the same minimum. Unit rates are confirmed in writing before activation, not published. Unused balance is reconciled and returned the following month.</p>
-  <h3 style="margin-top:40px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--faint)">PAYMENT — UNDER THE CONTRACT · 支付方式（合同项下）</h3><p style="color:var(--muted);margin-top:14px;max-width:62ch">CNY by WeChat Pay against an invoice. USD corporate wire after onboarding — beneficiary details only on the signed invoice. Capacity and service levels are only what the signed contract states.</p>
+  <h3 style="margin-top:40px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--faint)">PAYMENT — UNDER THE CONTRACT</h3><p style="color:var(--muted);margin-top:14px;max-width:62ch">CNY by WeChat Pay against an invoice <img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" width="72" height="72" loading="lazy" style="vertical-align:middle;border-radius:8px;margin:0 6px"> USD corporate wire after onboarding — beneficiary details only on the signed invoice. Capacity and service levels are only what the signed contract states.</p>
   <div class="actions">
     <a class="btn" href="/contract/">Generate the contract</a>
     <a class="quiet" href="/pricing/">Pricing, in full</a>
@@ -289,7 +285,7 @@ footer a{color:var(--muted);text-decoration:none}
   <div><div class="fbrand"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port</div>12000 Southwest 49th Avenue</div>
   <div><a href="https://wa.me/qr/EOVVVJ2RZQ24DB1" target="_blank" rel="noopener">WhatsApp · Nanhai Data Port</a><br><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a><br>
   <a href="/models/">Models</a> · <a href="/pricing/">Pricing</a> · <a href="/about/">About</a> · <a href="/demo/">Demo</a> · <a href="/status/">Status</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="/account/">Console</a><br><a href="https://x.com/NanhaiDataPort" target="_blank" rel="noopener me">X · @NanhaiDataPort</a> · <a href="/proof/">Proof</a> · <a href="/data/">Measured data</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
-  <div class="mono" style="font-size:12px">© 2026 Nanhai Data Port 南海数港 · Global API Platform</div>
+  <div class="mono" style="font-size:12px">© 2026 Nanhai Data Port · Global API Platform</div>
 </div></footer>
 
 
@@ -299,11 +295,6 @@ footer a{color:var(--muted);text-decoration:none}
 (function(){var v=document.querySelector('video[data-gateway-clip]');if(!v)return;
 function load(){var sc=document.createElement('script');sc.src='/demo/wan3-gateway.js?v=20261221-horn';document.body.appendChild(sc);}
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:'600px'});o.observe(v);}else load();})();
-</script>
-<script>
-(function(){var b=document.getElementById('langbtn');if(!b)return;var zh=false;
-b.onclick=function(){zh=!zh;b.textContent=zh?'EN':'中文';document.documentElement.lang=zh?'zh-CN':'en';
-document.querySelectorAll('[data-zh]').forEach(function(el){if(!el.dataset.en)el.dataset.en=el.innerHTML;el.innerHTML=zh?el.dataset.zh:el.dataset.en;});};})();
 </script>
 </body>
 </html>

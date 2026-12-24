@@ -77,7 +77,7 @@
     if (!out.regType) {
       if (/\bpassport\b/i.test(joined)) out.regType = 'Passport';
       else if (/(identity card|national id|identification card|id card|mykad|ic number)/i.test(joined)) out.regType = 'National ID (outside China)';
-      else if (/(certificate of incorporation|business registration|company registration|commercial registration|营业执照|注册证书|unique entity number|\bUEN\b|companies (house|registry|commission))/i.test(joined)) out.regType = 'Company registration number';
+      else if (/(certificate of incorporation|business registration|company registration|commercial registration|\u8425\u4e1a\u6267\u7167|\u6ce8\u518c\u8bc1\u4e66|unique entity number|\bUEN\b|companies (house|registry|commission))/i.test(joined)) out.regType = 'Company registration number';
     }
 
     // --- Labelled values: "Label: value" or label line followed by value ---
@@ -101,7 +101,7 @@
       if (reg && /\d/.test(reg)) out.regNo = reg.replace(/\s+/g, ' ').trim();
     }
     if (!out.regNo) {
-      m = joined.match(/统一社会信用代码[^0-9A-Z]*([0-9A-Z]{18})/) || joined.match(/\b([0-9]{2}[0-9A-Z]{16})\b/);
+      m = joined.match(/\u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801[^0-9A-Z]*([0-9A-Z]{18})/) || joined.match(/\b([0-9]{2}[0-9A-Z]{16})\b/);
       if (m) { out.regNo = m[1]; if (!out.regType) out.regType = 'Company registration number'; }
     }
     if (!out.regNo) {
@@ -111,9 +111,9 @@
 
     // Company name
     var comp = labelled(/(?:company|business|entity|organisation|organization|registered)\s*name\s*[:：]\s*(.+)/i)
-      || labelled(/^(?:名称|名\s*称|公司名称)\s*[:：]?\s*(.+)/);
+      || labelled(/^(?:\u540d\u79f0|\u540d\s*\u79f0|\u516c\u53f8\u540d\u79f0)\s*[:：]?\s*(.+)/);
     if (!comp) {
-      var suffix = /(Co\.,?\s*Ltd\.?|Company Limited|Limited|Ltd\.?|Pte\.?\s*Ltd\.?|Sdn\.?\s*Bhd\.?|Inc\.?|LLC|L\.L\.C\.|Corp(?:oration)?\.?|GmbH|S\.A\.|B\.V\.|Pty\.?\s*Ltd\.?|Joint Stock Company|Public Company|有限公司|股份有限公司)\b/i;
+      var suffix = /(Co\.,?\s*Ltd\.?|Company Limited|Limited|Ltd\.?|Pte\.?\s*Ltd\.?|Sdn\.?\s*Bhd\.?|Inc\.?|LLC|L\.L\.C\.|Corp(?:oration)?\.?|GmbH|S\.A\.|B\.V\.|Pty\.?\s*Ltd\.?|Joint Stock Company|Public Company|\u6709\u9650\u516c\u53f8|\u80a1\u4efd\u6709\u9650\u516c\u53f8)\b/i;
       for (var i = 0; i < lines.length; i++) {
         var l = clean(lines[i]);
         if (suffix.test(l) && l.length >= 6 && l.length <= 90 &&
@@ -125,7 +125,7 @@
     // Person / authorised representative
     if (!out.signatory) {
       var person = labelled(/(?:authori[sz]ed (?:representative|signatory)|director|legal representative|contact(?: person)?|representative|proprietor|owner)\s*[:：]\s*(.+)/i)
-        || labelled(/^(?:法定代表人|负责人|联系人)\s*[:：]?\s*(.+)/)
+        || labelled(/^(?:\u6cd5\u5b9a\u4ee3\u8868\u4eba|\u8d1f\u8d23\u4eba|\u8054\u7cfb\u4eba)\s*[:：]?\s*(.+)/)
         || labelled(/(?:^|\b)(?:full )?name\s*[:：]\s*([A-Za-z][A-Za-z .'\-]{2,50})/i);
       if (person && !/@|\d{4}/.test(person)) out.signatory = clean(person);
     }
@@ -157,7 +157,7 @@
 
     // Address
     var addr = labelled(/(?:registered |business |office )?address\s*[:：]\s*(.+)/i)
-      || labelled(/^(?:住所|地址|注册地址)\s*[:：]?\s*(.+)/);
+      || labelled(/^(?:\u4f4f\u6240|\u5730\u5740|\u6ce8\u518c\u5730\u5740)\s*[:：]?\s*(.+)/);
     if (!addr) {
       for (var a = 0; a < lines.length; a++) {
         var al = clean(lines[a]);
