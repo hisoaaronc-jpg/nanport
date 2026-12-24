@@ -2,14 +2,14 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Private Nanhai Data Port account area."><meta name="robots" content="noindex, nofollow">
-<title>Statement · Nanhai Data Port</title><meta property="og:image" content="https://aaronalphax.com/media/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aaronalphax.com/media/og-default.png">
+<meta name="robots" content="noindex, nofollow">
+<title>Statement · Nanhai Data Port</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css?v=20261222-0034">
+<link rel="stylesheet" href="/style.css?v=20261221-1555">
 <style>
 @media print{.top,.noprint,footer{display:none!important}body{background:#fff;color:#111}.stat,.card{background:#fff;border-color:#ccc}.sub,.stat span,th{color:#555}td,th{border-color:#ddd}}
 </style>
-<script src="/theme.js?v=4"></script><link rel="stylesheet" href="/theme.css?v=4"></head>
+</head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none"><span><span data-i="brand">Nanhai Data Port</span><small data-i="stmt_sub">Statement</small></span></a>
@@ -57,7 +57,7 @@
 <section style="border:0;padding-top:30px">
 <h2 data-i="payments">Top-ups and refunds</h2>
 <table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table>
-<p class="sub" style="margin-top:14px" data-i="usd_note">USD settlement: our USD corporate account is active. <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p>
+<p class="sub" style="margin-top:14px" data-i="usd_note">USD settlement: our USD corporate account is currently completing onboarding and compliance review. USD settlement by corporate wire transfer will be available upon activation, with verified beneficiary details provided only on the signed invoice. For a formal monthly statement, email <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> with your registered email.</p>
 </section>
 </div>
 </main>
@@ -73,8 +73,8 @@ window.I18N={
  "contract": "Contract",
  "support": "Support",
  "support_title": "Technical support",
- "support_scan": "WeChat: scan to add us",
- "no_wechat": "No WeChat: ",
+ "support_scan": "WhatsApp: scan or tap to chat",
+ "no_wechat": "Email: ",
  "close": "Close",
  "home": "Back to home",
  "_title": "Statement · Nanhai Data Port",
@@ -105,7 +105,7 @@ window.I18N={
  "th_charge": "Charge",
  "recent_calls": "Call details",
  "payments": "Top-ups and refunds",
- "usd_note": "USD settlement: our USD corporate account is active. Beneficiary details are shown inside your account after sign-in and fixed in the signed contract; remit only against a signed contract and invoice, and beneficiary details never change by chat. For a formal monthly statement, email <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a> with your registered email.",
+ "usd_note": "USD settlement: our USD corporate account is currently completing onboarding and compliance review. USD settlement by corporate wire transfer will be available upon activation, with verified beneficiary details provided only on the signed invoice. For a formal monthly statement, email <a href=\"mailto:hisoaaronc@gmail.com\">hisoaaronc@gmail.com</a> with your registered email.",
  "support_refunds": "Support and refunds: ",
  "error": "Error ",
  "refunded": "Refunded",
@@ -126,7 +126,7 @@ async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"
 $("go").onclick=async()=>{const m=$("authMsg");m.className="msg";$("go").disabled=true;
 try{const d=await call("/api/user/login",{method:"POST",body:JSON.stringify({email:$("email").value.trim(),password:$("pw").value})});tok=d.token;localStorage.setItem("np_tok",tok);show()}catch(e){m.className="msg bad";m.textContent=safeErr(e)}finally{$("go").disabled=false}};
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
-function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="flex";$("logout").style.display="none";$("who").textContent=""}
+function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
 // Charge is shown only when the API actually returns it; never estimated or invented
 function chargeCents(l){for(const k of ["cost_cents","charge_cents","amount_cents","billed_cents"])if(Number.isFinite(l[k]))return l[k];return null}
@@ -151,6 +151,6 @@ const lines=[["type","time","model","status","amount_usd"].join(",")];
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv"}));a.download="nanhai-statement.csv";a.click();URL.revokeObjectURL(a.href)};
 async function show(){$("authBox").style.display="none";$("dash").style.display="block";$("logout").style.display="inline-flex";try{lastData=await call("/api/user/me");render()}catch(e){}}
 document.addEventListener("langchange",render);
-if(tok)show();else $("authBox").style.display="flex";
+if(tok)show();else $("authBox").style.display="block";
 </script>
 </body></html>

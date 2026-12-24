@@ -2,11 +2,11 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Private Nanhai Data Port account area."><meta name="robots" content="noindex, nofollow">
-<title>My account · Nanhai Data Port</title><meta property="og:image" content="https://aaronalphax.com/media/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aaronalphax.com/media/og-default.png">
+<meta name="robots" content="noindex, nofollow">
+<title>My account · Nanhai Data Port</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css?v=20261222-0034">
-<script src="/theme.js?v=4"></script><link rel="stylesheet" href="/theme.css?v=4"><link rel="stylesheet" href="../package.css?v=20261222-pkg"></head>
+<link rel="stylesheet" href="/style.css?v=20261221-1555">
+</head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none"><span><span data-i="brand">Nanhai Data Port</span><small data-i="account_sub">Account</small></span></a>
@@ -19,13 +19,13 @@
 
 <main class="wrap">
 <div id="authBox" class="auth" style="display:none">
-<h2>Welcome back.<br><span style="color:var(--gold)">The port is open.</span></h2><p class="sub" style="margin:0 0 26px">Chinese AI tokens. Contracted. Metered.</p><div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register">Register</button></div>
+<div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register">Register</button></div>
 <label><span data-i="email">Email</span><input id="email" type="email" autocomplete="email" inputmode="email"></label>
 <label><span data-i="password">Password</span><input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters" data-i-ph="pw_ph"></label>
 <div id="pw2wrap" style="display:none"><label><span data-i="password2">Confirm password</span><input id="pw2" type="password" autocomplete="new-password"></label></div>
 <button class="btn" id="go" style="width:100%;margin-top:18px">Sign in</button>
 <div class="msg" id="authMsg"></div>
-<p class="sub" style="margin-top:12px;font-size:13.5px">Email only. No Chinese ID, real-name account or phone number required. Details once, in the <a href="/contract/">contract</a>.</p>
+<p class="sub" style="margin-top:12px;font-size:13.5px">Email only. No Chinese ID card, Chinese real-name account or Chinese phone number is needed to register, wherever your company is. Company and document details are given once, in the <a href="/contract/">contract</a>.</p>
 </div>
 
 <div id="dash" style="display:none;padding:28px 0 60px">
@@ -38,14 +38,14 @@
 </div>
 <p class="sub" id="topupNote" style="margin-top:14px"></p>
 <p class="row" style="margin-top:12px"><a class="btn ghost sm" href="/statement/" data-i="statement_link">Statement</a><a class="btn ghost sm" href="/usage/">Usage &amp; archive</a></p>
-<div class="card" style="margin-top:18px"><h3>Contract</h3><p style="margin-top:12px"><a class="btn gold sm" href="/contract/">Generate contract online</a></p></div>
-<div class="card" style="margin-top:18px"><h3>Pay</h3>
-<p><strong>USD — wire transfer.</strong> Against a signed contract and invoice only.</p>
-<p style="margin-top:10px;line-height:2">Beneficiary: GUANG ZHOU XIN QIAO KE JI FA ZHAN YOU XIAN GONG SI<br>Account: 8483166502 (Checking)<br>Bank: Community Federal Savings Bank, 5 Penn Plaza, 14th Floor, New York, NY 10001, USA<br>ACH routing: 026073150 · Fedwire routing: 026073008<br>SWIFT/BIC: CMFGUS33</p>
-<p style="margin-top:18px"><strong>CNY — WeChat Pay.</strong> Put your registered email in the payment note.</p>
-<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" style="width:220px;max-width:100%;border-radius:12px;margin-top:12px;display:block">
+<div class="card" style="margin-top:18px"><h3 data-i="contract_h">Enterprise contract</h3><p data-i="contract_sub">Enter your company details and any special terms to generate the agreement online, sign by hand and send it back for confirmation.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">Generate contract online</a></p></div>
+<section style="border:0;padding-top:24px" id="topup">
+<h2 data-i="topup">Top up</h2>
+<p class="sub" data-i="topup_sub">Pay by WeChat QR code and put your <b>registered email</b> in the payment note. We credit your balance after receipt, usually within one working hour. For USD or other payment methods, email <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>.</p>
+<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" data-i-alt="qr_alt" style="width:240px;max-width:100%;border-radius:12px;margin-top:14px;display:block">
 <div class="msg" id="payMsg"></div>
-<table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table></div>
+<table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table>
+</section>
 
 <section style="border:0;padding-top:30px">
 <div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey" data-i="new_key">Generate new key</button></div>
@@ -73,7 +73,9 @@ curl https://api.aaronalphax.com/v1/videos/JOB_ID -H "Authorization: Bearer YOUR
 </section>
 </div>
 </main>
-<footer><div class="wrap"><a href="/privacy/" data-i="privacy">Privacy Policy</a> · <a href="/terms/" data-i="terms">Terms of Service</a> · <a href="/contract/" data-i="contract">Contract</a></div></footer>
+<footer><div class="wrap"><span data-i="support_refunds">Support and refunds: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a> · <a href="/privacy/" data-i="privacy">Privacy Policy</a> · <a href="/terms/" data-i="terms">Terms of Service</a> · <a href="/contract/" data-i="contract">Contract</a></div></footer>
+
+<div id="hk-human"><button onclick="document.getElementById('hk-hm').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:99;padding:12px 18px;border-radius:999px;border:0;background:#e8b36a;color:#111;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)" data-i="support">Support</button><div id="hk-hm" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center"><div style="background:#fff;color:#111;border-radius:16px;padding:22px;max-width:300px;text-align:center"><b data-i="support_title">Technical support</b><p style="font-size:13px;margin:8px 0" data-i="support_scan">WhatsApp: scan or tap to chat</p><img src="/whatsapp-qr.svg" alt="WhatsApp" style="width:220px;height:220px"><p style="font-size:12px;margin-top:8px"><span data-i="no_wechat">Email: </span><a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a></p><button onclick="document.getElementById('hk-hm').style.display='none'" style="margin-top:6px;border:0;background:none;color:#666" data-i="close">Close</button></div></div></div>
 
 <script>
 window.I18N={
@@ -83,6 +85,10 @@ window.I18N={
  "privacy": "Privacy Policy",
  "terms": "Terms of Service",
  "contract": "Contract",
+ "support": "Support",
+ "support_title": "Technical support",
+ "support_scan": "WhatsApp: scan or tap to chat",
+ "no_wechat": "Email: ",
  "close": "Close",
  "home": "Back to home",
  "statement_link": "Statement",
@@ -119,6 +125,7 @@ window.I18N={
  "base_url": "Base URL: <code>https://api.aaronalphax.com/v1</code>, OpenAI-compatible.",
  "available_models": "Available models",
  "recent_calls": "Recent calls",
+ "support_refunds": "Support and refunds: ",
  "pw_mismatch": "The two passwords do not match",
  "error": "Error ",
  "refunded": "Refunded",
@@ -146,7 +153,7 @@ async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"
 $("go").onclick=async()=>{const m=$("authMsg");m.className="msg";const email=$("email").value.trim(),pw=$("pw").value;if(mode==="reg"&&pw!==$("pw2").value){m.className="msg bad";m.textContent=t("pw_mismatch");return}
 $("go").disabled=true;try{const d=await call(mode==="reg"?"/api/user/register":"/api/user/login",{method:"POST",body:JSON.stringify({email,password:pw})});tok=d.token;localStorage.setItem("np_tok",tok);show()}catch(e){m.className="msg bad";m.textContent=safeErr(e)}finally{$("go").disabled=false}};
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"&&mode==="login")$("go").click()});
-function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="flex";$("logout").style.display="none";$("who").textContent=""}
+function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
 function renderDash(){const d=lastData;if(!d)return;const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
 $("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString("en-US")}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${t(x.status==="refund"?"refunded":"received")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`;$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
@@ -154,7 +161,7 @@ $("topupNote").textContent=(u.balance_calls>0||u.balance_cents>0)?"":t("zero_bal
 $("keys").innerHTML=d.keys.length?d.keys.map(k=>`<tr><td>${E(k.name)}</td><td style="font-family:monospace;font-size:12.5px">${E(k.key)}</td><td>${k.used_calls}</td><td><button class="btn ghost sm" data-del="${E(k.id)}">${t("delete")}</button></td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--mut)">${t("no_keys")}</td></tr>`;
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirm_delete")))return;await call("/api/user/keys/"+b.dataset.del,{method:"DELETE"});load()});
 $("logs").innerHTML=d.logs.length?d.logs.map(l=>`<tr><td>${new Date(l.at).toLocaleString("en-US")}</td><td>${E(l.model||l.path)}</td><td>${l.status}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_logs")}</td></tr>`}
-async function load(){lastData=await call("/api/user/me");renderDash()}window.npRefresh=load;
+async function load(){lastData=await call("/api/user/me");renderDash()}
 $("newKey").onclick=async()=>{const name=prompt(t("key_name_prompt"),"default");if(name===null)return;try{const d=await call("/api/user/keys",{method:"POST",body:JSON.stringify({name})});$("newKeyVal").textContent=d.key;$("newKeyBox").style.display="block";load()}catch(e){alert(safeErr(e))}};
 $("copyKey").onclick=()=>{navigator.clipboard.writeText($("newKeyVal").textContent).then(()=>{$("copyKey").textContent=t("copied")})};
 if(new URLSearchParams(location.search).get("paid"))setTimeout(()=>{const m=$("payMsg");m.className="msg good";m.textContent=t("paid_ok")},300);
@@ -164,6 +171,6 @@ function renderModels(){$("models").innerHTML=modelList.map(m=>`<tr><td>${E(m.id
 window.npLoadModels(list=>{modelList=list;renderModels()});
 document.addEventListener("langchange",()=>{setMode(mode);renderModels();renderDash()});
 if(location.hash==="#register")setMode("reg");else setMode("login");
-if(tok)show();else $("authBox").style.display="flex";
+if(tok)show();else $("authBox").style.display="block";
 </script>
-<script src="../package.js?v=20261222-pkg" defer></script></body></html>
+</body></html>
