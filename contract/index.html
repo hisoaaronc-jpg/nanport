@@ -60,6 +60,31 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div class="kick">Contract · Signing</div>
 <h1 style="font-size:30px">Token Service Contract</h1>
 <p class="hint" style="margin:10px 0 18px">No restriction on country or nationality, within applicable law — generate, sign and email the PDF to <a href="mailto:hisoaaronc@gmail.com">hisoaaronc@gmail.com</a>; entries stay in your browser, and bank details are not requested here.</p>
+<section class="panel" id="contract-modules" aria-label="Contract modules">
+<h2>One contract, six modules</h2>
+<p class="hint" style="margin:8px 0 14px">Structured the way enterprise agreements are structured: a master agreement, an order statement, and appendices signed together as one contract. The data-flow disclosure is Appendix 3 inside this Contract &mdash; a signed sub-module, not a separate document scattered outside it.</p>
+<ol style="margin:0;padding-left:20px;line-height:1.9">
+<li><a href="#module-master"><strong>Master Agreement</strong></a> &mdash; Clauses 1&ndash;13: services, fees, confidentiality, compliance, liability, governing law.</li>
+<li><a href="#module-order"><strong>Order &amp; Usage</strong></a> &mdash; Appendix 1 Business Statement and Appendix 2 Pricing. Minimum commitment US$30,000 per month; unit rates confirmed in writing, not published here.</li>
+<li><a href="#disclosure"><strong>DPA &amp; Data-Flow Pre-Signature Disclosure</strong></a> &mdash; Appendix 3, disclosed and signed with this Contract, before prepayment and before any key is issued. Full text: <a href="/dpa/">Data Processing Addendum</a>.</li>
+<li><a href="#disclosure"><strong>Invoice &amp; Per-Call Ledger</strong></a> &mdash; Appendix 3 &sect;4; every metered call on your <a href="/statement/">statement</a>, monthly invoice issued against it.</li>
+<li><a href="#disclosure"><strong>Failed Calls &amp; No Model Swaps</strong></a> &mdash; Appendix 3 &sect;5&ndash;6: failed generations are not charged; no silent model substitution.</li>
+<li><a href="#disclosure"><strong>20-Hour Coverage</strong></a> &mdash; Appendix 3 &sect;7: fixed 20-hour coverage every day, a person takes over overnight incidents. Not a 24/7 service-level promise.</li>
+</ol>
+<p class="hint" style="margin-top:14px"><strong>How signing works:</strong> fill the key details below &rarr; Generate agreement &rarr; read all six modules &rarr; sign &rarr; Print / Save PDF &rarr; email the PDF to Party A. Your draft is saved only in your browser on this device; entries are not stored on a server, and the signature pad is not a CA e-signature. Server archiving and CA e-signature are not connected.</p>
+</section>
+<section class="panel" id="payment" aria-label="Payment">
+<h2>Payment &mdash; one place</h2>
+<p class="hint" style="margin:8px 0 14px">Pay only against a signed contract and an invoice. All payment routes live here, in one zone.</p>
+<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start">
+<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" width="220" height="220" loading="lazy" style="border-radius:12px;max-width:100%">
+<div style="flex:1;min-width:240px;line-height:1.9">
+<p><strong>CNY &mdash; WeChat Pay.</strong> Scan the code. Write your registered email and invoice number in the payment note.</p>
+<p><strong>USD &mdash; corporate wire.</strong> Bank details are given only on the signed invoice, after written confirmation. No account number is published on this site.</p>
+<p><strong>Invoice &amp; ledger.</strong> Each API request is listed on your <a href="/statement/">statement</a>. The monthly invoice matches that statement, line by line.</p>
+<p><a href="#contract-modules">Contract modules</a> &middot; <a href="#disclosure">Appendix 3 disclosure</a> &middot; <a href="/dpa/">DPA</a> &middot; <a href="/statement/">Statement</a></p>
+</div></div>
+</section>
 <section class="lic" aria-label="Party A registration">
 <div class="t"><h2>Party A registration</h2>
 
@@ -125,13 +150,14 @@ textarea{min-height:110px;resize:vertical;line-height:1.6}
 <div class="row">
 <button class="btn gold" id="printBtn" type="button">Print / Save PDF</button>
 <button class="btn" id="mailBtn" type="button">Submit by email (attach the PDF)</button>
+<button class="btn ghost" id="copyBtn" type="button">Copy full text</button>
 <button class="btn ghost" id="clearSig" type="button">Clear signature</button>
 </div>
 <p class="msg" id="msg"></p>
 </div>
 </div>
 <article class="paper" id="paper" lang="en" translate="no" style="display:none">
-<div><h2 class="ctitle">Token Service Contract</h2><p class="csub">Nanhai Data Port Token Exchange</p>
+<div><h2 class="ctitle" id="module-master">Token Service Contract</h2><p class="csub">Nanhai Data Port Token Exchange</p>
 <p>Contract No.: <span class="fill" data-fill="contractNo" data-ph="____________">____________</span><br>Date: <span class="fill" data-fill="signDate" data-ph="____________">____________</span></p>
 <p><b>Party A:</b> <span class="fill" translate="no" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span><br>Platform: Nanhai Data Port Token Exchange<br>Email: hisoaaronc@gmail.com</p>
 <p><b>Party B (Client):</b> <span class="fill" data-fill="partyB" data-ph="____________">____________</span><br>Country: <span class="fill" data-fill="countryB" data-ph="____________">____________</span><br>Document type: <span class="fill" data-fill="regType" data-ph="____________">____________</span><br>Document / registration number: <span class="fill" data-fill="regNo" data-ph="____________">____________</span><br>Address: <span class="fill" data-fill="addressB" data-ph="____________">____________</span><br>Email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span></p><p>Party A provides Party B with large-model token and API call services through the Nanhai Data Port Token Exchange platform. Following friendly consultation, and in accordance with the applicable laws and regulations of the People&#x27;s Republic of China, the parties enter into this Contract on the principles of mutual benefit, equality and free will. This Contract covers token/API services only, and does not include cloud consulting, cloud migration, managed cloud operations or any other service.</p>
@@ -193,7 +219,7 @@ Title: <span class="fill" data-fill="title" data-ph="____________">____________<
 Date: <span class="fill" data-fill="signDate" data-ph="____________">____________</span></p>
 </div>
 </div>
-<div><h3>Appendix 1: Business Statement</h3><table class="ct">
+<div><h3 id="module-order">Appendix 1: Business Statement</h3><table class="ct">
 <tr><th>Party A</th><td><span class="fill" translate="no" data-fill="partyA" data-ph="Guangzhou Xinqiao Technology Development Company Limited">Guangzhou Xinqiao Technology Development Company Limited</span></td></tr><tr><th>Party B</th><td><span class="fill" data-fill="partyB" data-ph="____________">____________</span></td></tr>
 <tr><th>Term</th><td>From <span class="fill" data-fill="termStart" data-ph="____________">____________</span> to <span class="fill" data-fill="termEnd" data-ph="____________">____________</span>. Unless either party gives written notice of termination at least 15 days before expiry, the term automatically extends by one year.</td></tr>
 <tr><th>Resource account</th><td><span class="fill" data-fill="account" data-ph="____________">____________</span>; Party B email: <span class="fill" data-fill="emailB" data-ph="____________">____________</span>; Party A email: hisoaaronc@gmail.com</td></tr>
@@ -270,6 +296,7 @@ if(!$("#agree").checked)miss.push("the agreement checkbox");
 if(miss.length){m.className="msg bad";m.textContent="Still needed: "+miss.join(", ");return false}
 m.className="msg";m.textContent="";return true;
 }
+$("#copyBtn").addEventListener("click",function(){var t=$("#paper").innerText||"";function done(){$("#msg").className="msg good";$("#msg").textContent="Full contract text copied."}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){$("#msg").className="msg bad";$("#msg").textContent="Copy was blocked by the browser. Use Print / Save PDF instead."})}else{$("#msg").className="msg bad";$("#msg").textContent="Copy is not available in this browser. Use Print / Save PDF instead."}});
 $("#printBtn").addEventListener("click",function(){if(check())window.print()});
 $("#mailBtn").addEventListener("click",function(){
 if(!check())return;
