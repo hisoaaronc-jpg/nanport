@@ -133,6 +133,23 @@ footer a{color:var(--muted);text-decoration:none}
 .ticker b{color:var(--warm);font-weight:400}
 @keyframes tick{to{transform:translateX(-50%)}}
 
+/* port-glow: harbour night light — crane red, lamp gold, route blue */
+:root{--glow-red:#ff3b30;--glow-gold:#ffb340;--glow-blue:#2ea6ff}
+body{background:radial-gradient(900px 540px at 88% -4%,rgba(255,59,48,.15),transparent 62%),radial-gradient(1000px 620px at 6% 0%,rgba(46,166,255,.13),transparent 62%),radial-gradient(820px 520px at 50% -6%,rgba(255,179,64,.11),transparent 62%),var(--sea)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(560px 380px at 79% 66%,rgba(255,179,64,.20),transparent 65%),radial-gradient(480px 340px at 92% 30%,rgba(255,59,48,.16),transparent 65%),radial-gradient(640px 420px at 12% 78%,rgba(46,166,255,.15),transparent 65%)}
+.hero h1 em{background:linear-gradient(92deg,#ff5a3c,#ffb340 46%,#2ea6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .label::after{content:"";display:block;width:76px;height:2px;margin-top:16px;border-radius:2px;background:linear-gradient(90deg,var(--glow-red),var(--glow-gold),var(--glow-blue));box-shadow:0 0 14px rgba(255,179,64,.65)}
+.route{filter:drop-shadow(0 0 6px rgba(46,166,255,.85))}
+.brand img,footer .fbrand img{filter:drop-shadow(0 0 10px rgba(255,179,64,.45))}
+.btn{box-shadow:0 0 26px rgba(255,179,64,.32)}
+.btn:hover{box-shadow:0 0 34px rgba(255,90,60,.45),0 0 18px rgba(46,166,255,.30)}
+.frame{border-color:rgba(255,179,64,.34);box-shadow:0 0 0 1px rgba(255,179,64,.14),0 0 64px rgba(255,90,60,.17),0 0 130px rgba(46,166,255,.15)}
+h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-radius:2px;background:linear-gradient(90deg,var(--glow-red),var(--glow-gold),var(--glow-blue));box-shadow:0 0 12px rgba(255,179,64,.55)}
+.panel{border-color:rgba(46,166,255,.24);box-shadow:0 0 54px rgba(46,166,255,.10),0 0 90px rgba(255,59,48,.07)}
+.amount{background:linear-gradient(92deg,#ffb340,#ff5a3c 58%,#2ea6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.amount small{-webkit-text-fill-color:var(--muted)}
+.ticker{box-shadow:inset 0 1px 0 rgba(255,179,64,.28),inset 0 -1px 0 rgba(46,166,255,.28)}
+.model .name{text-shadow:0 0 14px rgba(46,166,255,.35)}
 </style>
 </head>
 <body>
