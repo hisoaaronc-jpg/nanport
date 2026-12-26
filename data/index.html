@@ -30,5 +30,5 @@ document.getElementById("run").onclick=async()=>{const o=document.getElementById
 let h="<table><tr><th>Endpoint</th><th>Your 5 samples (ms)</th><th>Median</th></tr>";
 for(const [n,u] of [["GET /","https://api.aaronalphax.com/"],["GET /v1/models","https://api.aaronalphax.com/v1/models"]]){const t=await meas(u);const v=t.filter(x=>x!==null).sort((a,b)=>a-b);h+="<tr><td><code>"+n+"</code></td><td>"+t.map(x=>x===null?"failed":x).join(", ")+"</td><td>"+(v.length?v[Math.floor(v.length/2)]+" ms":"unreachable")+"</td></tr>"}
 o.innerHTML=h+"</table><p>Measured in your browser just now. First request usually carries the connection; that is why all five are shown.</p>"};
-</script><script src="/support-widget.js?v=20261226b" defer></script>
+</script><script src="/support-widget.js?v=20261226c" defer></script>
 </body></html>

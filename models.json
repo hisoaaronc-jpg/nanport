@@ -1,14 +1,15 @@
 {
   "provider": "Nanhai Data Port",
   "base_url": "https://api.aaronalphax.com/v1",
-  "last_catalogue_reviewed": "2026-12-23",
-  "catalogue_notice": "Model IDs, endpoints, parameters and example capabilities below are catalogue descriptions, not proof of availability, authorization, charging or supported features. Confirm in writing and test each selected route before activation.",
-  "terms": "Tiered pricing and Paid Pilot scope confirmed in a written Order Form. Contract first, invoice-matched prepayment second, provisioning third.",
-  "version_pinning": "No silent substitution is intended; exact model-ID pinning, version-change notice, and ledger logging are governed by the executed Order Form and route testing.",
+  "last_catalogue_reviewed": "2026-12-26",
+  "catalogue_notice": "Clients may ask about any specific model below. Model availability, route, pricing, and authorization are confirmed in writing and tested before activation.",
+  "terms": "Tiered pricing and Paid Pilot scope confirmed in a written Order Form. Overseas contracting/receiving entity preference, settlement currency, and invoicing availability are confirmed in writing before signature or payment.",
+  "version_pinning": "Exact model-ID pinning, version-change notice, and ledger logging are governed by the executed Order Form and onboarding verification.",
+  "upstream_technical_meetings": "We can coordinate a technical meeting with upstream engineering teams when required during technical scoping or onboarding; this does not imply reseller authorization or guaranteed access.",
   "support": {
     "email": "sales@aaronalphax.com",
     "timezone": "UTC+8",
-    "whatsapp_inquiry_channel": "Available via website Support button (prefilled B2B qualification template; inquiry channel only, not 24/7 live staffing and no guaranteed response time).",
+    "whatsapp_inquiry_channel": "Direct WhatsApp link via the website Support button (https://wa.me/8619510655537). Inquiry channel only; live availability is not monitored and no response time or automated reply is guaranteed.",
     "note": "Support hours and any SLA exist only in a signed annex."
   },
   "live": [],
@@ -16,11 +17,11 @@
     {
       "id": "wan3.0-video",
       "modality": "text-to-video",
-      "status": "catalogue_listed_pending_verification",
+      "status": "confirm_in_writing_and_test",
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
-      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
+      "metering": "Confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "durations_seconds": [
           4,
@@ -42,11 +43,11 @@
       "id": "wan3.0-video-prime",
       "modality": "text-to-video",
       "tier": "prime",
-      "status": "catalogue_listed_pending_verification",
+      "status": "confirm_in_writing_and_test",
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
-      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
+      "metering": "Confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "durations_seconds": [
           4,
@@ -67,11 +68,11 @@
     {
       "id": "wan2.7-image-pro",
       "modality": "text-to-image",
-      "status": "catalogue_listed_pending_verification",
+      "status": "confirm_in_writing_and_test",
       "endpoint": "POST /v1/images",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/images/{id}",
-      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
+      "metering": "Confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "output_sizes": [
           "1K",
@@ -86,11 +87,11 @@
     {
       "id": "Xing4.1-Preview",
       "modality": "text",
-      "status": "catalogue_listed_pending_verification",
+      "status": "confirm_in_writing_and_test",
       "endpoint": "POST /v1/chat/completions",
       "completion": "synchronous",
       "streaming": false,
-      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
+      "metering": "Confirmed in the signed Order Form and verified during onboarding",
       "docs_url": "https://aaronalphax.com/models/Xing4.1-Preview/",
       "catalogue_listed_date": "2026-12-23"
     }
@@ -98,19 +99,19 @@
   "onboarding": [
     {
       "id": "wan2.7-image",
-      "status": "onboarding_not_callable_not_charged"
+      "status": "confirm_in_writing_and_test"
     },
     {
       "id": "Xing-Video2.0",
-      "status": "onboarding_not_callable_not_charged"
+      "status": "confirm_in_writing_and_test"
     },
     {
       "id": "TeleChat3-438B-A24B",
-      "status": "onboarding_not_callable_not_charged"
+      "status": "confirm_in_writing_and_test"
     },
     {
       "id": "Xing-VL2.0",
-      "status": "onboarding_not_callable_not_charged"
+      "status": "confirm_in_writing_and_test"
     }
   ],
   "on_request": [
@@ -119,70 +120,68 @@
       "provider": "DeepSeek",
       "official_family": "DeepSeek API family (e.g. deepseek-flash, deepseek-v4-pro)",
       "modality": "text-and-reasoning",
-      "status": "on_request_not_sold"
+      "status": "confirm_in_writing_and_test"
     },
     {
       "id": "qwen",
       "provider": "Alibaba Cloud (Model Studio)",
       "official_family": "Qwen model family",
       "modality": "text-and-multimodal",
-      "status": "on_request_not_sold"
+      "status": "confirm_in_writing_and_test"
     },
     {
       "id": "image-to-video",
-      "status": "not_open_not_sold_register_interest_only"
+      "status": "confirm_in_writing_and_test"
     }
   ],
-  "evaluation_not_connected": [
+  "inquiry_providers": [
     {
       "provider": "ByteDance Seed",
       "official_family": "Seedance (Video), Seedream (Image)",
       "modality": "video-and-image",
-      "status": "not_connected_under_evaluation",
-      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+      "status": "confirm_in_writing_and_test",
+      "note": "Clients may ask about specific models; availability, route, pricing, and authorization are confirmed in writing and tested before activation."
     },
     {
       "provider": "Kuaishou",
       "official_family": "Kling AI",
       "modality": "video-and-image",
-      "status": "not_connected_under_evaluation",
-      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+      "status": "confirm_in_writing_and_test",
+      "note": "Clients may ask about specific models; availability, route, pricing, and authorization are confirmed in writing and tested before activation."
     },
     {
       "provider": "MiniMax",
       "official_family": "Hailuo / MiniMax Video & Image",
       "modality": "video-and-image",
-      "status": "not_connected_under_evaluation",
-      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+      "status": "confirm_in_writing_and_test",
+      "note": "Clients may ask about specific models; availability, route, pricing, and authorization are confirmed in writing and tested before activation."
     },
     {
       "provider": "ShengShu Technology",
       "official_family": "Vidu",
       "modality": "video-and-image",
-      "status": "not_connected_under_evaluation",
-      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+      "status": "confirm_in_writing_and_test",
+      "note": "Clients may ask about specific models; availability, route, pricing, and authorization are confirmed in writing and tested before activation."
     },
     {
       "provider": "Tencent",
       "official_family": "Hunyuan Video & Image",
       "modality": "video-and-image",
-      "status": "not_connected_under_evaluation",
-      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+      "status": "confirm_in_writing_and_test",
+      "note": "Clients may ask about specific models; availability, route, pricing, and authorization are confirmed in writing and tested before activation."
     },
     {
       "provider": "Zhipu AI (Z.ai)",
       "official_family": "GLM-Image, CogVideoX",
       "modality": "image-and-video",
-      "status": "not_connected_under_evaluation",
-      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+      "status": "confirm_in_writing_and_test",
+      "note": "Clients may ask about specific models; availability, route, pricing, and authorization are confirmed in writing and tested before activation."
     }
   ],
   "status_levels": {
-    "live": "Callable status, authorization, charging and failed-job treatment require route-specific written confirmation and an actual test before activation.",
+    "live": "Routes with completed written confirmation and onboarding verification.",
+    "confirm_in_writing_and_test": "Clients may ask about this model or provider; availability, route, pricing, and authorization are confirmed in writing and tested before activation.",
     "preview": "Named in writing before use; never silently substituted for the selected ID.",
-    "onboarding": "Catalogue label only; callable status and charging require written confirmation and actual test.",
-    "on_request": "Requires written confirmation and actual test before activation.",
-    "evaluation_not_connected": "Publicly documented provider/family tracked for enterprise demand scoping only; not connected, not authorized, and not sold.",
     "deprecated": "Dated on the changelog before removal."
   },
   "promotion_gates": [
@@ -192,8 +191,8 @@
     "failure-refund check",
     "documentation"
   ],
-  "policy": "No silent substitution is intended; model substitution, completion mechanism, webhook support, refund treatment and charging require written confirmation and testing for the selected route.",
-  "regions_served": "Remote enterprise service. Thailand and Southeast Asia first; UAE, Europe, Latin America and US teams on the same contract-first route. No local office claimed where none is verified.",
+  "policy": "Model substitution, completion mechanism, webhook support, refund treatment and charging require written confirmation and testing for the selected route.",
+  "regions_served": "Remote enterprise service. Thailand and Southeast Asia first; UAE, Europe, Latin America and US teams on the same contract-first route. Overseas contracting/receiving entity options and invoicing availability are confirmed in writing upon request.",
   "changelog": "https://aaronalphax.com/changelog/",
   "status_page": "https://aaronalphax.com/status/",
   "proof_log": "https://aaronalphax.com/proof-log/",

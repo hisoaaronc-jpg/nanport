@@ -3,36 +3,383 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contract and Order Form | Nanhai Data Port</title>
-<meta name="description" content="Request the applicable service agreement, Order Form and data-processing information for Chinese AI model access.">
+<title>Draft Agreement &amp; Order Form Builder | Nanhai Data Port</title>
+<meta name="description" content="Prepare a real-time non-binding Draft Agreement and Order Form summary with preferred overseas contracting entity, settlement currency, and invoicing preferences.">
 <link rel="canonical" href="https://aaronalphax.com/contract/">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css?v=20261221-1555">
+<style>
+.builder-wrap{max-width:1160px;margin:0 auto;padding:40px 24px 90px}
+.notice-banner{background:rgba(232,179,106,.1);border:1px solid rgba(232,179,106,.38);border-radius:12px;padding:14px 18px;margin:20px 0 28px;color:#f0ece3;font-size:14px;line-height:1.6}
+.notice-banner strong{color:#f2c480}
+.builder-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px;align-items:start}
+.panel-box{background:#0e1622;border:1px solid rgba(240,236,227,.12);border-radius:14px;padding:22px}
+.panel-box h2{font-size:18px;margin:0 0 14px;color:#f0ece3}
+.step-tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#e8b36a;margin-bottom:6px;font-weight:600}
+.form-sec{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid rgba(240,236,227,.1)}
+.form-sec:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-full{grid-column:1 / -1}
+.f-field{display:flex;flex-direction:column;gap:5px}
+.f-field label{font-size:12.5px;color:#cbd5e1;font-weight:500}
+.f-field input,.f-field select,.f-field textarea{width:100%;background:#070b12;color:#f0ece3;border:1px solid rgba(240,236,227,.16);border-radius:8px;padding:9px 11px;font:inherit;font-size:13.5px;line-height:1.4}
+.f-field textarea{min-height:70px;resize:vertical}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:#e8b36a}
+.check-list{display:grid;gap:8px;margin-top:6px}
+.check-row{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#cbd5e1;line-height:1.45;cursor:pointer}
+.check-row input{width:auto;margin-top:3px;accent-color:#e8b36a}
+.chip-checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip-chk{display:inline-flex;align-items:center;gap:6px;background:#070b12;border:1px solid rgba(240,236,227,.16);border-radius:999px;padding:5px 11px;font-size:12.5px;color:#d8dee8;cursor:pointer}
+.chip-chk input{width:auto;margin:0;accent-color:#e8b36a}
+.hint{font-size:12px;color:#8f9db0;margin-top:4px;line-height:1.5}
+.draft-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.draft-badge{display:inline-flex;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:600;color:#f2c480;background:rgba(232,179,106,.12);border:1px solid rgba(232,179,106,.34);border-radius:999px;padding:3px 10px}
+.draft-pre{background:#070b12;border:1px solid rgba(240,236,227,.14);border-radius:10px;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.2px;line-height:1.6;color:#e2e8f0;white-space:pre-wrap;word-break:break-word;max-height:640px;overflow-y:auto}
+.actions-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.act-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid rgba(240,236,227,.18);background:#141e2e;color:#f0ece3;transition:background .15s,border-color .15s}
+.act-btn:hover{background:#1b283d;border-color:rgba(240,236,227,.34)}
+.act-btn.primary{background:#e8b36a;color:#090d14;border-color:#e8b36a}
+.act-btn.primary:hover{background:#f2c480}
+.act-btn.wa{background:#15803d;color:#ffffff;border-color:rgba(255,255,255,.15)}
+.act-btn.wa:hover{background:#166534}
+.copy-status{font-size:12.5px;color:#86efac;margin-top:8px;min-height:18px}
+.limits-box{margin-top:26px;background:rgba(255,255,255,.02);border:1px solid rgba(240,236,227,.1);border-radius:12px;padding:18px 20px}
+.limits-box h2{font-size:17px;margin:0 0 10px}
+.limits-box ul{margin:0;padding-left:18px;color:#9aa7b8;font-size:14px;line-height:1.65;display:grid;gap:6px}
+.limits-box strong{color:#f0ece3}
+@media(max-width:920px){.builder-grid{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr}}
+@media print{
+  .top,footer,.noprint,.notice-banner,.limits-box,.actions-bar,.copy-status,#inputPanel{display:none!important}
+  body{background:#fff!important;color:#111!important}
+  .builder-wrap{max-width:none;padding:0}
+  .builder-grid{display:block}
+  .panel-box{background:#fff!important;border:0!important;padding:0!important}
+  .draft-pre{background:#fff!important;color:#111!important;border:1px solid #bbb!important;max-height:none!important;overflow:visible!important;font-size:11pt;line-height:1.45}
+}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40"><span>Nanhai Data Port<small>Contract information</small></span></a></div></header>
-<main class="wrap" style="max-width:820px;padding-top:48px;padding-bottom:80px">
-<div class="kick">Contract &amp; Order Form</div>
-<h1>Request the agreement for your scope</h1>
-<p class="sub">The proposed contracting entity is Guangzhou Xinqiao Technology Development Company Limited. The service agreement and Order Form define the agreed scope and contractual responsibilities.</p>
-<h2>Terms to confirm before payment</h2>
-<ul>
-<li>Contracted model IDs, supplier authorization scope, pricing tier or paid-pilot scope, unit rates and any volume commitment.</li>
-<li>Payment, settlement currency, invoicing and unused-balance treatment.</li>
-<li>Data flows, sub-processors, retention and training policies in the applicable data-processing documents.</li>
-<li>Support coverage, failed-call treatment, model-change rules and any service levels or remedies.</li>
-</ul>
-<p>These terms require written confirmation and are governed by the executed documents. Model availability and payment routes are confirmed for each proposed engagement.</p>
-<h2>Current agreement &amp; online back-office status</h2>
-<ul>
-<li><strong>No live contract generator:</strong> This page does not auto-generate or e-sign binding agreements. Master agreement templates and Order Form schedules remain subject to legal and commercial review, entity verification, and manual written countersignature before any prepayment.</li>
-<li><strong>Back-office workflows not yet available:</strong> Online submission and approval for contracts, DPA, invoices, SLA incidents and refunds are not currently available. Contact us through WhatsApp or email to discuss requirements; the applicable terms and available processing must be confirmed in writing.</li>
-</ul>
-<p><a class="btn gold" href="/#contact">Request an assessment or paid pilot</a></p>
-<p>Questions: <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a></p>
-<p><a href="/pricing/">Pricing</a> &middot; <a href="/dpa/">Data processing</a> &middot; <a href="/">Home</a></p>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40"><span>Nanhai Data Port<small>Contract &amp; Order Form</small></span></a></div></header>
+
+<main class="builder-wrap">
+  <div class="kick noprint">Contract &amp; Order Form</div>
+  <h1 class="noprint" style="margin:6px 0 8px">Real-Time Draft Agreement &amp; Order Form Builder</h1>
+  <p class="sub noprint" style="max-width:780px">Built for overseas procurement, finance, and engineering teams. Select your preferred contracting/receiving entity arrangement, settlement currency, invoicing documents, and model scope to generate a printable preliminary draft in real time for internal review and scoping.</p>
+
+  <div class="notice-banner noprint">
+    <strong>Preliminary non-binding draft only:</strong> This tool generates a client-side draft summary in your browser. It does <strong>not</strong> execute a binding contract, issue a tax invoice, verify an overseas entity's legal/tax status, or request payment. Contracting entity details, receiving account, currency, invoicing capability, model availability, routes, and authorization all require written confirmation and verification prior to signature or payment.
+  </div>
+
+  <div class="builder-grid">
+    <section class="panel-box" id="inputPanel" aria-label="Procurement preferences">
+      <div class="form-sec">
+        <div class="step-tag">Step 01 &middot; Buyer Details</div>
+        <h2>Procurement Entity &amp; Contact</h2>
+        <div class="f-grid">
+          <div class="f-field f-full">
+            <label for="b-company">Buyer Legal Entity Name</label>
+            <input id="b-company" type="text" placeholder="e.g. Acme Digital Pte. Ltd.">
+          </div>
+          <div class="f-field">
+            <label for="b-country">Country / Jurisdiction</label>
+            <input id="b-country" type="text" placeholder="e.g. Singapore, United States, Hong Kong, China">
+          </div>
+          <div class="f-field">
+            <label for="b-po">PO / Internal Ref (Optional)</label>
+            <input id="b-po" type="text" placeholder="e.g. PO-2026-041">
+          </div>
+          <div class="f-field">
+            <label for="b-contact">Contact Name &amp; Title</label>
+            <input id="b-contact" type="text" placeholder="e.g. Alex Chen, VP Engineering">
+          </div>
+          <div class="f-field">
+            <label for="b-email">Business / AP Email</label>
+            <input id="b-email" type="email" placeholder="e.g. procurement@company.com">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-sec">
+        <div class="step-tag">Step 02 &middot; Cross-Border Settlement &amp; Invoicing</div>
+        <h2>Entity, Currency &amp; Billing Preferences</h2>
+        <div class="f-grid">
+          <div class="f-field f-full">
+            <label for="b-entity">Preferred Contracting / Receiving Entity</label>
+            <select id="b-entity">
+              <option value="overseas">Designated Overseas Entity (for cross-border convenience — entity name, registration &amp; bank details to be confirmed in writing)</option>
+              <option value="china">Guangzhou Xinqiao Technology Development Company Limited (China Mainland)</option>
+              <option value="either">Flexible — confirm the suitable contracting &amp; receiving entity during assessment</option>
+            </select>
+            <div class="hint">For cross-border payment convenience, you may request a designated overseas contracting/receiving entity. Legal registration, tax status, fund-receipt capability, and invoice issuance must be confirmed in writing before signing or paying.</div>
+          </div>
+          <div class="f-field">
+            <label for="b-currency">Preferred Settlement Currency</label>
+            <select id="b-currency">
+              <option value="USD">USD — US Dollar</option>
+              <option value="CNY">CNY — Chinese Yuan</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="SGD">SGD — Singapore Dollar</option>
+              <option value="HKD">HKD — Hong Kong Dollar</option>
+              <option value="GBP">GBP — British Pound</option>
+              <option value="THB">THB — Thai Baht</option>
+              <option value="Other">Other (confirm in writing)</option>
+            </select>
+          </div>
+          <div class="f-field">
+            <label for="b-tier">Engagement Tier</label>
+            <select id="b-tier">
+              <option value="Paid Pilot (Bounded Validation)">Paid Pilot (Bounded Validation)</option>
+              <option value="Growth Tier (Recurring Prepaid)">Growth Tier (Recurring Prepaid)</option>
+              <option value="Annual Enterprise Tier">Annual Enterprise Tier</option>
+            </select>
+          </div>
+          <div class="f-field f-full">
+            <label>Billing &amp; Compliance Documents Requested</label>
+            <div class="check-list">
+              <label class="check-row"><input type="checkbox" id="doc-invoice" checked><span>Commercial / Tax Invoice required before remittance (issuing entity &amp; format subject to written confirmation)</span></label>
+              <label class="check-row"><input type="checkbox" id="doc-vendor" checked><span>Vendor onboarding package (corporate details / tax form such as W-8BEN-E, subject to entity confirmation)</span></label>
+              <label class="check-row"><input type="checkbox" id="doc-dpa" checked><span>Pre-signature DPA &amp; data-flow review checklist</span></label>
+              <label class="check-row"><input type="checkbox" id="doc-sla"><span>Written SLA &amp; failed-call treatment annex</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-sec">
+        <div class="step-tag">Step 03 &middot; Model Scope &amp; Technical Coordination</div>
+        <h2>Models, Workload &amp; Engineering Call</h2>
+        <div class="f-grid">
+          <div class="f-field f-full">
+            <label>Models to Scope (Confirmed in Writing &amp; Tested Before Activation)</label>
+            <div class="chip-checks">
+              <label class="chip-chk"><input type="checkbox" class="m-chk" value="wan3.0-video" checked><span>wan3.0-video</span></label>
+              <label class="chip-chk"><input type="checkbox" class="m-chk" value="wan3.0-video-prime"><span>wan3.0-video-prime</span></label>
+              <label class="chip-chk"><input type="checkbox" class="m-chk" value="wan2.7-image-pro"><span>wan2.7-image-pro</span></label>
+              <label class="chip-chk"><input type="checkbox" class="m-chk" value="Xing4.1-Preview"><span>Xing4.1-Preview</span></label>
+              <label class="chip-chk"><input type="checkbox" class="m-chk" value="DeepSeek family"><span>DeepSeek</span></label>
+              <label class="chip-chk"><input type="checkbox" class="m-chk" value="Qwen family"><span>Qwen</span></label>
+              <label class="chip-chk"><input type="checkbox" class="m-chk" value="Other Chinese image/video models"><span>Other Image/Video Models</span></label>
+            </div>
+          </div>
+          <div class="f-field f-full">
+            <label for="b-volume">Estimated Monthly Usage / Pilot Scope</label>
+            <input id="b-volume" type="text" placeholder="e.g. 2,000 video calls/mo or 50M tokens/mo; target Q1 pilot">
+          </div>
+          <div class="f-field f-full">
+            <label class="check-row"><input type="checkbox" id="doc-techcall" checked><span>Request technical meeting with upstream engineering team (we can coordinate this when required)</span></label>
+          </div>
+          <div class="f-field f-full">
+            <label for="b-notes">Additional Notes or Specific Model IDs (Optional)</label>
+            <textarea id="b-notes" placeholder="e.g. Specific image/video provider, target regions, data residency questions, or invoice PO requirements"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-box" aria-label="Real-time generated draft">
+      <div class="draft-head">
+        <div>
+          <div class="step-tag">Live Output</div>
+          <h2 style="margin:0">Preliminary Draft Order Form</h2>
+        </div>
+        <span class="draft-badge">NON-BINDING DRAFT &middot; REAL-TIME</span>
+      </div>
+
+      <pre class="draft-pre" id="draftOutput"></pre>
+
+      <div class="actions-bar noprint">
+        <button type="button" class="act-btn primary" id="btnCopy">Copy Draft</button>
+        <button type="button" class="act-btn" id="btnDownload">Download (.txt)</button>
+        <button type="button" class="act-btn" id="btnPrint">Print / Save PDF</button>
+        <a class="act-btn wa" id="btnWa" href="https://wa.me/8619510655537" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+        <a class="act-btn" id="btnMail" href="mailto:sales@aaronalphax.com">Email Draft</a>
+      </div>
+      <div class="copy-status noprint" id="copyStatus" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="limits-box noprint">
+    <h2>Verification &amp; Execution Boundaries</h2>
+    <ul>
+      <li><strong>Real-time local draft only:</strong> This generator runs locally in your browser so your procurement, finance, and legal teams can review structured terms immediately. It does not submit data to a back-office approval server or execute an e-signature.</li>
+      <li><strong>Overseas entity, currency &amp; invoicing:</strong> Requests for a designated overseas contracting/receiving entity, specific settlement currency, and commercial/tax invoices are recorded as buyer preferences. The exact legal entity, registration details, receiving bank beneficiary, and invoicing capability must be confirmed in writing before signing or remitting funds.</li>
+      <li><strong>Model availability &amp; technical coordination:</strong> Clients may inquire about any specific model. Availability, route, pricing, and authorization are confirmed in writing and tested before activation. We can coordinate a technical meeting with upstream engineering teams when required.</li>
+      <li><strong>Manual countersignature governs:</strong> Master agreement templates and Order Form schedules remain subject to legal and commercial review and manual written countersignature before any prepayment.</li>
+    </ul>
+    <p style="margin-top:14px;font-size:14px"><a href="/pricing/">Pricing</a> &middot; <a href="/models/">Models</a> &middot; <a href="/dpa/">DPA review</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/">Home</a></p>
+  </section>
 </main>
+
 <footer><div class="wrap">Nanhai Data Port &middot; Guangzhou Xinqiao Technology Development Company Limited</div></footer>
-<script src="/support-widget.js?v=20261226b" defer></script>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var today = new Date().toISOString().slice(0, 10);
+  var draftId = 'NDP-DRAFT-' + today.replace(/-/g, '') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+
+  function val(id, fallback) {
+    var el = $(id);
+    var v = el ? (el.value || '').trim() : '';
+    return v || fallback;
+  }
+
+  function entityText(code) {
+    if (code === 'overseas') {
+      return 'Designated Overseas Entity (Buyer preference for cross-border payment convenience)\n' +
+             '  Status: [EXACT ENTITY NAME, REGISTRATION, TAX STATUS, BANK BENEFICIARY & INVOICING CAPABILITY TO BE CONFIRMED IN WRITING BEFORE EXECUTION OR PAYMENT]';
+    }
+    if (code === 'china') {
+      return 'Guangzhou Xinqiao Technology Development Company Limited (China Mainland)\n' +
+             '  Status: [FINAL CONTRACTING DETAILS, BANK BENEFICIARY & INVOICING CAPABILITY TO BE CONFIRMED IN WRITING BEFORE EXECUTION OR PAYMENT]';
+    }
+    return 'Flexible — Buyer open to China Mainland or Designated Overseas Entity\n' +
+           '  Status: [PROPOSED ENTITY, REGISTRATION, BANK BENEFICIARY & INVOICING CAPABILITY TO BE CONFIRMED IN WRITING DURING ASSESSMENT]';
+  }
+
+  function buildDraft() {
+    var company = val('b-company', '[Buyer Legal Entity Name]');
+    var country = val('b-country', '[Buyer Country / Jurisdiction]');
+    var po = val('b-po', 'None specified');
+    var contact = val('b-contact', '[Contact Name & Title]');
+    var email = val('b-email', '[Business / AP Email]');
+    var entityCode = $('b-entity').value;
+    var currency = $('b-currency').value;
+    var tier = $('b-tier').value;
+    var volume = val('b-volume', '[Estimated monthly usage or pilot scope]');
+    var notes = val('b-notes', 'None');
+
+    var models = [];
+    document.querySelectorAll('.m-chk:checked').forEach(function (c) { models.push(c.value); });
+    if (!models.length) models.push('[To be specified by Buyer]');
+
+    var docs = [];
+    if ($('doc-invoice').checked) docs.push('- Commercial / Tax Invoice prior to payment [ISSUING ENTITY & FORMAT TO BE CONFIRMED IN WRITING]');
+    if ($('doc-vendor').checked) docs.push('- Vendor Onboarding / Tax Form (e.g., W-8BEN-E or corporate registration copy) [SUBJECT TO CONFIRMED ENTITY]');
+    if ($('doc-dpa').checked) docs.push('- Pre-signature DPA & Data-Flow Disclosure [TO BE SUPPLIED & CONFIRMED IN WRITING]');
+    if ($('doc-sla').checked) docs.push('- Written SLA & Failed-Call Treatment Annex [SUBJECT TO SEPARATE WRITTEN AGREEMENT]');
+    if (!docs.length) docs.push('- Standard written Order Form confirmation prior to payment');
+
+    var techCall = $('doc-techcall').checked
+      ? 'Requested — Nanhai Data Port can coordinate a technical meeting with upstream engineering teams when required during technical scoping.'
+      : 'Not requested at initial draft stage (can be coordinated when required).';
+
+    return [
+      '========================================================================',
+      'PRELIMINARY NON-BINDING DRAFT — ORDER FORM & AGREEMENT SUMMARY',
+      'NOT AN EXECUTED CONTRACT · NOT A TAX INVOICE · DO NOT REMIT FUNDS',
+      '========================================================================',
+      'Draft Reference: ' + draftId,
+      'Generated Date:  ' + today + ' (Client-side browser preview)',
+      '',
+      '1. PARTIES & CONTRACTING ENTITY PREFERENCE',
+      '------------------------------------------------------------------------',
+      'Buyer Legal Entity:      ' + company,
+      'Buyer Jurisdiction:      ' + country,
+      'Buyer Contact:           ' + contact + ' <' + email + '>',
+      'Buyer PO / Reference:    ' + po,
+      '',
+      'Requested Supplier / Receiving Entity:',
+      '  ' + entityText(entityCode),
+      '',
+      '2. SETTLEMENT CURRENCY & INVOICING PREFERENCES',
+      '------------------------------------------------------------------------',
+      'Preferred Currency:      ' + currency + ' [SUBJECT TO WRITTEN CONFIRMATION]',
+      'Payment Model:           Prepayment only after written execution & verified beneficiary.',
+      '                         No post-payment credit lines or vendor-financed usage.',
+      'Requested Documentation:',
+      docs.join('\n'),
+      '',
+      'Notice: Generating this draft does not issue an invoice or confirm tax-invoice',
+      'eligibility. Beneficiary bank details, currency, and invoicing capability are',
+      'confirmed strictly in signed written documents prior to any payment.',
+      '',
+      '3. ENGAGEMENT TIER, MODEL SCOPE & TECHNICAL VERIFICATION',
+      '------------------------------------------------------------------------',
+      'Engagement Tier:         ' + tier,
+      'Target Models to Scope:  ' + models.join(', '),
+      'Estimated Usage / Scope: ' + volume,
+      'Unit Rates & Pilot Fee:  [TO BE CONFIRMED IN WRITING IN FINAL ORDER FORM]',
+      'Upstream Technical Call: ' + techCall,
+      '',
+      'Verification Gate: Availability, route, pricing, and authorization for each',
+      'selected model are confirmed in writing and verified by onboarding testing',
+      'before production activation. No model is guaranteed prior to confirmation.',
+      '',
+      '4. PROPOSED ACCEPTANCE & GOVERNANCE ITEMS TO CONFIRM',
+      '------------------------------------------------------------------------',
+      '- Authentication and test-call verification on every contracted model ID.',
+      '- Usage-ledger fields, reconciliation cadence, and failed-call billing rules.',
+      '- Exact model-ID pinning and prior written notice rules for version changes.',
+      '- Data routing, retention, training policy, and sub-processors in writing.',
+      '- Unused-balance and refund treatment stated in the executed agreement.',
+      '',
+      '5. ADDITIONAL BUYER NOTES',
+      '------------------------------------------------------------------------',
+      notes,
+      '',
+      '6. NON-BINDING EXECUTION NOTICE',
+      '------------------------------------------------------------------------',
+      'This document is a preliminary scoping draft prepared for review only.',
+      'Final legal terms (including Master Agreement, governing law, liability,',
+      'data processing terms, and Order Form schedules) remain subject to legal',
+      'review and manual written countersignature by both parties.',
+      '',
+      'Contact: sales@aaronalphax.com · WhatsApp: https://wa.me/8619510655537'
+    ].join('\n');
+  }
+
+  function sync() {
+    var text = buildDraft();
+    $('draftOutput').textContent = text;
+    var subject = '[Nanhai Data Port] Draft Order Form — ' + val('b-company', 'Prospective Client') + ' (' + $('b-currency').value + ')';
+    $('btnMail').href = 'mailto:sales@aaronalphax.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  }
+
+  ['b-company', 'b-country', 'b-po', 'b-contact', 'b-email', 'b-entity', 'b-currency', 'b-tier', 'b-volume', 'b-notes',
+   'doc-invoice', 'doc-vendor', 'doc-dpa', 'doc-sla', 'doc-techcall'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+  document.querySelectorAll('.m-chk').forEach(function (el) {
+    el.addEventListener('change', sync);
+  });
+
+  $('btnCopy').addEventListener('click', function () {
+    var text = $('draftOutput').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $('copyStatus').textContent = 'Draft copied to clipboard.';
+      }).catch(function () {
+        $('copyStatus').textContent = 'Select and copy the draft text above.';
+      });
+    } else {
+      $('copyStatus').textContent = 'Select and copy the draft text above.';
+    }
+  });
+
+  $('btnDownload').addEventListener('click', function () {
+    var blob = new Blob([$('draftOutput').textContent], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = draftId.toLowerCase() + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    $('copyStatus').textContent = 'Draft downloaded as ' + draftId.toLowerCase() + '.txt.';
+  });
+
+  $('btnPrint').addEventListener('click', function () {
+    window.print();
+  });
+
+  sync();
+})();
+</script>
+<script src="/support-widget.js?v=20261226c" defer></script>
 </body>
 </html>
