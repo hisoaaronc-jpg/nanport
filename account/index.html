@@ -25,14 +25,14 @@
 <div id="pw2wrap" style="display:none"><label><span data-i="password2">Confirm password</span><input id="pw2" type="password" autocomplete="new-password"></label></div>
 <button class="btn" id="go" style="width:100%;margin-top:18px">Sign in</button>
 <div class="msg" id="authMsg"></div>
-<p class="sub" style="margin-top:12px;font-size:13.5px">Email only. No Chinese ID card, Chinese real-name account or Chinese phone number is needed to register, wherever your company is. Company and document details are given once, in the <a href="/contract/">contract</a>.</p>
+<p class="sub" style="margin-top:12px;font-size:13.5px">This account form requests an email address and password. Access, verification requirements and eligible models must be confirmed before activation.</p>
 
 <div class="card" style="margin-top:18px;text-align:left">
 <h3>Enterprise contract, payment &amp; credentials</h3>
 <p class="sub" style="margin-top:8px;line-height:1.9"><strong>1. Assessment &amp; Scoping</strong> — tiered pricing or Paid Pilot scope confirmed in writing before signing.<br>
 <strong>2. Contract</strong> — written service agreement, Order Form, and pre-signature DPA/data-flow disclosure before prepayment. <a href="/contract/#disclosure">Read the disclosure</a>.<br>
-<strong>3. Payment account</strong> — pay only against a signed contract and an invoice. Confirmed payment details and Provider official registration verification appear here, inside your signed-in account. USD wire details are given only on the signed invoice, after written confirmation; no account number is published on this site.<br>
-<strong>4. Keys &amp; ledger</strong> — keys after received prepayment; every call listed on your <a href="/statement/">statement</a>; failure treatment is confirmed in writing and checked in an actual test; no silent model swaps.</p>
+<strong>3. Payment</strong> — the currency, payment route and beneficiary details must be confirmed in the signed agreement and invoice before payment.<br>
+<strong>4. Keys &amp; ledger</strong> — access, statement fields, failure treatment and model substitution rules are confirmed in writing and verified during onboarding tests.</p>
 <p class="sub" style="margin-top:10px">Contracting entity: <strong>Guangzhou Xinqiao Technology Development Company Limited</strong>. Questions: sales@aaronalphax.com</p>
 </div>
 </div>
@@ -47,22 +47,15 @@
 </div>
 <p class="sub" id="topupNote" style="margin-top:14px"></p>
 <p style="margin-top:12px"><a class="btn ghost sm" href="/statement/" data-i="statement_link">Statement</a></p>
-<div class="card" style="margin-top:18px"><h3 data-i="contract_h">Enterprise contract</h3><p data-i="contract_sub">Enter your company details and any special terms to generate the agreement online, sign by hand and send it back for confirmation.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">Generate contract online</a></p></div>
+<div class="card" style="margin-top:18px"><h3 data-i="contract_h">Enterprise contract</h3><p data-i="contract_sub">Review the agreement information and request written terms for your scope.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">Review contract information</a></p></div>
 <section style="border:0;padding-top:24px" id="topup">
 <h2>Contract &amp; payment</h2>
-<p class="sub" style="margin-top:8px">Qualification &rarr; signed contract with DPA disclosure &rarr; payment against invoice &rarr; keys and per-call ledger. Payment routes and Provider registration details live inside your account.</p>
-<p class="sub" data-i="topup_sub">Pay by WeChat QR code and put your <b>registered email</b> in the payment note. We credit your balance after receipt, after receipt within the timeframe confirmed for your account.</p>
+<p class="sub" style="margin-top:8px">Qualification &rarr; signed agreement and applicable data terms &rarr; payment against invoice &rarr; onboarding and testing.</p>
+<p class="sub" data-i="topup_sub">Payment method, currency, beneficiary and reconciliation terms require written confirmation before payment.</p>
 <div class="card" id="payment" style="margin-top:18px">
-<h3>Payment — one place</h3>
-<p class="sub" style="margin-top:8px">Pay only against a signed contract and an invoice. All payment routes live here, inside your account.</p>
-<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;margin-top:16px">
-<img src="/pay-qr-v2.jpg" alt="WeChat Pay QR code" width="220" height="220" loading="lazy" style="border-radius:12px;max-width:100%">
-<div style="flex:1;min-width:240px;line-height:1.9">
-<p><strong>CNY — WeChat Pay.</strong> Scan the code. Write your registered email and invoice number in the payment note.</p>
-<p><strong>USD — corporate wire.</strong> Bank details are given only on the signed invoice, after written confirmation. No account number is published on this site.</p>
-<p><strong>Invoice &amp; ledger.</strong> Each API request is listed on your <a href="/statement/">statement</a>. The monthly invoice matches that statement, line by line.</p>
-<p>Questions: sales@aaronalphax.com</p>
-</div></div>
+<h3>Payment terms</h3>
+<p class="sub" style="margin-top:8px">Pay only against a signed agreement and invoice. Settlement currency, payment channel, beneficiary and statement fields are confirmed in writing before payment; billing is checked during onboarding.</p>
+<p>Questions: <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a></p>
 <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:22px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px">
 <div style="flex:1;min-width:220px"><h3>Contracting entity registration</h3><p class="sub" style="margin-top:8px"><strong>Guangzhou Xinqiao Technology Development Company Limited</strong> executes the agreement and carries contractual liability. Official verification code — scan or tap.</p></div>
 <a href="https://air.scjgj.gz.gov.cn/publicity/#/?uniscid=inRUL3Ur61lCZG7NQv3fyZWD9LAOymYbubDqo2tJ0YBbZbSPfLp8TeDkhG%2FBc%2BzN" target="_blank" rel="noopener"><img src="/contract/official-verification-qr.svg" alt="Official company verification QR code" width="180" height="180" loading="lazy" style="background:#fff;border-radius:12px"></a>
@@ -87,7 +80,7 @@
 
 # then poll until completed, and download the clip
 curl https://api.aaronalphax.com/v1/videos/JOB_ID -H "Authorization: Bearer YOUR_API_KEY"</pre>
-<h3 style="font-family:inherit;font-size:16px;margin-top:22px" data-i="available_models">Available models</h3>
+<h3 style="font-family:inherit;font-size:16px;margin-top:22px" data-i="available_models">Catalogue-listed model IDs — availability requires confirmation and testing</h3>
 <table><tbody id="models"></tbody></table>
 </section>
 
@@ -115,8 +108,8 @@ window.I18N={
  "home": "Back to home",
  "statement_link": "Statement",
  "contract_h": "Enterprise contract",
- "contract_sub": "Enter your company details and any special terms to generate the agreement online, sign by hand and send it back for confirmation.",
- "cta_contract": "Generate contract online",
+ "contract_sub": "Review the agreement information and request written terms for your scope.",
+ "cta_contract": "Review contract information",
  "_title": "My account · Nanhai Data Port",
  "account_sub": "Account",
  "logout": "Sign out",
@@ -131,8 +124,8 @@ window.I18N={
  "balance_calls": "Remaining calls",
  "used_calls": "Used calls",
  "topup": "Top up",
- "topup_sub": "Pay by WeChat QR code and put your <b>registered email</b> in the payment note. We credit your balance after receipt, after receipt within the timeframe confirmed for your account.",
- "qr_alt": "WeChat Pay QR code",
+ "topup_sub": "Payment method, currency, beneficiary and reconciliation terms require written confirmation before payment.",
+ "qr_alt": "Payment information",
  "th_time": "Time",
  "th_amount": "Amount",
  "th_status": "Status",
@@ -145,7 +138,7 @@ window.I18N={
  "copied": "Copied",
  "quickstart": "Quick start",
  "base_url": "Base URL: <code>https://api.aaronalphax.com/v1</code>, OpenAI-compatible.",
- "available_models": "Available models",
+ "available_models": "Catalogue-listed model IDs — availability requires confirmation and testing",
  "recent_calls": "Recent calls",
  "support_refunds": "Support and refunds: ",
  "pw_mismatch": "The two passwords do not match",
@@ -153,13 +146,13 @@ window.I18N={
  "refunded": "Refunded",
  "received": "Received",
  "no_payments": "No top-up records yet",
- "zero_balance": "Your balance is 0, so calls will be rejected. Please top up below first.",
+ "zero_balance": "Balance information is unavailable or zero. Confirm payment and access terms before proceeding.",
  "delete": "Delete",
  "no_keys": "No keys yet. Use Generate new key above.",
  "confirm_delete": "Delete this key? Anything using it will stop working immediately.",
  "no_logs": "No calls yet",
  "key_name_prompt": "Name this key",
- "paid_ok": "Payment received; balance updates after reconciliation. Refresh if you do not see it."
+ "paid_ok": "Check your account statement and signed agreement for payment status."
 };
 </script>
 <script src="/models.js"></script>
@@ -186,7 +179,6 @@ $("logs").innerHTML=d.logs.length?d.logs.map(l=>`<tr><td>${new Date(l.at).toLoca
 async function load(){lastData=await call("/api/user/me");renderDash()}
 $("newKey").onclick=async()=>{const name=prompt(t("key_name_prompt"),"default");if(name===null)return;try{const d=await call("/api/user/keys",{method:"POST",body:JSON.stringify({name})});$("newKeyVal").textContent=d.key;$("newKeyBox").style.display="block";load()}catch(e){alert(safeErr(e))}};
 $("copyKey").onclick=()=>{navigator.clipboard.writeText($("newKeyVal").textContent).then(()=>{$("copyKey").textContent=t("copied")})};
-if(new URLSearchParams(location.search).get("paid"))setTimeout(()=>{const m=$("payMsg");m.className="msg good";m.textContent=t("paid_ok")},300);
 async function show(){$("authBox").style.display="none";$("dash").style.display="block";$("logout").style.display="inline-flex";try{await load()}catch(e){}}
 let modelList=window.NP_MODELS;
 function renderModels(){$("models").innerHTML=modelList.map(m=>`<tr><td>${E(m.id)}</td><td style="color:var(--mut)">${E(noCJK(m.en))}</td></tr>`).join("")}

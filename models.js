@@ -1,4 +1,4 @@
-// Static model fallback: the four live Wan and Xing IDs only (onboarding models are never offered in the console) returned by https://api.aaronalphax.com/v1/models
+// Static fallback for four catalogue-listed Wan and Xing IDs. Listing does not establish authorization or live availability.
 // (checked 2026-12-19). Pages render these immediately, then refresh from the
 // API if it responds; a failed or empty response leaves this list in place,
 // so the page never sits on "loading".

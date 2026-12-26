@@ -2,6 +2,7 @@
   "provider": "Nanhai Data Port",
   "base_url": "https://api.aaronalphax.com/v1",
   "last_catalogue_reviewed": "2026-12-23",
+  "catalogue_notice": "Model IDs, endpoints, parameters and example capabilities below are catalogue descriptions, not proof of availability, authorization, charging or supported features. Confirm in writing and test each selected route before activation.",
   "terms": "Tiered pricing and Paid Pilot scope confirmed in a written Order Form. Contract first, invoice-matched prepayment second, provisioning third.",
   "version_pinning": "No silent substitution is intended; exact model-ID pinning, version-change notice, and ledger logging are governed by the executed Order Form and route testing.",
   "support": {
@@ -18,7 +19,7 @@
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
-      "metering": "per completed job, by duration and resolution",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "durations_seconds": [
           4,
@@ -44,7 +45,7 @@
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
-      "metering": "per completed job, by duration and resolution",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "durations_seconds": [
           4,
@@ -69,7 +70,7 @@
       "endpoint": "POST /v1/images",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/images/{id}",
-      "metering": "per completed image",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "output_sizes": [
           "1K",
@@ -88,7 +89,7 @@
       "endpoint": "POST /v1/chat/completions",
       "completion": "synchronous",
       "streaming": false,
-      "metering": "per token, input and output",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "docs_url": "https://aaronalphax.com/models/Xing4.1-Preview/",
       "catalogue_listed_date": "2026-12-23"
     }
@@ -139,7 +140,7 @@
     "failure-refund check",
     "documentation"
   ],
-  "policy": "No silent substitution is intended. Polling is the documented completion shape; webhook support, refund treatment and charging require written confirmation for the selected route.",
+  "policy": "No silent substitution is intended; model substitution, completion mechanism, webhook support, refund treatment and charging require written confirmation and testing for the selected route.",
   "regions_served": "Remote enterprise service. Thailand and Southeast Asia first; UAE, Europe, Latin America and US teams on the same contract-first route. No local office claimed where none is verified.",
   "changelog": "https://aaronalphax.com/changelog/",
   "status_page": "https://aaronalphax.com/status/",
