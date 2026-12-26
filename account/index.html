@@ -47,7 +47,7 @@
 </div>
 <p class="sub" id="topupNote" style="margin-top:14px"></p>
 <p style="margin-top:12px"><a class="btn ghost sm" href="/statement/" data-i="statement_link">Statement</a></p>
-<div class="card" style="margin-top:18px"><h3 data-i="contract_h">Enterprise contract</h3><p data-i="contract_sub">Review the agreement information and request written terms for your scope.</p><p style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">Review contract information</a></p></div>
+<div class="card" style="margin-top:18px"><h3 data-i="contract_h">Enterprise contract &amp; back-office requests</h3><p data-i="contract_sub">Review the agreement information, or log a structured Invoice, SLA, Refund Review, or Contract/DPA request in your live account archive (Pending Written Review; no automated issuance).</p><p class="row" style="margin-top:12px"><a class="btn gold sm" href="/contract/" data-i="cta_contract">Review contract information</a><a class="btn ghost sm" href="/usage/#archiveSection">Submit back-office request</a></p></div>
 <section style="border:0;padding-top:24px" id="topup">
 <h2>Contract &amp; payment</h2>
 <p class="sub" style="margin-top:8px">Qualification &rarr; signed agreement and applicable data terms &rarr; payment against invoice &rarr; onboarding and testing.</p>
@@ -187,4 +187,5 @@ document.addEventListener("langchange",()=>{setMode(mode);renderModels();renderD
 if(location.hash==="#register")setMode("reg");else setMode("login");
 if(tok)show();else $("authBox").style.display="block";
 </script>
+<script src="/support-widget.js?v=20261226a" defer></script>
 </body></html>

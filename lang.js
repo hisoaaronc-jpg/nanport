@@ -14,8 +14,8 @@
     contract: "Contract",
     support: "Support",
     support_title: "Technical support",
-    support_scan: "WeChat: scan to add us",
-    no_wechat: "No WeChat: ",
+    support_scan: "Use the Support button at the bottom right for a prefilled WhatsApp business inquiry.",
+    no_wechat: "Email: ",
     close: "Close",
     home: "Back to home"
   };

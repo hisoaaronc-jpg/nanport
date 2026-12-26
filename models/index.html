@@ -1,7 +1,131 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chinese AI Model Catalogue | Nanhai Data Port</title><meta name="description" content="Chinese AI model catalogue. Availability, pricing and authorization require written confirmation and testing."><link rel="canonical" href="https://aaronalphax.com/models/"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=20261221-1555"></head>
-<body><header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" width="40" height="40" alt="Nanhai Data Port"><span>Nanhai Data Port<small>Model catalogue</small></span></a></div></header>
-<main class="wrap" style="max-width:820px;padding-top:48px;padding-bottom:80px"><div class="kick">Model catalogue</div><h1>Chinese AI models for your workload</h1><p class="sub">The gateway catalogue lists the model IDs below. A listing alone does not confirm current availability, production readiness or authorization. Confirm the selected route in writing and test it before activation.</p>
-<ul><li><a href="/models/wan3.0-video/">wan3.0-video</a> — text-to-video</li><li><a href="/models/wan3.0-video-prime/">wan3.0-video-prime</a> — text-to-video</li><li><a href="/models/wan2.7-image-pro/">wan2.7-image-pro</a> — text-to-image</li><li><a href="/models/Xing4.1-Preview/">Xing4.1-Preview</a> — text</li></ul>
-<p>The <a href="https://api.aaronalphax.com/v1/models">gateway catalogue</a> may be inspected directly. Additional models, parameters, data flow, usage records and any substitution rules are subject to route-specific confirmation.</p>
-<h2>Pricing and paid pilot</h2><p>Pricing is tiered by usage and model mix. A paid pilot may be scoped separately. Eligible models, pilot amount, unit rates and other terms are confirmed in the written Order Form before prepayment.</p><p><a class="btn gold" href="/#contact">Request an assessment or paid pilot</a></p><p><a href="/pricing/">Pricing</a> &middot; <a href="/developers/">Developers</a> &middot; <a href="/status/">Gateway status</a></p></main><footer><div class="wrap">Nanhai Data Port &middot; Guangzhou Xinqiao Technology Development Company Limited</div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese AI Model Catalogue &amp; Verification Status | Nanhai Data Port</title>
+<meta name="description" content="Evidence-backed status directory for Chinese AI image, video, and reasoning model providers. Availability, pricing, and authorization require written confirmation and testing.">
+<link rel="canonical" href="https://aaronalphax.com/models/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css?v=20261221-1555">
+<style>
+.status-pill{display:inline-flex;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.s-live{background:rgba(34,197,94,.12);color:#86efac;border:1px solid rgba(34,197,94,.32)}
+.s-pending{background:rgba(232,179,106,.12);color:#f2c480;border:1px solid rgba(232,179,106,.34)}
+.s-request{background:rgba(96,165,250,.12);color:#93c5fd;border:1px solid rgba(96,165,250,.32)}
+.s-eval{background:rgba(148,163,184,.12);color:#cbd5e1;border:1px solid rgba(148,163,184,.28)}
+.cat-section{margin-top:34px;padding-top:26px;border-top:1px solid rgba(240,236,227,.11)}
+.cat-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.cat-item{background:rgba(255,255,255,.025);border:1px solid rgba(240,236,227,.1);border-radius:10px;padding:14px 16px}
+.cat-item-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.cat-item-title{font-weight:600;color:#f0ece3}
+.cat-item p{margin:4px 0 0;font-size:14px;color:#9aa7b8;line-height:1.55}
+.cat-item a{color:#e8b36a}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" width="40" height="40" alt="Nanhai Data Port"><span>Nanhai Data Port<small>Model catalogue</small></span></a></div></header>
+<main class="wrap" style="max-width:920px;padding-top:48px;padding-bottom:96px">
+  <div class="kick">Model catalogue &amp; verification status</div>
+  <h1>Chinese AI models — evidence-backed status</h1>
+  <p class="sub">We separate verified live routes from catalogue entries pending verification, request-only families, and major Chinese image/video providers under evaluation. A listing never claims active support, upstream authorization, pricing, API compatibility, or settlement readiness.</p>
+
+  <section class="cat-section">
+    <div class="cat-item-top">
+      <h2 style="margin:0">1. Currently Live / Verified</h2>
+      <span class="status-pill s-live">0 routes verified yet</span>
+    </div>
+    <p style="color:#9aa7b8;font-size:14.5px;margin-top:10px">No model route is marked live/verified until written upstream authorization, end-to-end gateway testing, itemized ledger reconciliation, and failure-handling checks are completed and documented.</p>
+  </section>
+
+  <section class="cat-section">
+    <div class="cat-item-top">
+      <h2 style="margin:0">2. Catalogue Listed — Pending Verification</h2>
+      <span class="status-pill s-pending">4 gateway catalogue IDs</span>
+    </div>
+    <ul class="cat-list">
+      <li class="cat-item">
+        <div class="cat-item-top">
+          <span class="cat-item-title">Alibaba Cloud (Model Studio) — <a href="/models/wan3.0-video/">wan3.0-video</a> &middot; <a href="/models/wan3.0-video-prime/">wan3.0-video-prime</a> &middot; <a href="/models/wan2.7-image-pro/">wan2.7-image-pro</a></span>
+          <span class="status-pill s-pending">Pending Verification</span>
+        </div>
+        <p>Modality: Text-to-Video &amp; Text-to-Image. Listed in gateway catalogue; current production availability, API limits, and written upstream authorization scope require confirmation before activation. (`wan2.7-image` is onboarding / not callable / not charged.)</p>
+      </li>
+      <li class="cat-item">
+        <div class="cat-item-top">
+          <span class="cat-item-title">China Telecom — <a href="/models/Xing4.1-Preview/">Xing4.1-Preview</a></span>
+          <span class="status-pill s-pending">Pending Verification</span>
+        </div>
+        <p>Modality: Text / LLM. Listed in gateway catalogue; requires written authorization and live test verification before activation. (`Xing-Video2.0`, `TeleChat3-438B-A24B`, and `Xing-VL2.0` are onboarding / not callable / not charged.)</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="cat-section">
+    <div class="cat-item-top">
+      <h2 style="margin:0">3. Available by Request / Unconfirmed</h2>
+      <span class="status-pill s-request">Case-by-case written scoping</span>
+    </div>
+    <ul class="cat-list">
+      <li class="cat-item">
+        <div class="cat-item-top">
+          <span class="cat-item-title">DeepSeek — DeepSeek API family (e.g. deepseek-flash, deepseek-v4-pro)</span>
+          <span class="status-pill s-request">By Request / Unconfirmed</span>
+        </div>
+        <p>Modality: Text &amp; Reasoning. Not connected or sold by default. Scoped case-by-case via written assessment; upstream authorization, pricing, and routing require written confirmation and live testing.</p>
+      </li>
+      <li class="cat-item">
+        <div class="cat-item-top">
+          <span class="cat-item-title">Alibaba Cloud (Model Studio) — Qwen model family</span>
+          <span class="status-pill s-request">By Request / Unconfirmed</span>
+        </div>
+        <p>Modality: Text &amp; Multimodal. Not sold by default. Requires written upstream confirmation, executed Order Form, and onboarding test before activation.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="cat-section">
+    <div class="cat-item-top">
+      <h2 style="margin:0">4. Not Connected / Under Evaluation (Major Chinese Image &amp; Video Providers)</h2>
+      <span class="status-pill s-eval">Demand scoping only</span>
+    </div>
+    <p style="color:#9aa7b8;font-size:14px;margin-top:8px">The providers below are publicly documented Chinese image/video model makers tracked for enterprise demand scoping. None are currently connected to our gateway, authorized, or offered for sale.</p>
+    <ul class="cat-list">
+      <li class="cat-item">
+        <div class="cat-item-top"><span class="cat-item-title">ByteDance Seed — Seedance (Video) &middot; Seedream (Image)</span><span class="status-pill s-eval">Not Connected / Evaluation</span></div>
+        <p>No gateway connection, upstream authorization, pricing, or support claimed. Register workload interest only.</p>
+      </li>
+      <li class="cat-item">
+        <div class="cat-item-top"><span class="cat-item-title">Kuaishou — Kling AI (Video &amp; Image)</span><span class="status-pill s-eval">Not Connected / Evaluation</span></div>
+        <p>No gateway connection, upstream authorization, pricing, or support claimed. Register workload interest only.</p>
+      </li>
+      <li class="cat-item">
+        <div class="cat-item-top"><span class="cat-item-title">MiniMax — Hailuo / MiniMax Video &amp; Image</span><span class="status-pill s-eval">Not Connected / Evaluation</span></div>
+        <p>No gateway connection, upstream authorization, pricing, or support claimed. Register workload interest only.</p>
+      </li>
+      <li class="cat-item">
+        <div class="cat-item-top"><span class="cat-item-title">ShengShu Technology — Vidu (Video &amp; Image)</span><span class="status-pill s-eval">Not Connected / Evaluation</span></div>
+        <p>No gateway connection, upstream authorization, pricing, or support claimed. Register workload interest only.</p>
+      </li>
+      <li class="cat-item">
+        <div class="cat-item-top"><span class="cat-item-title">Tencent — Hunyuan Video &amp; Image</span><span class="status-pill s-eval">Not Connected / Evaluation</span></div>
+        <p>No gateway connection, upstream authorization, pricing, or support claimed. Register workload interest only.</p>
+      </li>
+      <li class="cat-item">
+        <div class="cat-item-top"><span class="cat-item-title">Zhipu AI (Z.ai) — GLM-Image &middot; CogVideoX</span><span class="status-pill s-eval">Not Connected / Evaluation</span></div>
+        <p>No gateway connection, upstream authorization, pricing, or support claimed. Register workload interest only.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="cat-section">
+    <h2>Pricing, Paid Pilot &amp; Direct Inquiry</h2>
+    <p>Pricing is tiered by committed usage and model mix, with a bounded Paid Pilot scoped in a written Order Form before prepayment. Machine-readable catalogue: <a href="/models.json">/models.json</a>. Live gateway endpoint (subject to verification): <a href="https://api.aaronalphax.com/v1/models">api.aaronalphax.com/v1/models</a>.</p>
+    <p><a class="btn gold" href="/#contact">Request an assessment or paid pilot</a></p>
+    <p><a href="/pricing/">Pricing</a> &middot; <a href="/developers/">Developers</a> &middot; <a href="/status/">Gateway status</a> &middot; <a href="/">Home</a></p>
+  </section>
+</main>
+<footer><div class="wrap">Nanhai Data Port &middot; Guangzhou Xinqiao Technology Development Company Limited</div></footer>
+<script src="/support-widget.js?v=20261226a" defer></script>
+</body>
+</html>

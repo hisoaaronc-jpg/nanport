@@ -96,10 +96,28 @@ textarea{min-height:76px;resize:vertical}
 
 <section id="archiveSection">
 <div class="kick">Document archive</div>
-<h2>Contracts, invoices and statements</h2>
-<p class="sub">This is a metadata index only: title, reference and a short note.</p>
+<h2>Back-office requests &amp; document archive</h2>
+<p class="sub">Signed-in accounts can submit structured requests (invoice, SLA annex/incident, failed-call refund review, or contract/DPA) directly to the live account archive (<code>api.aaronalphax.com/api/user/documents</code>). Saved entries carry status <strong>Pending Written Review</strong>; this interface does not auto-issue tax invoices, activate SLA commitments, generate binding contracts, or execute automated refunds.</p>
 <p class="row" style="margin-top:14px"><a class="btn ghost sm" href="/contract/">Open contract</a><a class="btn ghost sm" href="/statement/">Open statement</a><button class="btn gold sm" id="snapshot">Save current usage snapshot to archive</button></p>
 <div id="docNotice"></div>
+<div class="card" style="margin-top:18px" id="backofficeRequestCard">
+<h3>Submit a structured back-office request</h3>
+<p class="muted" style="margin-top:6px">Persisted to your account record on <code>api.aaronalphax.com</code> for manual written review and follow-up. No automated issuance or payout occurs upon submission.</p>
+<div class="formgrid">
+<label>Request type<select id="reqType">
+<option value="invoice|Invoice Request">Invoice request (prepayment / formal billing)</option>
+<option value="other|SLA Request">SLA annex or incident escalation</option>
+<option value="statement|Refund Review">Failed-call or balance refund review</option>
+<option value="contract|Contract / DPA Request">Contract, Order Form, or DPA request</option>
+</select></label>
+<label>Company legal name *<input id="reqEntity" maxlength="100" placeholder="e.g. Acme Digital Pte. Ltd."></label>
+<label>Order / call / period reference *<input id="reqRef" maxlength="240" placeholder="e.g. Order ref, billing period, or job ID"></label>
+<label>Work email for written follow-up *<input id="reqEmail" type="email" maxlength="120" placeholder="billing@company.com"></label>
+</div>
+<label>Request details &amp; requested scope *<textarea id="reqDetails" maxlength="700" placeholder="Provide billing entity/tax info (no personal IDs), disputed call IDs, target models, or requested SLA/DPA clauses."></textarea></label>
+<p style="margin-top:14px"><button class="btn gold sm" id="submitReq" type="button">Submit to account back-office</button></p>
+<div class="msg" id="reqMsg" aria-live="polite"></div>
+</div>
 <div class="card" style="margin-top:18px">
 <h3>Add a record</h3>
 <div class="formgrid">
@@ -293,6 +311,7 @@ function renderDocuments(){
     catch(e){if(e.status===401)signOut();else{$("docMsg").className="msg bad";$("docMsg").textContent="Could not delete that record. Please try again."}}
   });
   $("addDoc").disabled=!docsAvailable;
+  if($("submitReq"))$("submitReq").disabled=!docsAvailable;
 }
 async function loadDocuments(){
   if(!tok)return;
@@ -324,6 +343,25 @@ $("addDoc").onclick=async()=>{
   if(!title){$("docMsg").className="msg bad";$("docMsg").textContent="Give the record a title first.";return}
   const ok=await addDocument({kind:$("docKind").value,title,reference:$("docReference").value.trim(),note:$("docNote").value.trim()},"Saved to your archive.");
   if(ok){$("docTitle").value="";$("docReference").value="";$("docNote").value=""}
+};
+$("submitReq").onclick=async()=>{
+  const m=$("reqMsg");m.className="msg";m.textContent="";
+  const parts=($("reqType").value||"other|Request").split("|");
+  const kind=parts[0], label=parts[1]||"Request";
+  const entity=$("reqEntity").value.trim(), ref=$("reqRef").value.trim(), email=$("reqEmail").value.trim(), details=$("reqDetails").value.trim();
+  if(!entity||!ref||!email||!details){
+    m.className="msg bad";m.textContent="Complete company legal name, reference, work email, and request details before submitting.";return;
+  }
+  const title=("["+label+" · Pending Written Review] "+entity).slice(0,180);
+  const reference=ref.slice(0,300);
+  const note=("Status: Recorded in account back-office (Pending Written Review) | Contact: "+email+" | Details: "+details).slice(0,1000);
+  const ok=await addDocument({kind,title,reference,note},"Request logged in your account back-office (Pending Written Review).");
+  if(ok){
+    m.className="msg good";m.textContent="Logged to api.aaronalphax.com/api/user/documents with status: Pending Written Review. Written confirmation is required before issuance or activation.";
+    $("reqRef").value="";$("reqDetails").value="";
+  }else{
+    m.className="msg bad";m.textContent="Could not save the request right now. Nothing was submitted.";
+  }
 };
 $("snapshot").onclick=async()=>{
   if(!usage){$("docMsg").className="msg bad";$("docMsg").textContent="A snapshot needs the full usage record, which is currently unavailable.";return}
@@ -424,4 +462,5 @@ if(tok){
   $("authBox").style.display="flex";
 }
 </script>
-<script src="../game.js" defer></script></body></html>
+<script src="../game.js" defer></script><script src="/support-widget.js?v=20261226a" defer></script>
+</body></html>

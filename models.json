@@ -8,6 +8,7 @@
   "support": {
     "email": "sales@aaronalphax.com",
     "timezone": "UTC+8",
+    "whatsapp_inquiry_channel": "Available via website Support button (prefilled B2B qualification template; inquiry channel only, not 24/7 live staffing and no guaranteed response time).",
     "note": "Support hours and any SLA exist only in a signed annex."
   },
   "live": [],
@@ -115,10 +116,16 @@
   "on_request": [
     {
       "id": "deepseek",
+      "provider": "DeepSeek",
+      "official_family": "DeepSeek API family (e.g. deepseek-flash, deepseek-v4-pro)",
+      "modality": "text-and-reasoning",
       "status": "on_request_not_sold"
     },
     {
       "id": "qwen",
+      "provider": "Alibaba Cloud (Model Studio)",
+      "official_family": "Qwen model family",
+      "modality": "text-and-multimodal",
       "status": "on_request_not_sold"
     },
     {
@@ -126,11 +133,56 @@
       "status": "not_open_not_sold_register_interest_only"
     }
   ],
+  "evaluation_not_connected": [
+    {
+      "provider": "ByteDance Seed",
+      "official_family": "Seedance (Video), Seedream (Image)",
+      "modality": "video-and-image",
+      "status": "not_connected_under_evaluation",
+      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+    },
+    {
+      "provider": "Kuaishou",
+      "official_family": "Kling AI",
+      "modality": "video-and-image",
+      "status": "not_connected_under_evaluation",
+      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+    },
+    {
+      "provider": "MiniMax",
+      "official_family": "Hailuo / MiniMax Video & Image",
+      "modality": "video-and-image",
+      "status": "not_connected_under_evaluation",
+      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+    },
+    {
+      "provider": "ShengShu Technology",
+      "official_family": "Vidu",
+      "modality": "video-and-image",
+      "status": "not_connected_under_evaluation",
+      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+    },
+    {
+      "provider": "Tencent",
+      "official_family": "Hunyuan Video & Image",
+      "modality": "video-and-image",
+      "status": "not_connected_under_evaluation",
+      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+    },
+    {
+      "provider": "Zhipu AI (Z.ai)",
+      "official_family": "GLM-Image, CogVideoX",
+      "modality": "image-and-video",
+      "status": "not_connected_under_evaluation",
+      "note": "Demand scoping only; no gateway integration, upstream authorization, pricing, or support claimed."
+    }
+  ],
   "status_levels": {
     "live": "Callable status, authorization, charging and failed-job treatment require route-specific written confirmation and an actual test before activation.",
     "preview": "Named in writing before use; never silently substituted for the selected ID.",
     "onboarding": "Catalogue label only; callable status and charging require written confirmation and actual test.",
     "on_request": "Requires written confirmation and actual test before activation.",
+    "evaluation_not_connected": "Publicly documented provider/family tracked for enterprise demand scoping only; not connected, not authorized, and not sold.",
     "deprecated": "Dated on the changelog before removal."
   },
   "promotion_gates": [
