@@ -65,6 +65,7 @@
       open: function () {
         window.open(WA_BASE, '_blank', 'noopener,noreferrer');
       },
+      close: function () {},
       getWhatsAppHref: function () {
         return WA_BASE;
       }

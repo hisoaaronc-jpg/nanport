@@ -2,7 +2,7 @@
   "provider": "Nanhai Data Port",
   "base_url": "https://api.aaronalphax.com/v1",
   "last_catalogue_reviewed": "2026-12-26",
-  "catalogue_notice": "Clients may ask about any specific model below. Model availability, route, pricing, and authorization are confirmed in writing and tested before activation.",
+  "catalogue_notice": "Clients may inquire about the models below. IDs, endpoints, parameters and capabilities are catalogue descriptions, not proof of availability, authorization, charging or supported features. Confirm in writing and test each selected route before activation.",
   "terms": "Tiered pricing and Paid Pilot scope confirmed in a written Order Form. Overseas contracting/receiving entity preference, settlement currency, and invoicing availability are confirmed in writing before signature or payment.",
   "version_pinning": "Exact model-ID pinning, version-change notice, and ledger logging are governed by the executed Order Form and onboarding verification.",
   "upstream_technical_meetings": "We can coordinate a technical meeting with upstream engineering teams when required during technical scoping or onboarding; this does not imply reseller authorization or guaranteed access.",
@@ -21,7 +21,7 @@
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
-      "metering": "Confirmed in the signed Order Form and verified during onboarding",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "durations_seconds": [
           4,
@@ -47,7 +47,7 @@
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
-      "metering": "Confirmed in the signed Order Form and verified during onboarding",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "durations_seconds": [
           4,
@@ -72,7 +72,7 @@
       "endpoint": "POST /v1/images",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/images/{id}",
-      "metering": "Confirmed in the signed Order Form and verified during onboarding",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "catalogue_limits": {
         "output_sizes": [
           "1K",
@@ -91,7 +91,7 @@
       "endpoint": "POST /v1/chat/completions",
       "completion": "synchronous",
       "streaming": false,
-      "metering": "Confirmed in the signed Order Form and verified during onboarding",
+      "metering": "To be confirmed in the signed Order Form and verified during onboarding",
       "docs_url": "https://aaronalphax.com/models/Xing4.1-Preview/",
       "catalogue_listed_date": "2026-12-23"
     }
