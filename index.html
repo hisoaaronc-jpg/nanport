@@ -175,7 +175,7 @@ h3{
 
 /* Screen 1: Hero */
 .hero{
-  padding:88px 0 92px;
+  padding:56px 0 72px;
   border-bottom:1px solid var(--line);
 }
 .hero-grid{
@@ -185,19 +185,19 @@ h3{
   align-items:start;
 }
 .hero-copy{
-  margin-top:24px;
+  margin-top:20px;
   display:grid;
-  gap:14px;
+  gap:10px;
   max-width:60ch;
 }
 .hero-copy p{
   color:var(--muted);
-  font-size:17.5px;
-  line-height:1.65;
+  font-size:16.5px;
+  line-height:1.55;
 }
 .hero-copy p strong{color:var(--ink);font-weight:500}
 .hero-cta-wrap{
-  margin-top:34px;
+  margin-top:24px;
 }
 .cta-primary{
   display:inline-flex;
@@ -669,8 +669,8 @@ footer{
           </div>
         </div>
 
-        <aside class="summary-card" aria-label="Verified operating scope">
-          <div class="summary-head">Verified Operating Scope</div>
+        <aside class="summary-card" aria-label="Service overview">
+          <div class="summary-head">Service Overview</div>
           <dl class="summary-list">
             <div class="summary-item">
               <dt>Service Positioning</dt>
@@ -685,7 +685,7 @@ footer{
               <dd class="muted">Established connections with Alibaba Cloud, China Telecom, and related parties; authorization scope and eligible routes are confirmed in writing per Order Form.</dd>
             </div>
             <div class="summary-item">
-              <dt>Current Verified Live IDs</dt>
+              <dt>Model IDs Listed by the Gateway</dt>
               <dd>
                 <div class="model-chips">
                   <span class="chip"><span class="dot"></span>wan3.0-video</span>
@@ -701,7 +701,7 @@ footer{
             </div>
           </dl>
           <div class="summary-note">
-            Additional model families are confirmed in writing before activation. Inspect the live catalogue at <a href="/models/">/models/</a>.
+            A listing does not verify production availability. Confirm model access and authorization in writing before activation; inspect the catalogue at <a href="/models/">/models/</a>.
           </div>
         </aside>
       </div>
@@ -992,7 +992,7 @@ footer{
 
         <details class="faq-item">
           <summary>How is data compliance handled, and where does request data go?</summary>
-          <p>API requests for Chinese AI models are transmitted to upstream model providers in China for inference. Exact data routes, retention rules, training policies, and sub-processors are documented in writing for each approved model before activation. Do not submit data outside the scope defined in your signed DPA.</p>
+          <p>Data routes, including any processing in China, retention rules, training policies, and sub-processors must be confirmed in writing for each approved model before activation. Do not submit data outside the scope defined in your signed DPA.</p>
         </details>
 
         <details class="faq-item">
@@ -1038,7 +1038,7 @@ footer{
         </div>
 
         <div class="form-card">
-          <form id="inquiry-form" novalidate>
+          <form id="inquiry-form">
             <div class="form-grid">
               <div class="field">
                 <label for="f-company">Company Legal Name *</label>
