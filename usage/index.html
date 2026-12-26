@@ -120,8 +120,8 @@ textarea{min-height:76px;resize:vertical}
 
 <section id="recommendSection">
 <div class="kick">Semi-custom setup</div>
-<h2>Which live model fits the job?</h2>
-<p class="sub">A short, deterministic check against the four models that are live today. It will tell you plainly when a requirement cannot be delivered yet, instead of selling around it.</p>
+<h2>Which catalogue-listed model fits the job?</h2>
+<p class="sub">A short, deterministic check against the four catalogue-listed model IDs. Model availability and authorization require written confirmation and testing before activation; this tool also flags unsupported capabilities upfront.</p>
 <div id="habit2" class="sub" style="margin-top:10px"></div>
 <div class="formgrid">
 <label>What are you making?<select id="rTask">
@@ -150,7 +150,7 @@ textarea{min-height:76px;resize:vertical}
 </section>
 </div>
 </main>
-<footer><div class="wrap">Support and refunds:  · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/contract/">Contract</a></div></footer>
+<footer><div class="wrap">Support: <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/contract/">Contract</a></div></footer>
 
 <script>
 "use strict";
@@ -334,7 +334,7 @@ $("snapshot").onclick=async()=>{
   await addDocument({kind:"statement",title:"Usage statement snapshot, "+day(end),reference,note:"Snapshot saved from the usage page. Billing unit: calls. Token count only where a text model returned one."},"Statement snapshot saved to your archive.");
 };
 
-/* Semi-custom recommendation: four live models, deterministic rules */
+/* Semi-custom recommendation: four catalogue-listed model IDs, deterministic rules */
 const taskOutput={ad:"video",broll:"video",social:"video",poster:"image",copy:"text",multilingual:"text",other:"video"};
 const taskNames={ad:"Advertising mood film",broll:"Product-scene B-roll / empty shots",social:"Social short video",poster:"Poster or key visual",copy:"Copy or script",multilingual:"Multilingual text",other:"Something else"};
 function syncRecommendForm(){
@@ -368,7 +368,7 @@ function apiExample(model,out){
     const body={model,prompt:prompts[$("rTask").value]||prompts.poster,resolution:quality,aspect_ratio:ratio};
     return "curl https://api.aaronalphax.com/v1/images \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '"+JSON.stringify(body)+"'\n\n# Poll the returned job until it is completed\ncurl https://api.aaronalphax.com/v1/images/JOB_ID \\\n  -H \"Authorization: Bearer YOUR_API_KEY\"";
   }
-  const ask=$("rTask").value==="multilingual"?"Translate and adapt the following product copy for Thai and English readers, keeping claims factual: PASTE_YOUR_TEXT":"Draft a concise script and shot list for a short product film. Audience, offer and tone: PASTE_YOUR_BRIEF";
+  const ask=$("rTask").value==="multilingual"?"Translate and adapt the following product copy for Thai and English readers, keeping claims factual: PASTE_YOUR_TEXT":"Draft a concise commercial script and scene outline. Audience, offer and tone: PASTE_YOUR_BRIEF";
   const body={model,messages:[{role:"user",content:ask}]};
   return "curl https://api.aaronalphax.com/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '"+JSON.stringify(body)+"'";
 }
@@ -378,13 +378,13 @@ $("recommend").onclick=()=>{
   let model,why,alternative="";
   if(out==="video"){
     if(priority==="quality"){model="wan3.0-video-prime";why="Text-to-video, prime tier. You put final quality first, so pilot the prime tier on one representative prompt before committing volume."}
-    else{model="wan3.0-video";why="Text-to-video. Start with the standard live model for turnaround, volume or a simple integration, then compare the same prompt on the prime tier only if the pilot asks for it."}
+    else{model="wan3.0-video";why="Text-to-video. Start with the standard catalogue-listed model ID for turnaround, volume or a simple integration, then compare the same prompt on the prime tier only if the pilot asks for it."}
     alternative="A text-to-video mood film or empty-scene B-roll with no exact product, logo, recurring character or real face; add your real product footage, packshot and logo in your own edit.";
   }else if(out==="image"){
     model="wan2.7-image-pro";why="Text-to-image for posters, key visuals and scene concepts. Leave clean space in the prompt and set headline and logo yourself in layout, where they stay exact.";
     alternative="A text-to-image background or concept visual, with the real product, logo and type composited afterwards in your design tool.";
   }else{
-    model="Xing4.1-Preview";why="Live text model for scripts, copy, shot lists and multilingual drafts. Human review still owns claims, legal wording and final tone.";
+    model="Xing4.1-Preview";why="Catalogue-listed text model ID for scripts, copy, scene outlines and multilingual drafts. Human review still owns claims, legal wording and final tone.";
     alternative="Use text first to lock the script, shot list and claims, then shoot or generate only the scenes that do not depend on the unsupported requirement.";
   }
   const settings=[
@@ -395,21 +395,21 @@ $("recommend").onclick=()=>{
     "Volume: "+$("rVolume").selectedOptions[0].textContent,
     "Priority: "+$("rPriority").selectedOptions[0].textContent,
     hard.length?"Requirements flagged: "+hard.join("; "):"No unsupported requirements flagged",
-    (hard.length?"Closest live alternative: ":"Recommended live model: ")+model
+    (hard.length?"Closest catalogue-listed alternative: ":"Suggested catalogue-listed model ID: ")+model
   ].filter(Boolean);
   const habit=habitText();
   const subject="Semi-custom model setup: "+taskNames[task];
   const body="Hello Nanhai Data Port,\n\nI would like to discuss a semi-custom setup.\n\n"+settings.join("\n")+(habit?"\n"+habit:"")+"\n\nAccount email: "+((currentUser()||{}).email||"")+"\nWhat I need next: \n";
-  const mailto="/";
+  const mailto="mailto:sales@aaronalphax.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   lastRecommendation={model,out,hard};
   $("recommendResult").innerHTML=
     '<div class="card result">'+
-    (hard.length?'<span class="pill warn">Cannot deliver as specified today</span><h3 style="margin-top:10px">Plainly: not yet.</h3><p style="margin-top:8px">The live gateway does not deliver '+E(hard.join("; "))+'. We will not promise image-to-video, character consistency, exact product or logo fidelity, or a real person’s face. The honest alternative is: '+E(alternative)+"</p>":
-                 '<span class="pill">Live today</span><h3 style="margin-top:10px">'+E(model)+"</h3>")+
-    (hard.length?'<h3 style="font-family:inherit;font-size:16px;margin-top:18px">Closest live alternative: '+E(model)+"</h3>":"")+
+    (hard.length?'<span class="pill warn">Cannot deliver as specified today</span><h3 style="margin-top:10px">Plainly: not yet.</h3><p style="margin-top:8px">This gateway does not deliver '+E(hard.join("; "))+'. We will not promise image-to-video, character consistency, exact product or logo fidelity, or a real person’s face. The honest alternative is: '+E(alternative)+"</p>":
+                 '<span class="pill">Catalogue-listed (confirm in writing &amp; test)</span><h3 style="margin-top:10px">'+E(model)+"</h3>")+
+    (hard.length?'<h3 style="font-family:inherit;font-size:16px;margin-top:18px">Closest catalogue-listed alternative: '+E(model)+"</h3>":"")+
     '<p style="margin-top:8px">'+E(why)+"</p>"+
     (habit?'<p style="margin-top:8px">'+E(habit)+" That history is shown for context; the recommendation above follows the job you just described.</p>":"")+
-    '<p class="muted" style="margin-top:10px">Suggested start: '+(volume==="high"?"one representative pilot first, approve the look, then scale variants.":volume==="weekly"?"approve one pilot and a reusable prompt pattern before weekly output.":"one pilot, judged on the actual output.")+' Billing is per call; confirm scope and commercial terms by email before volume.</p>'+
+    '<p class="muted" style="margin-top:10px">Suggested start: '+(volume==="high"?"one bounded Paid Pilot first, verify output, then scale variants.":volume==="weekly"?"run one bounded Paid Pilot and a reusable prompt pattern before weekly output.":"one bounded Paid Pilot, judged on the actual output.")+' Metering, availability, and commercial terms are confirmed in a written Order Form before volume.</p>'+
     "<pre id=\"apiExample\">"+E(apiExample(model,out))+"</pre>"+
     '<p class="row" style="margin-top:14px"><button class="btn ghost sm" id="copyExample">Copy API example</button><a class="btn gold sm" href="'+E(mailto)+'">Email us about this setup</a></p>'+
     '<p class="muted">The email is pre-filled with the task summary above. Add anything we should know before sending.</p></div>';

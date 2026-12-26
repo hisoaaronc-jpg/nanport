@@ -151,7 +151,7 @@
                   },
                   "resolution": {
                     "type": "string",
-                    "description": "720p verified end to end on this gateway. Other values only where confirmed in your signed annex.",
+                    "description": "Resolutions and availability require written confirmation in your signed annex and onboarding test verification.",
                     "enum": [
                       "720p",
                       "1080p"
@@ -310,7 +310,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Status; refunded when failed",
+            "description": "Job status; failed-call billing treatment follows the signed Order Form",
             "content": {
               "application/json": {
                 "schema": {
@@ -358,7 +358,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Status; refunded when failed",
+            "description": "Job status; failed-call billing treatment follows the signed Order Form",
             "content": {
               "application/json": {
                 "schema": {
@@ -423,7 +423,7 @@
             "type": "string"
           }
         },
-        "description": "Async job. Poll the poll URL until status is terminal; a failed job is refunded or not deducted and appears that way on the statement."
+        "description": "Async job. Poll the poll URL until status is terminal; failed-call billing treatment and statement fields follow the signed Order Form and are verified during onboarding tests."
       },
       "Error": {
         "type": "object",

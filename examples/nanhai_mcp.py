@@ -10,7 +10,7 @@ def call(method,path,body=None):
     except urllib.error.HTTPError as e: return {"error":e.code,"body":e.read().decode()[:500]}
     except Exception as e: return {"error":"transport","body":str(e)[:300]}
 TOOLS=[
- {"name":"list_models","description":"Live catalogue of Chinese models. Four live: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview.","inputSchema":{"type":"object","properties":{}}},
+ {"name":"list_models","description":"Inspect the gateway model catalogue (GET /v1/models). Listed IDs (wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview) require written confirmation and testing before activation.","inputSchema":{"type":"object","properties":{}}},
  {"name":"chat","description":"Text chat via Xing4.1-Preview. Requires NANHAI_API_KEY.","inputSchema":{"type":"object","required":["prompt"],"properties":{"prompt":{"type":"string"},"max_tokens":{"type":"integer"}}}},
  {"name":"create_video","description":"Text-to-video job (async). Text only; image-to-video is not open.","inputSchema":{"type":"object","required":["prompt"],"properties":{"prompt":{"type":"string"},"model":{"type":"string","enum":["wan3.0-video","wan3.0-video-prime"]},"duration":{"type":"integer","enum":[4,5,6,8,10]},"aspect_ratio":{"type":"string"},"resolution":{"type":"string","enum":["720p","1080p"]}}}},
  {"name":"create_image","description":"Text-to-image job (async), wan2.7-image-pro.","inputSchema":{"type":"object","required":["prompt"],"properties":{"prompt":{"type":"string"},"aspect_ratio":{"type":"string"},"resolution":{"type":"string","enum":["1K","2K","4K"]}}}},

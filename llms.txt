@@ -1,6 +1,6 @@
 # Nanhai Data Port
 
-> Cross-border Chinese AI model access and cost-optimization service provider operated by Guangzhou Xinqiao Technology Development Company Limited. Compliant access, multi-model routing, formal invoicing, and usage optimization governed by a written Order Form.
+> Cross-border Chinese AI model access and cost-optimization service provider operated by Guangzhou Xinqiao Technology Development Company Limited. Cross-border routing, formal invoicing, and usage optimization with compliance and authorization scope confirmed in a written Order Form before activation.
 
 ## Catalogue-listed model IDs
 

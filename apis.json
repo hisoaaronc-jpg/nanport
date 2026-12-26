@@ -8,7 +8,7 @@
   "apis": [
     {
       "name": "Nanhai Data Port API",
-      "description": "Cross-border API access to approved Chinese AI models for overseas enterprises. Catalogue-listed IDs: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Availability, authorization, and tier or Paid Pilot scope require written confirmation and testing before activation.",
+      "description": "Cross-border API access to contracted Chinese AI models for overseas enterprises. Catalogue-listed IDs: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Availability, authorization, compliance scope, and tier or Paid Pilot terms require written confirmation and testing before activation.",
       "humanURL": "https://aaronalphax.com/developers/",
       "baseURL": "https://api.aaronalphax.com",
       "properties": [

@@ -30,7 +30,7 @@ The models page lists China's leading families in one catalogue: Additional Chin
 
 - Pricing is tiered by committed usage and model mix (Paid Pilot, Growth Tier, Annual Enterprise Tier), confirmed in a written Order Form before payment.
 - Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
-- A bounded Paid Pilot is available for validation; exact pilot amount, duration, eligible models, and credit/refund treatment are stated in the Pilot Order Form. Before any contract, verify the route yourself: public catalogue, live status, measured data and labelled samples.
+- A bounded Paid Pilot is available for validation; exact pilot amount, duration, eligible models, and credit/refund treatment are stated in the Pilot Order Form. Before any contract, inspect the public catalogue, gateway status, measured data, and dated observations.
 
 - Review boundary: named contracting party, receiving account, metering, settlement and model substitution rules are verified in the signed document set; catalogue status alone is not end-to-end proof.
 
@@ -64,7 +64,7 @@ The models page lists China's leading families in one catalogue: Additional Chin
 - [Route data](https://aaronalphax.com/data/routes/)
 - [RSS](https://aaronalphax.com/feed.xml)
 
-- [Architecture](https://aaronalphax.com/architecture/) — five-element self-audit with honest scores; fire (first real order) is zero until it happens.
+- [Architecture](https://aaronalphax.com/architecture/) — service and governance layers separating public documentation from written commercial commitments.
 - [Chinese AI API for US teams](https://aaronalphax.com/chinese-ai-api-for-us-teams/) — remote enterprise contract, English documents.
 - [Enterprise Wan video API](https://aaronalphax.com/wan-video-api-enterprise/) — qualification, contract, prepayment, ledger.
 
@@ -89,14 +89,14 @@ A prior metering check is not a current availability or authorization guarantee.
 
 - [Qualify](https://aaronalphax.com/qualify/) — company, use case, volume; fit or no fit in writing.
 
-- [Failed calls are refunded](https://aaronalphax.com/notes/failed-calls-refunded/)
+- [Failed calls: treatment recorded](https://aaronalphax.com/notes/failed-calls-refunded/)
 
 - [One key, one contract, one ledger](https://aaronalphax.com/notes/one-key-one-ledger/)
 
 - [DeepSeek API enterprise](https://aaronalphax.com/deepseek-api-enterprise/) — DeepSeek chat and reasoning on request, confirmed in writing before quota opens.
 - [Image-to-video API](https://aaronalphax.com/image-to-video-api/) — image-to-video is not represented as available here; register interest only. Text-to-video remains a catalogue route pending authorization and test.
 
-- [Architecture](https://aaronalphax.com/architecture/) — five-element self-audit, honest scores, what is missing stated plainly.
+- [Architecture](https://aaronalphax.com/architecture/) — operational layers and pre-activation verification boundaries.
 - [Changelog](https://aaronalphax.com/changelog/) — dated model-status notes; status labels do not replace written authorization and actual testing.
 - [models.json](https://aaronalphax.com/models.json) — machine-readable catalogue of four listed routes and their verification boundary; no silent substitution is intended.
 
@@ -129,7 +129,7 @@ A prior metering check is not a current availability or authorization guarantee.
 - Catalogue-listed: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Listing alone does not establish callable status.
 - Availability, onboarding, charging and on-request treatment are confirmed in writing and by actual test before activation.
 - Image-to-video, DeepSeek and Qwen are not sold as live today.
-- No silent substitution, including version swaps under the same model name. The served model is pinned in the ledger.
+- Model-substitution and change-notice rules (including version swaps under the same model name) and ledger fields are governed by the signed Order Form and verified during onboarding tests.
 - Failed-job refunds, unused-balance treatment and settlement route are confirmed in the signed Order Form; no universal refund or settlement promise is made here.
 - Data flow and processing location require route-specific written confirmation before activation. No no-training, zero-retention, SOC 2 or ISO claim is published without a signed basis.
 - Polling is the supported completion mechanism. No webhook or idempotency-key guarantee is published; a signed annex controls where granted.
