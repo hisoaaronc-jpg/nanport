@@ -25,7 +25,7 @@
 <div id="pw2wrap" style="display:none"><label><span data-i="password2">Confirm password</span><input id="pw2" type="password" autocomplete="new-password"></label></div>
 <button class="btn" id="go" style="width:100%;margin-top:18px">Sign in</button>
 <div class="msg" id="authMsg"></div>
-<p class="sub" style="margin-top:12px;font-size:13.5px">This account form requests an email address and password. Access, verification requirements and eligible models must be confirmed before activation.</p>
+<p class="sub" style="margin-top:12px;font-size:13.5px">Authenticated account and key-management functionality has not yet been verified end to end. Confirm the data terms before submitting credentials; do not submit production or sensitive data.</p>
 
 <div class="card" style="margin-top:18px;text-align:left">
 <h3>Enterprise contract, payment &amp; credentials</h3>
@@ -71,15 +71,9 @@
 </section>
 
 <section>
-<h2 data-i="quickstart">Quick start</h2>
-<p class="sub" data-i="base_url">Base URL: <code>https://api.aaronalphax.com/v1</code>, OpenAI-compatible.</p>
-<pre>curl https://api.aaronalphax.com/v1/videos \
-  -H "Authorization: Bearer YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"wan3.0-video","prompt":"A lighthouse at dusk, ships on a calm sea","duration":4,"resolution":"720p","aspect_ratio":"16:9"}'
-
-# then poll until completed, and download the clip
-curl https://api.aaronalphax.com/v1/videos/JOB_ID -H "Authorization: Bearer YOUR_API_KEY"</pre>
+<h2 data-i="quickstart">Public catalogue</h2>
+<p class="sub" data-i="base_url">The public catalogue can be inspected below. No model is verified for production; do not send sensitive data.</p>
+<pre>curl https://api.aaronalphax.com/v1/models</pre>
 <h3 style="font-family:inherit;font-size:16px;margin-top:22px" data-i="available_models">Catalogue-listed model IDs — availability requires confirmation and testing</h3>
 <table><tbody id="models"></tbody></table>
 </section>
@@ -136,8 +130,8 @@ window.I18N={
  "new_key_once": "Your new key is shown only once. Copy and save it now:",
  "copy": "Copy",
  "copied": "Copied",
- "quickstart": "Quick start",
- "base_url": "Base URL: <code>https://api.aaronalphax.com/v1</code>, OpenAI-compatible.",
+ "quickstart": "Public catalogue",
+ "base_url": "The public catalogue can be inspected below. No model is verified for production; do not send sensitive data.",
  "available_models": "Catalogue-listed model IDs — availability requires confirmation and testing",
  "recent_calls": "Recent calls",
  "support_refunds": "Support and refunds: ",
@@ -145,7 +139,7 @@ window.I18N={
  "error": "Error ",
  "refunded": "Refunded",
  "received": "Received",
- "no_payments": "No top-up records yet",
+ "no_payments": "No payment records returned",
  "zero_balance": "Balance information is unavailable or zero. Confirm payment and access terms before proceeding.",
  "delete": "Delete",
  "no_keys": "No keys yet. Use Generate new key above.",
@@ -171,7 +165,7 @@ $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"&&mode==="login")$("go"
 function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
 $("logout").onclick=logout;
 function renderDash(){const d=lastData;if(!d)return;const u=d.user;$("who").textContent=u.email;$("bal").textContent=u.balance_calls;$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
-$("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString("en-US")}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${t(x.status==="refund"?"refunded":"received")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`;$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
+$("pays").innerHTML=(d.payments||[]).length?d.payments.map(x=>`<tr><td>${new Date(x.at).toLocaleString("en-US")}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${E(x.status||"—")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`;$("used").textContent=u.used_calls;$("kcount").textContent=d.keys.length;
 $("topupNote").textContent=(u.balance_calls>0||u.balance_cents>0)?"":t("zero_balance");
 $("keys").innerHTML=d.keys.length?d.keys.map(k=>`<tr><td>${E(k.name)}</td><td style="font-family:monospace;font-size:12.5px">${E(k.key)}</td><td>${k.used_calls}</td><td><button class="btn ghost sm" data-del="${E(k.id)}">${t("delete")}</button></td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--mut)">${t("no_keys")}</td></tr>`;
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirm_delete")))return;await call("/api/user/keys/"+b.dataset.del,{method:"DELETE"});load()});
@@ -187,5 +181,5 @@ document.addEventListener("langchange",()=>{setMode(mode);renderModels();renderD
 if(location.hash==="#register")setMode("reg");else setMode("login");
 if(tok)show();else $("authBox").style.display="block";
 </script>
-<script src="/support-widget.js?v=20261226a" defer></script>
+<script src="/support-widget.js?v=20261226b" defer></script>
 </body></html>

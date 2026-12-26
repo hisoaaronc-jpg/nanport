@@ -27,7 +27,7 @@
       '',
       'Upfront terms acknowledged:',
       '- Genuine B2B inquiry evaluating a paid pilot or contracted prepaid usage (not price-only comparison or credit/deferred payment).',
-      '- Model availability, upstream authorization scope, pricing, DPA/data routing, and SLA are confirmed strictly in writing before activation.'
+      '- Model availability, upstream authorization scope, pricing, DPA/data routing, and SLA require written confirmation and verification before activation.'
     ].join('\n');
   }
 
@@ -125,7 +125,7 @@
     badgeDot.className = 'ndp-badge-dot';
     badgeDot.setAttribute('aria-hidden', 'true');
     badge.appendChild(badgeDot);
-    badge.appendChild(document.createTextNode('Online · WhatsApp'));
+    badge.appendChild(document.createTextNode('WhatsApp'));
 
     titleRow.appendChild(title);
     titleRow.appendChild(badge);
@@ -144,7 +144,7 @@
     // Disclosure
     var disclosure = document.createElement('p');
     disclosure.className = 'ndp-disclosure';
-    disclosure.textContent = 'Direct WhatsApp inquiry channel for overseas business teams (no email required). This is an inquiry channel, not 24/7 live staffing and with no guaranteed response time.';
+    disclosure.textContent = 'Direct WhatsApp inquiry channel for overseas business teams (no email required). This is an inquiry channel; live availability is not monitored and no response time is guaranteed.';
     panel.appendChild(disclosure);
 
     // Upfront terms
@@ -156,7 +156,7 @@
     var termsList = document.createElement('ul');
     [
       'B2B prepaid & written contract basis only (no price-only quotes, vendor-financed credit, or unpaid trials).',
-      'Model availability, upstream authorization, unit pricing, DPA/data flow, and SLA are confirmed strictly in writing before activation.'
+      'Model availability, upstream authorization, unit pricing, DPA/data flow, and SLA require written confirmation and verification before activation.'
     ].forEach(function (txt) {
       var li = document.createElement('li');
       li.textContent = txt;
@@ -268,7 +268,7 @@
     trigger.className = 'ndp-trigger';
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', 'ndp-support-panel');
-    trigger.setAttribute('aria-label', 'Open Support WhatsApp inquiry panel (Online)');
+    trigger.setAttribute('aria-label', 'Open Support WhatsApp inquiry panel');
 
     var dot = document.createElement('span');
     dot.className = 'ndp-dot';
@@ -283,7 +283,7 @@
 
     var statusSpan = document.createElement('span');
     statusSpan.className = 'ndp-status-txt';
-    statusSpan.textContent = 'Online';
+    statusSpan.textContent = 'WhatsApp';
 
     trigger.appendChild(dot);
     trigger.appendChild(labelSpan);

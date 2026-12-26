@@ -55,7 +55,7 @@
 </section>
 
 <section style="border:0;padding-top:30px">
-<h2 data-i="payments">Top-ups and refunds</h2>
+<h2 data-i="payments">Payment records returned by the account endpoint</h2>
 <table><thead><tr><th data-i="th_time">Time</th><th data-i="th_amount">Amount</th><th data-i="th_status">Status</th></tr></thead><tbody id="pays"></tbody></table>
 <p class="sub" style="margin-top:14px" data-i="usd_note">Settlement currency, payment route, beneficiary and available statement fields must be confirmed in the signed Order Form and invoice before payment. For questions, contact sales@aaronalphax.com.</p>
 </section>
@@ -104,13 +104,13 @@ window.I18N={
  "th_amount": "Amount",
  "th_charge": "Charge",
  "recent_calls": "Call details",
- "payments": "Top-ups and refunds",
+ "payments": "Payment records returned by the account endpoint",
  "usd_note": "Settlement currency, payment route, beneficiary and available statement fields must be confirmed in the signed Order Form and invoice before payment. For questions, contact sales@aaronalphax.com.",
  "support_refunds": "Support and refunds: ",
  "error": "Error ",
  "refunded": "Refunded",
  "received": "Received",
- "no_payments": "No top-up records yet",
+ "no_payments": "No payment records returned",
  "no_logs": "No calls yet",
  "charge_missing": "Per-call charge amounts were not returned. Confirm the available statement fields and billing terms in your signed Order Form.",
  "as_of": "As of "
@@ -143,7 +143,7 @@ const hasCharge=logs.some(l=>chargeCents(l)!==null);
 $("thCharge").style.display=hasCharge?"":"none";
 $("chargeNote").textContent=hasCharge?"":t("charge_missing");
 $("logs").innerHTML=logs.length?logs.map(l=>{const c=chargeCents(l);return `<tr><td>${new Date(l.at).toLocaleString("en-US")}</td><td>${E(l.model||l.path)}</td><td>${E(l.status)}</td>${hasCharge?`<td>${c===null?"—":"$"+(c/100).toFixed(4)}</td>`:""}</tr>`}).join(""):`<tr><td colspan="${hasCharge?4:3}" style="color:var(--mut)">${t("no_logs")}</td></tr>`;
-$("pays").innerHTML=pays.length?pays.map(x=>`<tr><td>${new Date(x.at).toLocaleString("en-US")}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${t(x.status==="refund"?"refunded":"received")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`}
+$("pays").innerHTML=pays.length?pays.map(x=>`<tr><td>${new Date(x.at).toLocaleString("en-US")}</td><td>${x.amount_cents<0?"-":""}$${(Math.abs(x.amount_cents)/100).toFixed(2)}</td><td>${E(x.status||"—")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_payments")}</td></tr>`}
 $("csv").onclick=()=>{if(!lastData)return;const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
 const lines=[["type","time","model","status","amount_usd"].join(",")];
 (lastData.logs||[]).forEach(l=>{const c=chargeCents(l);lines.push(["call",q(new Date(l.at).toISOString()),q(l.model||l.path),q(l.status),c===null?"":(c/100).toFixed(4)].join(","))});
@@ -153,5 +153,5 @@ async function show(){$("authBox").style.display="none";$("dash").style.display=
 document.addEventListener("langchange",render);
 if(tok)show();else $("authBox").style.display="block";
 </script>
-<script src="/support-widget.js?v=20261226a" defer></script>
+<script src="/support-widget.js?v=20261226b" defer></script>
 </body></html>

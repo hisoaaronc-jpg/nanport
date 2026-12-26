@@ -46,7 +46,7 @@ textarea{min-height:76px;resize:vertical}
 <main class="wrap">
 <div id="authBox" class="auth" style="display:none">
 <h2>Sign in first</h2>
-<p class="sub" style="margin-top:10px">Your usage, balance and document archive are private to your account. Sign in or register in the console, then return to this page.</p>
+<p class="sub" style="margin-top:10px">Account and archive functionality has not been verified end to end. Confirm the data terms before entering credentials.</p>
 <p style="margin-top:18px"><a class="btn" href="/console/">Go to console</a></p>
 </div>
 
@@ -97,18 +97,18 @@ textarea{min-height:76px;resize:vertical}
 <section id="archiveSection">
 <div class="kick">Document archive</div>
 <h2>Document archive</h2>
-<p class="sub">This page attempts to load an account-specific metadata index. Its authenticated availability has not yet been verified. An archive record is not a support ticket or request for review. Online submission and approval workflows for invoices, SLA incidents, refunds and contracts are not available. Use <a href="/#contact">WhatsApp or email</a> to discuss your requirements; written terms remain subject to confirmation.</p>
-<p class="row" style="margin-top:14px"><a class="btn ghost sm" href="/contract/">Open contract</a><a class="btn ghost sm" href="/statement/">Open statement</a><button class="btn gold sm" id="snapshot">Save current usage snapshot to archive</button></p>
+<p class="sub">This page attempts to read account metadata; the endpoint, persistence and human review have not been verified. Saving and deleting are disabled pending verification. An archive record is not a support ticket or request for review. Online submission and approval workflows for invoices, SLA incidents, refunds and contracts are not available. Use <a href="/#contact">WhatsApp or email</a> to discuss your requirements; written terms remain subject to confirmation.</p>
+<p class="row" style="margin-top:14px"><a class="btn ghost sm" href="/contract/">Open contract</a><a class="btn ghost sm" href="/statement/">Open statement</a><button class="btn gold sm" id="snapshot" disabled>Snapshot saving unavailable pending verification</button></p>
 <div id="docNotice"></div>
 <div class="card" style="margin-top:18px">
-<h3>Add a record</h3>
+<h3>Metadata entry unavailable</h3>
 <div class="formgrid">
 <label>Type<select id="docKind"><option value="contract">Contract</option><option value="invoice">Invoice</option><option value="statement">Statement</option><option value="other">Other</option></select></label>
 <label>Title<input id="docTitle" maxlength="180" placeholder="e.g. Enterprise agreement, signed copy"></label>
 <label>Reference<input id="docReference" maxlength="300" placeholder="Contract or invoice reference"></label>
 </div>
 <label>Note<textarea id="docNote" maxlength="1000" placeholder="Where the original is kept, who confirmed it, or what it covers. No identity numbers."></textarea></label>
-<p style="margin-top:14px"><button class="btn sm" id="addDoc">Add to archive</button></p>
+<p style="margin-top:14px"><button class="btn sm" id="addDoc" disabled>Metadata saving unavailable pending verification</button></p>
 <div class="msg" id="docMsg"></div>
 </div>
 <div class="formgrid" style="max-width:520px">
@@ -118,7 +118,7 @@ textarea{min-height:76px;resize:vertical}
 <div class="scroll"><table><thead><tr><th>Saved</th><th>Type</th><th>Title</th><th>Reference</th><th>Note</th><th></th></tr></thead><tbody id="docs"></tbody></table></div>
 </section>
 
-<section id="recommendSection">
+<section id="recommendSection" style="display:none">
 <div class="kick">Semi-custom setup</div>
 <h2>Which catalogue-listed model fits the job?</h2>
 <p class="sub">A short, deterministic check against the four catalogue-listed model IDs. Model availability and authorization require written confirmation and testing before activation; this tool also flags unsupported capabilities upfront.</p>
@@ -230,7 +230,7 @@ function render(){
   $("entries").innerHTML=rows.length?rows.map(x=>"<tr><td>"+E(fmtTime(x.at))+"</td><td>"+E(x.kind||"call")+"</td><td>"+E(x.model||"—")+"</td><td>"+E(x.status??"—")+"</td><td>"+E(charged(x.charged_calls))+"</td><td>"+E(tokens(x.total_tokens))+"</td><td>"+(x.refunded===null||x.refunded===undefined?"—":x.refunded?"Yes":"No")+"</td></tr>").join(""):'<tr><td colspan="7" style="color:var(--mut)">No calls recorded.</td></tr>';
   const pays=(usage&&usage.payments)||(limited&&limited.payments)||[];
   $("pays").innerHTML=pays.length?pays.map(x=>"<tr><td>"+E(fmtTime(x.at))+"</td><td>"+E(money(x.amount_cents,x.currency))+"</td><td>"+E(x.status||"—")+"</td></tr>").join(""):'<tr><td colspan="3" style="color:var(--mut)">No payment records.</td></tr>';
-  $("snapshot").disabled=!usage;
+  $("snapshot").disabled=true;
   $("snapshot").title=usage?"":"Available when the full usage record is available";
 }
 async function loadUsage(){
@@ -285,14 +285,14 @@ function renderDocuments(){
   const kind=$("docFilter").value, q=$("docSearch").value.trim().toLowerCase();
   const rows=documents.filter(d=>(!kind||d.kind===kind)&&(!q||[d.title,d.reference,d.note,d.kind].join(" ").toLowerCase().includes(q)));
   $("docs").innerHTML=!docsAvailable?'<tr><td colspan="6" style="color:var(--mut)">Archive unavailable.</td></tr>':
-    rows.length?rows.map(d=>"<tr><td>"+E(fmtTime(d.created))+"</td><td>"+E(d.kind)+"</td><td>"+E(d.title)+"</td><td>"+E(d.reference||"—")+"</td><td>"+E(d.note||"—")+'</td><td><button class="btn ghost sm" data-doc-del="'+E(d.id)+'">Delete</button></td></tr>').join(""):
+    rows.length?rows.map(d=>"<tr><td>"+E(fmtTime(d.created))+"</td><td>"+E(d.kind)+"</td><td>"+E(d.title)+"</td><td>"+E(d.reference||"—")+"</td><td>"+E(d.note||"—")+'</td><td>Read only</td></tr>').join(""):
     '<tr><td colspan="6" style="color:var(--mut)">No records match.</td></tr>';
   document.querySelectorAll("[data-doc-del]").forEach(b=>b.onclick=async()=>{
     if(!confirm("Delete this archive record? The original document in your email is not affected."))return;
     try{await call("/api/user/documents/"+encodeURIComponent(b.dataset.docDel),{method:"DELETE"});await loadDocuments()}
     catch(e){if(e.status===401)signOut();else{$("docMsg").className="msg bad";$("docMsg").textContent="Could not delete that record. Please try again."}}
   });
-  $("addDoc").disabled=!docsAvailable;
+  $("addDoc").disabled=true;
 }
 async function loadDocuments(){
   if(!tok)return;
@@ -302,7 +302,7 @@ async function loadDocuments(){
   }catch(e){
     if(e.status===401){signOut();return}
     docsAvailable=false;documents=[];
-    notice("docNotice","The document archive is currently unavailable. Your usage above is unaffected; signed originals remain in your email thread. Use Refresh now to try again.");
+    notice("docNotice","The account metadata endpoint is unavailable. Keep your original documents independently; this page does not provide document storage or support tickets.");
   }
   renderDocuments();
 }
@@ -316,13 +316,13 @@ async function addDocument(payload,successText){
     m.className="msg good";m.textContent=successText;return true;
   }catch(e){
     if(e.status===401){signOut();return false}
-    m.className="msg bad";m.textContent="The archive could not save that record right now. Nothing was added.";return false;
+    m.className="msg bad";m.textContent="The request did not return a confirmed response. The record's state is unknown; check before retrying.";return false;
   }
 }
 $("addDoc").onclick=async()=>{
   const title=$("docTitle").value.trim();
   if(!title){$("docMsg").className="msg bad";$("docMsg").textContent="Give the record a title first.";return}
-  const ok=await addDocument({kind:$("docKind").value,title,reference:$("docReference").value.trim(),note:$("docNote").value.trim()},"Saved to your archive.");
+  const ok=await addDocument({kind:$("docKind").value,title,reference:$("docReference").value.trim(),note:$("docNote").value.trim()},"The endpoint returned a success response; persistence and human review are not verified.");
   if(ok){$("docTitle").value="";$("docReference").value="";$("docNote").value=""}
 };
 $("snapshot").onclick=async()=>{
@@ -331,7 +331,7 @@ $("snapshot").onclick=async()=>{
   const start=new Date(end.getTime()-days*86400000);
   const day=d=>d.toISOString().slice(0,10), t=usage.totals||{};
   const reference=day(start)+" to "+day(end)+" ("+days+" days) · entries "+(t.entries??"not recorded")+" · charged calls "+(t.charged_calls??"not recorded")+" · tokens returned "+(t.total_tokens??"not recorded")+" · refunded calls "+(t.refunded_calls??"not recorded");
-  await addDocument({kind:"statement",title:"Usage statement snapshot, "+day(end),reference,note:"Snapshot saved from the usage page. Billing unit: calls. Token count only where a text model returned one."},"Statement snapshot saved to your archive.");
+  await addDocument({kind:"statement",title:"Usage snapshot, "+day(end),reference,note:"Usage snapshot from the account page. Token count only where a model returned one."},"The endpoint returned a success response; persistence is not verified. This snapshot is not a billing statement.");
 };
 
 /* Semi-custom recommendation: four catalogue-listed model IDs, deterministic rules */
@@ -424,5 +424,5 @@ if(tok){
   $("authBox").style.display="flex";
 }
 </script>
-<script src="../game.js" defer></script><script src="/support-widget.js?v=20261226a" defer></script>
+<script src="../game.js" defer></script><script src="/support-widget.js?v=20261226b" defer></script>
 </body></html>
