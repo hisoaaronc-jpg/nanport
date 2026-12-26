@@ -3,7 +3,7 @@
   "info": {
     "title": "Nanhai Data Port Token Gateway",
     "version": "1.0.0",
-    "description": "One key to four live Chinese models: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Keys opened manually after contract and prepayment; no visitor quota. Charged per call, failed calls refunded. DeepSeek and image-to-video are on request only: not live, not callable, not sold until contracted and end-to-end tested. Errors return {\"error\":{\"message\":\"...\",\"type\":\"nanport_error\"}}.",
+    "description": "One key to four live Chinese models: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Keys opened manually after contract and prepayment; tiered pricing and Paid Pilot scope confirmed in a written Order Form. Charged per call, failed calls refunded. DeepSeek and image-to-video are on request only: not live, not callable, not sold until contracted and end-to-end tested. Errors return {\"error\":{\"message\":\"...\",\"type\":\"nanport_error\"}}.",
     "contact": {
       "name": "Nanhai Data Port",
       "email": "sales@aaronalphax.com",

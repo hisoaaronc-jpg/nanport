@@ -2,7 +2,7 @@
   "provider": "Nanhai Data Port",
   "base_url": "https://api.aaronalphax.com/v1",
   "last_verified": "2026-12-23",
-  "terms": "Enterprise minimum, confirmed in writing. Contract first, prepayment second, key third. No visitor quota.",
+  "terms": "Tiered pricing and Paid Pilot scope confirmed in a written Order Form. Contract first, invoice-matched prepayment second, provisioning third.",
   "version_pinning": "The exact model ID sent is pinned in the ledger as the served model. No silent substitution, including version swaps under the same model name.",
   "support": {
     "email": "sales@aaronalphax.com",

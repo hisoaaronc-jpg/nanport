@@ -1,398 +1,1142 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="4yClljgtJeMUfzXwpgJAWgns6ACjfSaz5ulAeKuitxY">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wan 3.0 &amp; Chinese Video Model API — Nanhai Data Port</title>
-<!-- seo:start -->
-<meta name="description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and Xing, for enterprise teams worldwide. Access follows contract and prepayment.">
+<title>China AI Model Access &amp; Cost Optimization — Nanhai Data Port</title>
+<meta name="description" content="Nanhai Data Port helps overseas teams access approved Chinese AI models with compliant cross-border API routing, structured settlement, and usage optimization.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://aaronalphax.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nanhai Data Port">
-<meta property="og:title" content="Wan 3.0 &amp; Chinese Video Model API — Nanhai Data Port">
-<meta property="og:description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and Xing, for enterprise teams worldwide. Access follows contract and prepayment.">
+<meta property="og:title" content="China AI Model Access &amp; Cost Optimization — Nanhai Data Port">
+<meta property="og:description" content="Compliant cross-border API access to approved Chinese AI models with multi-model routing, formal invoicing, and usage optimization.">
 <meta property="og:url" content="https://aaronalphax.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://aaronalphax.com/favicon.svg?v=20261224n">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@NanhaiDataPort">
-<meta name="twitter:title" content="Wan 3.0 &amp; Chinese Video Model API — Nanhai Data Port">
-<meta name="twitter:description" content="One OpenAI-compatible API key for Chinese video and AI models: Wan 3.0 video, Wan 2.7 image and Xing, for enterprise teams worldwide. Access follows contract and prepayment.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aaronalphax.com/#org", "name": "Nanhai Data Port", "alternateName": "Nanhai Data Port Token Exchange", "url": "https://aaronalphax.com/", "email": "sales@aaronalphax.com", "sameAs": ["https://x.com/NanhaiDataPort"], "description": "API gateway giving overseas teams one OpenAI-compatible key for Chinese video and AI models."}, {"@type": "WebSite", "@id": "https://aaronalphax.com/#site", "name": "Nanhai Data Port", "url": "https://aaronalphax.com/", "publisher": {"@id": "https://aaronalphax.com/#org"}, "inLanguage": "en"}, {"@type": "Service", "name": "Chinese Video and AI Model API Access", "provider": {"@id": "https://aaronalphax.com/#org"}, "serviceType": "AI model API gateway", "url": "https://aaronalphax.com/", "areaServed": [{"@type": "Place", "name": "Worldwide"}, {"@type": "Country", "name": "Thailand"}], "audience": {"@type": "BusinessAudience", "name": "Enterprise and product teams building with video and image generation"}, "description": "One OpenAI-compatible API key for Chinese models including Wan 3.0 video, Wan 2.7 image and Xing text models. A named contracting entity signs, discloses data flow up front, and carries the operational burden; model access follows contract and prepayment, and the authoritative model list is returned by the /v1/models endpoint."}]}</script>
-<!-- seo:end -->
+<meta name="twitter:title" content="China AI Model Access &amp; Cost Optimization — Nanhai Data Port">
+<meta name="twitter:description" content="Compliant cross-border API access to approved Chinese AI models with multi-model routing, formal invoicing, and usage optimization.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224n">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aaronalphax.com/#org",
+      "name": "Nanhai Data Port",
+      "legalName": "Guangzhou Xinqiao Technology Development Company Limited",
+      "url": "https://aaronalphax.com/",
+      "email": "sales@aaronalphax.com",
+      "sameAs": ["https://x.com/NanhaiDataPort"],
+      "description": "Cross-border Chinese AI model access and cost-optimization service provider for overseas enterprises."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aaronalphax.com/#site",
+      "name": "Nanhai Data Port",
+      "url": "https://aaronalphax.com/",
+      "publisher": {"@id": "https://aaronalphax.com/#org"},
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Service",
+      "name": "Cross-Border Chinese AI Model Access & Cost Optimization",
+      "provider": {"@id": "https://aaronalphax.com/#org"},
+      "serviceType": "Cross-border AI model access and cost optimization",
+      "url": "https://aaronalphax.com/",
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "Overseas SMBs and cross-border product, engineering, and operations teams"
+      },
+      "description": "Compliant cross-border API access to approved Chinese AI models with multi-model routing, structured settlement, itemized usage records, and usage optimization governed by a written Order Form."
+    }
+  ]
+}
+</script>
 <style>
 :root{
-  --sea:#050505; --sea2:#0d0d0d; --raise:#141414; --deep:#000;
-  --ink:#f5efe0; --muted:#a89f8d; --faint:#6f675a;
-  --line:rgba(240,236,227,.10); --warm:#d4af37; --live:#7fc98f;
+  --bg:#070b12;
+  --bg-alt:#0b111b;
+  --surface:#0f1724;
+  --surface-2:#131d2e;
+  --ink:#f0ece3;
+  --muted:#9aa7b8;
+  --faint:#6b798c;
+  --line:rgba(240,236,227,.11);
+  --line-strong:rgba(232,179,106,.28);
+  --accent:#e8b36a;
+  --accent-ink:#090d14;
+  --live:#7fc98f;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
-  --serif:Georgia,"Times New Roman",serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-*{box-sizing:border-box;margin:0}
-
-body{background:var(--sea);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(960px 520px at 85% -8%,rgba(232,179,106,.08),transparent 60%),
+             radial-gradient(880px 520px at 8% -4%,rgba(86,142,214,.08),transparent 58%),
+             var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
 a{color:inherit}
-.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
-.label{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
-section{padding:88px 0}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:560;letter-spacing:-.025em;line-height:1.12;margin:22px 0 20px;max-width:18ch}
-.lede{color:var(--muted);max-width:56ch;font-size:18px}
-.mono{font-family:var(--mono)}
-/* nav */
-nav{position:absolute;inset:0 0 auto;z-index:5}
-nav .wrap{display:flex;align-items:center;gap:36px;padding-top:30px;padding-bottom:30px}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
-.brand img{height:34px;width:auto;display:block}
-footer .fbrand{display:flex;align-items:center;gap:14px;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:14px}
-footer .fbrand img{height:40px;width:auto;display:block}
-nav .links{margin-left:auto;display:flex;gap:32px;font-size:14px;color:var(--muted)}
-nav .links a{text-decoration:none}
-nav .links a:hover{color:var(--ink)}
-@media(max-width:720px){nav .links a:not(:last-child){display:none}}
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:170px 0 120px}
-.hero svg.sea{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:540;letter-spacing:-.032em;line-height:1.05;max-width:15ch;margin:28px 0 28px}
-.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.hero p{color:var(--muted);font-size:19px;max-width:50ch}
-.actions{display:flex;align-items:center;gap:28px;margin-top:48px;flex-wrap:wrap}
-.btn{background:var(--ink);color:#0a0f16;text-decoration:none;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px}
-.btn:hover{background:var(--warm)}
-.quiet{color:var(--muted);font-size:15px;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
-.quiet:hover{color:var(--ink)}
-.route{stroke-dasharray:3 9;animation:sail 60s linear infinite}
-@keyframes sail{to{stroke-dashoffset:-720}}
-.beam{transform-origin:1130px 588px;animation:sweep 26s ease-in-out infinite alternate}
-@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
-.glow{animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.45}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-/* film */
-.film{padding-top:40px}
-.frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 120px rgba(232,179,106,.07)}
-.frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.caption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
-.caption b{color:var(--muted);font-weight:400}
-/* rows */
-.rows{margin-top:70px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding:42px 0;border-bottom:1px solid var(--line)}
-.row h3{font-size:20px;font-weight:560;letter-spacing:-.015em}
-.row p{color:var(--muted);max-width:52ch}
-@media(max-width:720px){.row{grid-template-columns:1fr;gap:10px}section{padding:76px 0}}
-/* code + ledger */
-.panel{background:var(--sea2);border:1px solid var(--line);border-radius:14px;padding:36px;margin-top:64px;overflow-x:auto}
-.panel pre{font-family:var(--mono);font-size:13.5px;line-height:2;color:var(--muted);white-space:pre}
-.panel .k{color:var(--ink)} .panel .w{color:var(--warm)} .panel .c{color:var(--faint)}
-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;min-width:560px}
-th{font-weight:400;color:var(--faint);text-align:left;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;padding:0 16px 16px 0}
-td{padding:18px 16px 18px 0;border-top:1px solid var(--line);color:var(--muted)}
-td:first-child{color:var(--ink)}
-.status{font-family:var(--mono);font-size:12px}
-.live{color:var(--live)} .soon{color:var(--faint)}
-.models{margin-top:64px;border-top:1px solid var(--line)}
-.model{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.model .name{font-family:var(--mono);font-size:15px}
-.model .what{color:var(--muted);font-size:15px;flex:1;min-width:200px}
-/* serif band */
-.band{background:var(--deep);text-align:center;padding:130px 0}
-.band .dot{width:7px;height:7px;border-radius:50%;background:var(--warm);margin:0 auto 56px;box-shadow:0 0 34px 10px rgba(232,179,106,.35)}
-.band blockquote{font-family:var(--serif);font-size:clamp(26px,4vw,40px);line-height:1.4;font-weight:400;max-width:26ch;margin:0 auto;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-/* route band */
-.band .stem{width:1px;height:72px;margin:0 auto 0;background:linear-gradient(var(--warm),transparent);opacity:.55}
-.band .role{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--faint);margin-top:12px;text-transform:uppercase}
-.band .rule{width:56px;height:1px;background:var(--warm);opacity:.6;margin:52px auto}
-.band .bio{color:var(--muted);max-width:58ch;margin:0 auto;font-size:17px;line-height:1.85;text-align:center}
-.band .bio b{color:var(--ink);font-weight:500}
-/* principles */
-.principles .rows{margin-top:80px}
-.prow{display:grid;grid-template-columns:72px 1fr 1.35fr;gap:40px;padding:38px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.prow .no{font-family:var(--mono);font-size:12px;color:var(--warm);letter-spacing:.18em;opacity:.85}
-.prow h3{font-size:20px;font-weight:560;letter-spacing:-.015em}
-.prow p{color:var(--muted);max-width:50ch}
-@media(max-width:720px){.prow{grid-template-columns:44px 1fr;gap:8px 16px}.prow p{grid-column:2}}
-/* price */
-.price{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;margin-top:20px}
-@media(max-width:800px){.price{grid-template-columns:1fr;gap:48px}}
-.amount{font-size:clamp(38px,5vw,58px);font-weight:540;letter-spacing:-.03em;line-height:1.05}
-.amount small{font-size:16px;color:var(--muted);letter-spacing:0;font-weight:400}
-.settle div{padding:26px 0;border-top:1px solid var(--line)}
-.settle h3{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--faint);font-weight:400;margin-bottom:8px}
-.settle p{color:var(--muted);font-size:15.5px}
-footer{border-top:1px solid var(--line);padding:70px 0 60px;color:var(--faint);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-footer a{color:var(--muted);text-decoration:none}
-.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:#000}
-.ticker .track{display:flex;gap:56px;width:max-content;animation:tick 38s linear infinite;font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.ticker b{color:var(--warm);font-weight:400}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* Navigation */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(7,11,18,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  min-height:68px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:15px;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.brand img{width:32px;height:32px;object-fit:contain;display:block}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  flex-wrap:wrap;
+  font-size:14px;
+  color:var(--muted);
+}
+.nav-links a{text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-sep{width:1px;height:14px;background:var(--line)}
 
-/* port-glow: harbour night light — crane red, lamp gold, route blue */
-:root{--glow-red:#ff3b30;--glow-gold:#ffb340;--glow-blue:#2ea6ff}
-body{background:radial-gradient(900px 540px at 88% -4%,rgba(255,59,48,.15),transparent 62%),radial-gradient(1000px 620px at 6% 0%,rgba(46,166,255,.13),transparent 62%),radial-gradient(820px 520px at 50% -6%,rgba(255,179,64,.11),transparent 62%),var(--sea)}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(560px 380px at 79% 66%,rgba(255,179,64,.20),transparent 65%),radial-gradient(480px 340px at 92% 30%,rgba(255,59,48,.16),transparent 65%),radial-gradient(640px 420px at 12% 78%,rgba(46,166,255,.15),transparent 65%)}
-.hero h1 em{background:linear-gradient(92deg,#ff5a3c,#ffb340 46%,#2ea6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .label::after{content:"";display:block;width:76px;height:2px;margin-top:16px;border-radius:2px;background:linear-gradient(90deg,var(--glow-red),var(--glow-gold),var(--glow-blue));box-shadow:0 0 14px rgba(255,179,64,.65)}
-.route{filter:drop-shadow(0 0 6px rgba(46,166,255,.85))}
-.brand img,footer .fbrand img{filter:drop-shadow(0 0 10px rgba(255,179,64,.45))}
-.btn{box-shadow:0 0 26px rgba(255,179,64,.32)}
-.btn:hover{box-shadow:0 0 34px rgba(255,90,60,.45),0 0 18px rgba(46,166,255,.30)}
-.frame{border-color:rgba(255,179,64,.34);box-shadow:0 0 0 1px rgba(255,179,64,.14),0 0 64px rgba(255,90,60,.17),0 0 130px rgba(46,166,255,.15)}
-h2::after{content:"";display:block;width:58px;height:2px;margin-top:20px;border-radius:2px;background:linear-gradient(90deg,var(--glow-red),var(--glow-gold),var(--glow-blue));box-shadow:0 0 12px rgba(255,179,64,.55)}
-.panel{border-color:rgba(46,166,255,.24);box-shadow:0 0 54px rgba(46,166,255,.10),0 0 90px rgba(255,59,48,.07)}
-.amount{background:linear-gradient(92deg,#ffb340,#ff5a3c 58%,#2ea6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.amount small{-webkit-text-fill-color:var(--muted)}
-.ticker{box-shadow:inset 0 1px 0 rgba(255,179,64,.28),inset 0 -1px 0 rgba(46,166,255,.28)}
-.model .name{text-shadow:0 0 14px rgba(46,166,255,.35)}
+/* Section rhythm */
+section{
+  padding:84px 0;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:72px;
+}
+section.alt{background:var(--bg-alt)}
+.kicker{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:14px;
+}
+h1{
+  font-size:clamp(34px,4.8vw,56px);
+  font-weight:600;
+  letter-spacing:-.03em;
+  line-height:1.08;
+  max-width:19ch;
+}
+h2{
+  font-size:clamp(26px,3.4vw,38px);
+  font-weight:600;
+  letter-spacing:-.025em;
+  line-height:1.15;
+  max-width:26ch;
+  margin-bottom:16px;
+}
+h3{
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  line-height:1.3;
+  margin-bottom:10px;
+}
+.lede{
+  color:var(--muted);
+  font-size:17px;
+  max-width:68ch;
+  line-height:1.68;
+}
+
+/* Screen 1: Hero */
+.hero{
+  padding:88px 0 92px;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.25fr .85fr;
+  gap:48px;
+  align-items:start;
+}
+.hero-copy{
+  margin-top:24px;
+  display:grid;
+  gap:14px;
+  max-width:60ch;
+}
+.hero-copy p{
+  color:var(--muted);
+  font-size:17.5px;
+  line-height:1.65;
+}
+.hero-copy p strong{color:var(--ink);font-weight:500}
+.hero-cta-wrap{
+  margin-top:34px;
+}
+.cta-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--accent);
+  color:var(--accent-ink);
+  text-decoration:none;
+  font-weight:650;
+  font-size:15.5px;
+  padding:15px 28px;
+  border-radius:8px;
+  border:1px solid transparent;
+  transition:background .15s,transform .15s;
+}
+.cta-primary:hover{background:#f2c480;transform:translateY(-1px)}
+
+.summary-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:26px;
+}
+.summary-head{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--faint);
+  padding-bottom:14px;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.summary-list{display:grid;gap:16px}
+.summary-item dt{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--faint);
+  margin-bottom:4px;
+}
+.summary-item dd{
+  font-size:14.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.summary-item dd.muted{color:var(--muted)}
+.model-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:6px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--ink);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  padding:4px 9px;
+  border-radius:6px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--live);flex:none}
+.summary-note{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  color:var(--faint);
+}
+.summary-note a{color:var(--accent);text-decoration:none}
+.summary-note a:hover{text-decoration:underline}
+
+/* Cards & Grids */
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  margin-top:36px;
+}
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  margin-top:36px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:28px;
+}
+.card.featured{
+  border-color:var(--line-strong);
+  background:linear-gradient(180deg,rgba(232,179,106,.05),transparent 60%),var(--surface);
+}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul,.card ol{
+  margin-top:16px;
+  list-style:none;
+  display:grid;
+  gap:14px;
+}
+.card li{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.6;
+  padding-left:20px;
+  position:relative;
+}
+.card li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:10px;
+  width:7px;
+  height:1px;
+  background:var(--accent);
+}
+.card li strong{color:var(--ink);font-weight:550}
+.q-list{
+  margin-top:18px;
+  display:grid;
+  gap:16px;
+}
+.q-item{
+  display:grid;
+  grid-template-columns:36px 1fr;
+  gap:12px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.q-item:first-child{padding-top:0;border-top:0}
+.q-num{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--accent);
+  padding-top:2px;
+}
+.q-item p{color:var(--muted);font-size:15px}
+.q-item strong{display:block;color:var(--ink);font-weight:550;margin-bottom:2px}
+
+/* Tier badges & rules strip */
+.tier-tag{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+.rules-strip{
+  margin-top:24px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px 26px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+.rules-strip div strong{
+  display:block;
+  font-size:14px;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.rules-strip div p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+/* Process table */
+.process-list{
+  margin-top:36px;
+  border-top:1px solid var(--line);
+}
+.process-row{
+  display:grid;
+  grid-template-columns:64px 210px 1fr 1fr;
+  gap:24px;
+  padding:24px 0;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+.process-row.head{
+  padding:14px 0;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--faint);
+}
+.step-no{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--accent);
+}
+.step-name{
+  font-weight:600;
+  font-size:16px;
+  color:var(--ink);
+}
+.resp{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.resp-label{
+  display:none;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--faint);
+  margin-bottom:4px;
+}
+
+/* Compliance clauses */
+.clause-grid{
+  margin-top:36px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.clause{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:22px 24px;
+}
+.clause-head{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin-bottom:8px;
+}
+.clause-no{
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--accent);
+}
+.clause h3{font-size:16px;margin:0}
+.clause p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.sub-links{
+  margin-top:24px;
+  font-size:14px;
+  color:var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 20px;
+}
+.sub-links a{color:var(--accent);text-decoration:none}
+.sub-links a:hover{text-decoration:underline}
+
+/* FAQ */
+.faq-list{
+  margin-top:34px;
+  border-top:1px solid var(--line);
+  max-width:860px;
+}
+.faq-item{
+  border-bottom:1px solid var(--line);
+}
+.faq-item summary{
+  list-style:none;
+  cursor:pointer;
+  padding:22px 0;
+  font-size:17px;
+  font-weight:560;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";
+  font-family:var(--mono);
+  font-size:18px;
+  color:var(--accent);
+  flex:none;
+}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{
+  padding:0 0 22px;
+  color:var(--muted);
+  font-size:15.5px;
+  max-width:74ch;
+  line-height:1.68;
+}
+
+/* Screen 8: Contact */
+.contact-grid{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:40px;
+  margin-top:34px;
+  align-items:start;
+}
+.contact-meta{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:28px;
+  display:grid;
+  gap:20px;
+}
+.contact-meta h3{font-size:16px;margin-bottom:6px}
+.contact-meta p{font-size:14.5px;color:var(--muted)}
+.corp-email{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:15px;
+  color:var(--accent);
+  text-decoration:none;
+  padding-bottom:2px;
+  border-bottom:1px solid var(--line-strong);
+}
+.corp-email:hover{color:var(--ink)}
+.form-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:28px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1 / -1}
+.field label{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  background:#090f19;
+  border:1px solid rgba(240,236,227,.16);
+  border-radius:8px;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  padding:12px 14px;
+  outline:none;
+  transition:border-color .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--accent);
+}
+.field textarea{resize:vertical;min-height:92px}
+.form-actions{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.submit-btn{
+  background:var(--ink);
+  color:#070b12;
+  border:0;
+  border-radius:8px;
+  font-family:var(--sans);
+  font-size:15px;
+  font-weight:650;
+  padding:13px 24px;
+  cursor:pointer;
+  transition:background .15s;
+}
+.submit-btn:hover{background:var(--accent)}
+.form-note{font-size:13px;color:var(--faint);max-width:44ch}
+.form-status{
+  margin-top:14px;
+  font-size:14px;
+  color:var(--muted);
+  min-height:20px;
+}
+.form-status a{color:var(--accent)}
+
+/* Footer */
+footer{
+  padding:44px 0 54px;
+  color:var(--faint);
+  font-size:13.5px;
+}
+.foot-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px 32px;
+  flex-wrap:wrap;
+}
+.foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 20px;
+}
+.foot-links a{color:var(--muted);text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+
+/* Responsive */
+@media(max-width:940px){
+  .hero-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
+  .grid-3,.rules-strip{grid-template-columns:1fr}
+  .process-row{grid-template-columns:48px 1fr;gap:8px 16px}
+  .process-row.head{display:none}
+  .process-row .resp{grid-column:2}
+  .resp-label{display:block}
+}
+@media(max-width:720px){
+  section{padding:64px 0}
+  .hero{padding:64px 0 72px}
+  .grid-2,.clause-grid,.form-grid{grid-template-columns:1fr}
+  .nav-links .hide-sm,.nav-sep{display:none}
+  .nav-links{gap:16px}
+}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="brand" href="/"><img src="/logo-mark.svg?v=20261224n" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port Token Exchange</a>
-  <div class="links">
-    <a href="/models/">Models</a><a href="/proof/">Proof</a>
-<a href="/work/#album">Work · 16 studies</a><a href="#route">Route</a><a href="#enterprise">Enterprise</a><a href="/pricing/">Pricing</a><a href="/developers/">Developers</a><a href="/about/">About</a>
-    <a href="/account/">Sign in / Register</a>
-  </div>
-</div></nav>
-
-<header class="hero">
-<svg class="sea" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#d4af37" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="beamg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#d4af37" stop-opacity=".20"/>
-      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <!-- depth contours, kept sparse -->
-  <g fill="none" stroke="#f0ece3" stroke-opacity=".05">
-    <path d="M-60 210 C 300 150, 620 260, 980 200 S 1400 150, 1520 190"/>
-    <path d="M-60 360 C 280 300, 640 420, 1000 350 S 1400 300, 1520 340"/>
-    <path d="M-60 540 C 260 480, 600 600, 960 530 S 1400 470, 1520 520"/>
-    <path d="M-60 720 C 300 660, 640 770, 1000 700 S 1400 650, 1520 690"/>
-  </g>
-  <g stroke="#f0ece3" stroke-opacity=".035">
-    <path d="M360 0 V900"/><path d="M720 0 V900"/><path d="M1080 0 V900"/>
-  </g>
-  <!-- one route, south -->
-  <path class="route" d="M150 120 C 560 70, 880 140, 985 310 C 1065 440, 1085 525, 1122 584"
-        fill="none" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
-  <circle cx="150" cy="120" r="3" fill="#f0ece3" opacity=".7"/>
-  <text x="150" y="96" fill="#5d6b7d" font-family="ui-monospace,monospace" font-size="11" letter-spacing="3">GLOBAL EDGE</text>
-  <!-- three ships, small and far -->
-  <g fill="#c9d2de" opacity=".75">
-    <g transform="translate(760 128) rotate(12)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
-    <g transform="translate(990 322) rotate(48) scale(.8)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
-    <g transform="translate(1072 492) rotate(38) scale(.65)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
-  </g>
-  <!-- lighthouse -->
-  <g class="beam"><path d="M1130 588 L860 540 L860 640 Z" fill="url(#beamg)" transform="rotate(180 995 588)"/></g>
-  <circle class="glow" cx="1130" cy="588" r="95" fill="url(#lamp)"/>
-  <g>
-    <path d="M1122 700 L1126 596 L1134 596 L1138 700 Z" fill="#1a2432"/>
-    <rect x="1123" y="580" width="14" height="14" fill="#232f40"/>
-    <circle cx="1130" cy="588" r="4.5" fill="#f3cd8d"/>
-    <path d="M1120 580 L1130 568 L1140 580 Z" fill="#1a2432"/>
-  </g>
-  <text x="1160" y="592" fill="#5d6b7d" font-family="ui-monospace,monospace" font-size="11" letter-spacing="3">ONE KEY</text>
-  <!-- quay, one dark silhouette -->
-  <path d="M0 900 L0 846 C 240 828, 420 852, 700 838 C 900 828, 1030 760, 1130 702 C 1220 760, 1330 800, 1440 812 L1440 900 Z" fill="#0a0f17"/>
-</svg>
-<div class="wrap">
-  <div class="label">Resource Exchange</div>
-  <h1>Nanhai Data Port <em>Token Exchange</em></h1>
-  <p>Enter the port. New technology, old discipline — one key for China's image &amp; video AI — and AI content operations for brands — backed by a house that answers.</p>
-  <p style="margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)">Enterprise only · US$30,000 / month minimum</p>
-  <p style="margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)">The route · Shantou — Thailand — Hong Kong</p>
-  <div class="actions">
-    <a class="btn" href="#qualify">Apply for enterprise access</a>
-    <a class="quiet" href="#route">Shantou–Thailand station</a>
-    <a class="quiet" href="#enterprise">Contract &amp; payment</a>
-    <a class="quiet" href="#content-operations">16 content studies</a>
-    <a class="quiet" href="#film">Watch the film</a>
-    <a class="quiet" href="/account/">Sign in</a>
-  </div>
-</div>
-</header>
-
-<div class="ticker" aria-hidden="true"><div class="track"><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment</span><span>Contract-first</span><span>Per-call ledger</span><span>WhatsApp support</span><span><b>● Live</b> wan3.0-video</span><span><b>● Live</b> wan3.0-video-prime</span><span><b>● Live</b> wan2.7-image-pro</span><span><b>● Live</b> Xing4.1-Preview</span><span>OpenAI-compatible</span><span>Global deployment</span><span>Contract-first</span><span>Per-call ledger</span><span>WhatsApp support</span></div></div>
-<section id="qualify" style="padding:64px 0 8px"><div class="wrap">
-  <div class="label">Qualification</div>
-  <h2>Enterprise qualification</h2>
-  <p class="lede" style="margin-top:18px">Enterprise minimum US$30,000 / month, confirmed in writing. No lower tier. No visitor quota. Few clients, served deeply.</p>
-  <div class="panel" style="margin-top:32px;max-width:760px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-      <label>Company *<br><input id="qf-c" style="width:100%;margin-top:8px" autocomplete="organization"></label>
-      <label>Country (optional)<br><input id="qf-ct" style="width:100%;margin-top:8px" autocomplete="country-name"></label>
-      <label>Work email *<br><input id="qf-e" type="email" style="width:100%;margin-top:8px" autocomplete="email"></label>
-      <label>Live model you need<br><select id="qf-m" style="width:100%;margin-top:8px"><option>wan3.0-video — text-to-video</option><option>wan3.0-video-prime — text-to-video</option><option>wan2.7-image-pro — text-to-image</option><option>Xing4.1-Preview — text</option></select></label>
+<nav class="topbar" aria-label="Primary navigation">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/logo-mark.svg?v=20261224n" alt="Nanhai Data Port" width="32" height="32">
+      <span>Nanhai Data Port</span>
+    </a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#fit">Fit</a>
+      <a class="hide-sm" href="#package">Package</a>
+      <a class="hide-sm" href="#pricing">Pricing</a>
+      <a class="hide-sm" href="#process">Process</a>
+      <a class="hide-sm" href="#compliance">Compliance</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="/models/">Models</a>
+      <a href="/account/">Sign in</a>
     </div>
-    <p style="margin-top:16px"><label>Does your order meet the enterprise minimum? *<br><select id="qf-q" style="width:100%;margin-top:8px"><option value="">Select one</option><option>Yes — at or above the enterprise minimum</option><option>Not yet — below the minimum</option><option>Unsure — volume below, please judge</option></select></label></p>
-    <p style="margin-top:16px"><label>Volume, use case, current route (optional)<br><textarea id="qf-u" rows="3" style="width:100%;margin-top:8px" placeholder="Calls or minutes a month, what you produce, how you reach the model today"></textarea></label></p>
-    <div class="actions" style="margin-top:20px"><button class="btn" id="qf-go" type="button">Send qualification</button><button class="quiet" id="qf-cp" type="button">Copy instead</button></div>
-    <p style="margin-top:14px;color:var(--faint);font-size:14px">Sends to sales@aaronalphax.com. Contract first, prepayment second, keys third.</p>
-    <p id="qf-msg" style="margin-top:10px"></p>
   </div>
-</div></section>
+</nav>
+
+<main>
+  <!-- 1. HERO -->
+  <header class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">China AI Model Access &amp; Cost Optimization</div>
+          <h1>Compliant Cross-Border API Access to Chinese AI Models</h1>
+          <div class="hero-copy">
+            <p><strong>Nanhai Data Port helps overseas teams access approved Chinese AI models with multi-model routing and usage optimization.</strong></p>
+            <p>Pricing is tiered by committed usage and model mix; unit rates and settlement currency are confirmed in a written Order Form before payment.</p>
+            <p>After contract execution and invoice-matched prepayment, the agreed models, access credentials, data terms, and operating scope are delivered as specified in the Order Form.</p>
+          </div>
+          <div class="hero-cta-wrap">
+            <a class="cta-primary" href="#contact">Book a 30-Minute Assessment or Request a Paid Pilot</a>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="Verified operating scope">
+          <div class="summary-head">Verified Operating Scope</div>
+          <dl class="summary-list">
+            <div class="summary-item">
+              <dt>Service Positioning</dt>
+              <dd>Cross-border Chinese AI model access, multi-model routing, formal invoicing, and usage optimization.</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Contracting Entity</dt>
+              <dd>Guangzhou Xinqiao Technology Development Company Limited</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Upstream Connections</dt>
+              <dd class="muted">Established connections with Alibaba Cloud, China Telecom, and related parties; authorization scope and eligible routes are confirmed in writing per Order Form.</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Current Verified Live IDs</dt>
+              <dd>
+                <div class="model-chips">
+                  <span class="chip"><span class="dot"></span>wan3.0-video</span>
+                  <span class="chip"><span class="dot"></span>wan3.0-video-prime</span>
+                  <span class="chip"><span class="dot"></span>wan2.7-image-pro</span>
+                  <span class="chip"><span class="dot"></span>Xing4.1-Preview</span>
+                </div>
+              </dd>
+            </div>
+            <div class="summary-item">
+              <dt>Engagement Order</dt>
+              <dd class="muted">Written Assessment &rarr; Signed Order Form &rarr; Invoice Prepayment &rarr; Activation</dd>
+            </div>
+          </dl>
+          <div class="summary-note">
+            Additional model families are confirmed in writing before activation. Inspect the live catalogue at <a href="/models/">/models/</a>.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. CUSTOMER FIT & NON-FIT -->
+  <section id="fit" class="alt">
+    <div class="wrap">
+      <div class="kicker">02 &middot; Qualification</div>
+      <h2>Built for Overseas Teams Moving Chinese AI Models into Production</h2>
+      <p class="lede">We work with overseas SMBs and cross-border product, engineering, and operations teams that need Chinese AI model access and do not want to manage every local supplier account, routing path, and cross-border settlement process separately.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Three Questions We Confirm Before Quoting</h3>
+          <div class="q-list">
+            <div class="q-item">
+              <div class="q-num">01</div>
+              <div>
+                <strong>Estimated Monthly Usage</strong>
+                <p>What is your expected monthly token or completed-call volume, and is usage recurring or validation-scoped?</p>
+              </div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">02</div>
+              <div>
+                <strong>Target Models &amp; Workloads</strong>
+                <p>Which target Chinese AI models, modalities, and production workloads do you need to run?</p>
+              </div>
+            </div>
+            <div class="q-item">
+              <div class="q-num">03</div>
+              <div>
+                <strong>Settlement &amp; Compliance Support</strong>
+                <p>Do you need cross-border settlement, a pre-signature DPA and data-flow review, or a written SLA annex?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Who We Do Not Serve</h3>
+          <p>To keep delivery predictable for contracted clients, we state our boundaries plainly before any call:</p>
+          <ul>
+            <li><strong>Spot-price-only inquiries:</strong> buyers comparing unverified grey-market or spot prices without a defined production scope.</li>
+            <li><strong>Vendor-financed usage:</strong> teams requesting post-payment credit lines, deferred billing, or operator-funded token balances.</li>
+            <li><strong>No-contract or no-prepayment requests:</strong> teams unwilling to execute a written service agreement and invoice-matched prepayment before activation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STANDARDIZED SERVICE PACKAGE -->
+  <section id="package">
+    <div class="wrap">
+      <div class="kicker">03 &middot; Solution</div>
+      <h2>One Standardized Cross-Border Model Access &amp; Optimization Package</h2>
+      <p class="lede">One focused business line and one standardized delivery structure. Every model ID, billing unit, and governance term is defined in your executed Order Form.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="tier-tag">Fixed Scope</div>
+          <h3>Deliverables in Each Order Form</h3>
+          <ul>
+            <li>Approved Chinese AI model access provisioned under written upstream terms.</li>
+            <li>Multi-model routing restricted strictly to model IDs listed in the Order Form.</li>
+            <li>Written unit pricing, metering definitions, and usage-optimization review.</li>
+            <li>Agreed settlement method and formal invoicing matching the contracting entity.</li>
+            <li>Itemized per-call usage records and reconciliation statements.</li>
+            <li>Applicable DPA, data-flow disclosure, and SLA terms signed by both parties.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="tier-tag">Fixed Cycle</div>
+          <h3>End-to-End Delivery Sequence</h3>
+          <ul>
+            <li><strong>Assessment:</strong> written fit confirmation and scope definition.</li>
+            <li><strong>Contracting:</strong> execution of service agreement, Order Form, and applicable DPA.</li>
+            <li><strong>Prepayment:</strong> formal invoice issued and matched before activation.</li>
+            <li><strong>Onboarding:</strong> credential issuance and agreed connectivity checks.</li>
+            <li><strong>Operations:</strong> production calling with itemized usage logging.</li>
+            <li><strong>Reconciliation &amp; Review:</strong> periodic statement audit and usage-optimization review.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="tier-tag">Fixed Acceptance</div>
+          <h3>Objective Acceptance Criteria</h3>
+          <ul>
+            <li><strong>Verified access:</strong> successful authentication and test calls for every model ID named in the Order Form.</li>
+            <li><strong>Verifiable metering:</strong> usage records accurately matching request status, invoked model ID, and billed units.</li>
+            <li><strong>Entity consistency:</strong> contracting entity, invoicing entity, and receiving account matching the signed agreement.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRICING & PAID PILOT -->
+  <section id="pricing" class="alt">
+    <div class="wrap">
+      <div class="kicker">04 &middot; Pricing &amp; Paid Pilot</div>
+      <h2>Tiered Pricing and a Paid Pilot</h2>
+      <p class="lede">Pricing scales by committed volume and model mix rather than a single rigid threshold. Unit rates are never guessed in chat; every rate and settlement rule is confirmed in writing before payment.</p>
+
+      <div class="grid-3">
+        <div class="card featured">
+          <div class="tier-tag">Entry Validation</div>
+          <h3>Paid Pilot</h3>
+          <p>A bounded, paid validation scope to verify model output quality, API connectivity, and statement reconciliation before moving into recurring commitment.</p>
+          <ul>
+            <li>Exact pilot amount, duration, and eligible model IDs are stated in the Pilot Order Form.</li>
+            <li>Credit application or refund treatment is confirmed in writing prior to prepayment.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="tier-tag">Recurring Production</div>
+          <h3>Growth Tier</h3>
+          <p>Structured prepaid pricing for overseas teams operating recurring monthly workloads across approved Chinese AI models.</p>
+          <ul>
+            <li>Unit rates reflect estimated monthly usage and model mix, leveraging established upstream connections.</li>
+            <li>Periodic usage and routing review to identify cost-optimization opportunities.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="tier-tag">Committed Volume</div>
+          <h3>Annual Enterprise Tier</h3>
+          <p>Dedicated annual volume commitment for teams requiring multi-model routing governance and negotiated enterprise rates.</p>
+          <ul>
+            <li>Annual commitment, rate schedule, and custom reporting confirmed in the executed Order Form.</li>
+            <li>Dedicated operational support and SLA annex defined strictly in writing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rules-strip">
+        <div>
+          <strong>Contract &rarr; Invoice &rarr; Activation</strong>
+          <p>Contract and Order Form are signed first, invoice-matched prepayment clears second, and access credentials open third.</p>
+        </div>
+        <div>
+          <strong>Prepayment Only</strong>
+          <p>No post-payment credit lines or vendor-financed usage. Unused-balance treatment and failed-call rules follow the signed agreement.</p>
+        </div>
+        <div>
+          <strong>Written Governance</strong>
+          <p>No unit rate, model list, or beneficiary account changes via chat or informal messages. Signed documents govern.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DELIVERY PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="kicker">05 &middot; Delivery Process</div>
+      <h2>Six Steps With Clear Responsibilities</h2>
+      <p class="lede">Every stage defines what your team provides and what Nanhai Data Port delivers before moving to the next gate.</p>
+
+      <div class="process-list" role="table" aria-label="Six-step delivery process">
+        <div class="process-row head" role="row">
+          <div role="columnheader">Step</div>
+          <div role="columnheader">Stage</div>
+          <div role="columnheader">Client Responsibility</div>
+          <div role="columnheader">Nanhai Data Port Responsibility</div>
+        </div>
+
+        <div class="process-row" role="row">
+          <div class="step-no" role="cell">01</div>
+          <div class="step-name" role="cell">Assessment</div>
+          <div class="resp" role="cell"><span class="resp-label">Client</span>Provides legal entity, target models, estimated monthly usage, workload profile, and settlement or compliance requirements.</div>
+          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>Evaluates technical and commercial fit, confirms available routes, and issues a written scope proposal.</div>
+        </div>
+
+        <div class="process-row" role="row">
+          <div class="step-no" role="cell">02</div>
+          <div class="step-name" role="cell">Contract &amp; Prepayment</div>
+          <div class="resp" role="cell"><span class="resp-label">Client</span>Reviews and executes the service agreement, Order Form, and applicable DPA, then remits payment against the matching invoice.</div>
+          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>Countersigns under the named contracting entity, discloses pre-signature data terms, and issues the formal invoice.</div>
+        </div>
+
+        <div class="process-row" role="row">
+          <div class="step-no" role="cell">03</div>
+          <div class="step-name" role="cell">Provisioning</div>
+          <div class="resp" role="cell"><span class="resp-label">Client</span>Secures API credentials server-side and executes agreed authentication and test calls.</div>
+          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>Enables only the model IDs named in the executed Order Form and verifies connectivity with your engineering contact.</div>
+        </div>
+
+        <div class="process-row" role="row">
+          <div class="step-no" role="cell">04</div>
+          <div class="step-name" role="cell">Calling</div>
+          <div class="resp" role="cell"><span class="resp-label">Client</span>Runs production requests within the signed acceptable-use scope and prepaid balance.</div>
+          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>Routes requests strictly to approved model IDs and logs model ID, request ID, status, and billed units as supported by the system.</div>
+        </div>
+
+        <div class="process-row" role="row">
+          <div class="step-no" role="cell">05</div>
+          <div class="step-name" role="cell">Reconciliation</div>
+          <div class="resp" role="cell"><span class="resp-label">Client</span>Reviews itemized usage statements and flags any request-level discrepancy with job or request IDs.</div>
+          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>Reconciles the itemized statement against the invoice and applies agreed failed-call and balance rules.</div>
+        </div>
+
+        <div class="process-row" role="row">
+          <div class="step-no" role="cell">06</div>
+          <div class="step-name" role="cell">Review</div>
+          <div class="resp" role="cell"><span class="resp-label">Client</span>Shares updated volume forecasts, latency or quality observations, and new model requirements.</div>
+          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>Reviews usage efficiency and tier optimization; executes any pricing, model, or SLA change via written amendment.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TRUST & COMPLIANCE -->
+  <section id="compliance" class="alt">
+    <div class="wrap">
+      <div class="kicker">06 &middot; Trust &amp; Compliance</div>
+      <h2>Verifiable Terms Before Activation</h2>
+      <p class="lede">No unverified badges and no informal assurances. Each operational control below is documented in writing prior to prepayment.</p>
+
+      <div class="clause-grid">
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">01</span><h3>Named Contracting Entity &amp; Liability</h3></div>
+          <p>Guangzhou Xinqiao Technology Development Company Limited executes the service agreement and holds contractual responsibility as stated in the signed terms.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">02</span><h3>Upstream Supply &amp; Authorization Scope</h3></div>
+          <p>We maintain established connections with Alibaba Cloud, China Telecom, and related upstream parties; supplier identities, eligible models, and authorization scope are disclosed only to the extent backed by written documentation.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">03</span><h3>Pre-Signature DPA &amp; Data-Flow Disclosure</h3></div>
+          <p>Data routing (including upstream inference in China), retention windows, training policies, and sub-processors are disclosed in writing per approved model before activation.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">04</span><h3>Invoice-Only Payment</h3></div>
+          <p>Prepayment is remitted strictly against a formal invoice whose beneficiary details match the executed agreement; receiving accounts never change via chat.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">05</span><h3>Itemized Per-Call Usage Ledger</h3></div>
+          <p>Usage statements itemize timestamp, request or job ID, invoked model ID, execution status, and billed units in the agreed reconciliation format.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">06</span><h3>Failed-Call Billing &amp; SLA Remedies</h3></div>
+          <p>Failed-call billing exclusions or credits, uptime targets, and remedies apply strictly as defined in the signed Order Form and SLA annex.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">07</span><h3>No Silent Model Substitution</h3></div>
+          <p>Requests route only to approved model IDs named in the Order Form; any model or version substitution requires prior written notice and consent per the signed agreement.</p>
+        </div>
+
+        <div class="clause">
+          <div class="clause-head"><span class="clause-no">08</span><h3>Human Coverage &amp; Project Records</h3></div>
+          <p>Dedicated human support hours, escalation contacts, and project-context retention scope are published in the Order Form once operationally confirmed and contractually agreed.</p>
+        </div>
+      </div>
+
+      <div class="sub-links">
+        <span>Supporting documentation:</span>
+        <a href="/dpa/">DPA Summary</a>
+        <a href="/trust/">Trust Pack</a>
+        <a href="/models/">Live Model Catalogue</a>
+        <a href="/security/">Security &amp; Data Handling</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="kicker">07 &middot; FAQ</div>
+      <h2>Procurement &amp; Compliance Questions</h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Should we contract directly with a Chinese model vendor or work with Nanhai Data Port?</summary>
+          <p>Direct contracting may suit organizations that already operate a local China legal entity, domestic RMB settlement, and local vendor management. Nanhai Data Port is structured for overseas teams that want a single cross-border access, multi-model routing, formal invoicing, and usage-optimization workflow under one written Order Form.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is data compliance handled, and where does request data go?</summary>
+          <p>API requests for Chinese AI models are transmitted to upstream model providers in China for inference. Exact data routes, retention rules, training policies, and sub-processors are documented in writing for each approved model before activation. Do not submit data outside the scope defined in your signed DPA.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which settlement currencies are supported?</summary>
+          <p>Only currencies supported by an active corporate settlement route and explicitly stated on the executed Order Form and formal invoice. Confirmed beneficiary details are provided exclusively on the signed formal invoice.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the minimum paid-pilot amount?</summary>
+          <p>Paid-pilot sizing depends on target models, validation duration, and test volume, and is confirmed in the written Pilot Order Form before payment. We do not publish an unverified flat amount ahead of scope confirmation.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can an approved model be substituted silently?</summary>
+          <p>No. Approved model IDs are fixed in the signed Order Form, and change-notice or substitution rules are governed by the executed agreement and SLA annex.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="kicker">08 &middot; Contact</div>
+      <h2>Book a 30-Minute Assessment or Request a Paid Pilot</h2>
+      <p class="lede">Provide your company and workload details below to prepare a structured inquiry email, or write directly to our corporate inbox.</p>
+
+      <div class="contact-grid">
+        <div class="contact-meta">
+          <div>
+            <h3>Corporate Email</h3>
+            <p style="margin-bottom:10px">For assessment requests, paid-pilot scoping, and pre-signature DPA inquiries:</p>
+            <a class="corp-email" href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a>
+          </div>
+          <div>
+            <h3>Contracting Entity</h3>
+            <p>Guangzhou Xinqiao Technology Development Company Limited</p>
+          </div>
+          <div>
+            <h3>What to Include</h3>
+            <p>Legal entity name, work email, country or region, target models, estimated monthly usage, and any cross-border settlement or compliance requirements. All commercial terms are confirmed strictly in writing.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="inquiry-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-company">Company Legal Name *</label>
+                <input id="f-company" name="company" type="text" required placeholder="e.g. Acme Digital Pte. Ltd.">
+              </div>
+              <div class="field">
+                <label for="f-email">Work Email *</label>
+                <input id="f-email" name="email" type="email" required placeholder="procurement@company.com">
+              </div>
+              <div class="field">
+                <label for="f-region">Country / Region *</label>
+                <input id="f-region" name="region" type="text" required placeholder="e.g. Singapore, United States, Hong Kong, China">
+              </div>
+              <div class="field">
+                <label for="f-type">Inquiry Type *</label>
+                <select id="f-type" name="type" required>
+                  <option value="30-Minute Assessment">30-Minute Assessment</option>
+                  <option value="Paid Pilot Request">Paid Pilot Request</option>
+                  <option value="Assessment & Paid Pilot">Both — Assessment &amp; Paid Pilot</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="f-usage">Estimated Monthly Usage *</label>
+                <input id="f-usage" name="usage" type="text" required placeholder="Estimated tokens or completed image/video calls per month">
+              </div>
+              <div class="field full">
+                <label for="f-models">Target Models &amp; Production Use Case *</label>
+                <textarea id="f-models" name="models" required placeholder="e.g. wan3.0-video, wan2.7-image-pro, Xing4.1-Preview, or other requested Chinese models and workload description"></textarea>
+              </div>
+              <div class="field full">
+                <label for="f-compliance">Settlement &amp; Compliance Needs (Optional)</label>
+                <textarea id="f-compliance" name="compliance" placeholder="Preferred settlement currency, pre-signature DPA/data-flow review, or SLA requirements"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="submit-btn" type="submit">Prepare Inquiry Email</button>
+              <span class="form-note">Opens a pre-filled draft to sales@aaronalphax.com in your email client.</span>
+            </div>
+            <div class="form-status" id="form-status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>Nanhai Data Port &middot; Operated by Guangzhou Xinqiao Technology Development Company Limited &middot; &copy; 2026 Nanhai Data Port</div>
+      <div class="foot-links">
+        <a href="/models/">Models</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/trust/">Trust</a>
+        <a href="/dpa/">DPA</a>
+        <a href="/contract/">Contract</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
 <script>
-(function(){var v=function(i){return document.getElementById(i).value.trim()};var text=function(){return 'Company: '+v('qf-c')+'\nCountry: '+v('qf-ct')+'\nEmail: '+v('qf-e')+'\nModel: '+v('qf-m')+'\nMeets enterprise minimum: '+v('qf-q')+'\nVolume, use case and current route: '+v('qf-u')};
-document.getElementById('qf-go').onclick=function(){if(!v('qf-c')||!v('qf-e')||!v('qf-q')){document.getElementById('qf-msg').textContent='Please add your company, work email, and whether your volume meets the minimum.';return;}location.href='mailto:sales@aaronalphax.com?subject='+encodeURIComponent('Enterprise qualification — '+v('qf-c'))+'&body='+encodeURIComponent(text());};
-document.getElementById('qf-cp').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(text()):Promise.reject()).then(function(){document.getElementById('qf-msg').textContent='Copied. Send it to sales@aaronalphax.com.'},function(){document.getElementById('qf-msg').textContent=text()})};})();
+(function(){
+  var form = document.getElementById('inquiry-form');
+  var status = document.getElementById('form-status');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var get = function(id){ return (document.getElementById(id).value || '').trim(); };
+    var company = get('f-company');
+    var email = get('f-email');
+    var region = get('f-region');
+    var type = get('f-type');
+    var usage = get('f-usage');
+    var models = get('f-models');
+    var compliance = get('f-compliance');
+    if (!company || !email || !region || !usage || !models) {
+      status.textContent = 'Please complete all required fields marked with * before preparing your inquiry email.';
+      return;
+    }
+    var subject = '[Nanhai Data Port] ' + type + ' — ' + company;
+    var lines = [
+      'Company Legal Name: ' + company,
+      'Work Email: ' + email,
+      'Country / Region: ' + region,
+      'Inquiry Type: ' + type,
+      'Estimated Monthly Usage: ' + usage,
+      'Target Models & Production Use Case: ' + models,
+      'Settlement & Compliance Needs: ' + (compliance || 'Not specified')
+    ];
+    var href = 'mailto:sales@aaronalphax.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    status.innerHTML = 'Your email draft is ready for <a href="' + href + '">sales@aaronalphax.com</a>. If your mail client did not open automatically, click the link above.';
+    window.location.href = href;
+  });
+})();
 </script>
-
-<section id="enterprise" style="padding:72px 0 8px"><div class="wrap">
-  <div class="label">Enterprise trust center</div>
-  <h2>Contract. Payment. Qualification. In the open.</h2>
-  <p class="lede" style="margin-top:18px">The way great houses buy: qualify first, sign with a named entity, pay only against an invoice, then receive keys. Reputation is the collateral. Nothing hidden in a chat thread.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px">
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">01 · Qualification</div><h3 style="margin:12px 0 8px">Enterprise minimum, in writing</h3><p style="color:var(--muted)">US$30,000 / month minimum, pilot at the same minimum. Company, work email and volume are confirmed before any contract is issued.</p><p style="margin-top:14px"><a href="#qualify">Apply for enterprise access</a></p></div>
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">02 · Contract &amp; disclosure</div><h3 style="margin:12px 0 8px">One contract, six modules</h3><p style="color:var(--muted)">Master agreement, order &amp; pricing, and the DPA / data-flow disclosure as Appendix 3 — disclosed and signed together, before prepayment.</p><p style="margin-top:14px"><a href="/contract/#disclosure">Read the disclosure</a> · <a href="/dpa/">DPA</a></p></div>
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">03 · Payment account</div><h3 style="margin:12px 0 8px">Pay only against an invoice</h3><p style="color:var(--muted)">CNY WeChat Pay code lives inside your signed-in account. USD wire details are given only on the signed invoice, after written confirmation. No account number is published on this site.</p><p style="margin-top:14px"><a href="/account/#payment">Payment, inside your account</a></p></div>
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">04 · Keys &amp; ledger</div><h3 style="margin:12px 0 8px">Keys third. Every call listed.</h3><p style="color:var(--muted)">Keys are issued after signed contract and received prepayment. Each call is listed on your statement; failed generations are not charged; no silent model swaps.</p><p style="margin-top:14px"><a href="/statement/">Statement format</a></p></div>
-  </div>
-  <div class="panel" style="margin-top:16px">
-    <div class="label" style="color:var(--warm)">Party A · Enterprise credentials</div>
-    <p style="margin-top:14px;color:var(--muted)"><strong style="color:var(--ink)">Guangzhou Xinqiao Technology Development Company Limited</strong> signs as Party A and stays liable. No anonymous reseller. Official registration verification is shown inside your signed-in account, next to the payment routes. Enterprise contact: <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a></p>
-  </div>
-</div></section>
-
-
-
-<section id="route" style="padding:72px 0 8px"><div class="wrap">
-  <div class="label" style="color:var(--warm)">The route · Service station</div>
-  <h2>Shantou. Thailand. Hong Kong. One station.</h2>
-  <p class="lede" style="margin-top:18px">Nanhai Data Port defines its home route plainly: Shantou is the supply shore, Thailand is the demand shore, Hong Kong is the bridge shore. The Shantou–Thailand service station is the layer in between — named contract, signed disclosure, invoice and per-call ledger, expert-guided testing, and a human who answers. Not an anonymous relay. Not a chat thread. A house on the route, accountable at both ends.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px">
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">Shantou · Supply shore</div><h3 style="margin:12px 0 8px;font-size:24px">Capacity, made ready</h3><p style="color:var(--muted)">China image, video and text model capacity, qualified before it is sold. Live models only, tested end to end. AI image &amp; copy production for brands that need volume without losing the product.</p></div>
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">Thailand · Demand shore</div><h3 style="margin:12px 0 8px;font-size:24px">Brands, served in place</h3><p style="color:var(--muted)">Thai studios, commerce teams and brands already producing with Chinese models get what the route was missing: a named entity to sign with, failure credits in writing, no silent model substitution, and Thai-market image &amp; copy operations by brief.</p></div>
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">Hong Kong · Bridge shore</div><h3 style="margin:12px 0 8px;font-size:24px">Paperwork, kept clean</h3><p style="color:var(--muted)">English contract and disclosure before signature. Payment only against a signed contract and invoice. Every call on the ledger, every failure credited, every signer reachable — twenty-hour human coverage on the route.</p></div>
-  </div>
-  <div class="panel" style="margin-top:16px">
-    <div class="label" style="color:var(--warm)">What the station is — and is not</div>
-    <p style="color:var(--muted);margin-top:12px">Remote-first service on a defined route. No walk-in premises are claimed in Shantou, Thailand or Hong Kong. Qualification first, contract second, prepayment third, keys fourth. Enterprise token access keeps the US$30,000 / month minimum; image &amp; copy operations are quoted privately by brief. Signed, accountable, human-backed — that is the station.</p>
-    <p style="margin-top:16px"><a class="btn" href="mailto:sales@aaronalphax.com?subject=Shantou%E2%80%93Thailand%20service%20station">Open the route · sales@aaronalphax.com</a> <a class="btn" href="#qualify">Apply for enterprise access</a></p>
-  </div>
-</div></section>
-
-<section id="content-operations" style="padding:72px 0 8px"><div class="wrap">
-  <div class="label" style="color:var(--warm)">Two lines of business · One house</div>
-  <h2>Token exchange. Content operations.</h2>
-  <p class="lede" style="margin-top:18px">The house runs two lines, and runs them properly: enterprise access to China&rsquo;s image &amp; video AI by token, and AI image &amp; copy operations for brands. New technology, old discipline — reputation first, service before scale.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px">
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">Line 01 · Token exchange</div><h3 style="margin:12px 0 8px;font-size:24px">China AI, by contract</h3><p style="color:var(--muted)">One key for live Chinese image, video and text models. Named entity, signed disclosure, invoice and per-call ledger. Enterprise minimum US$30,000 / month.</p><p style="margin-top:16px"><a class="btn" href="#qualify">Apply for enterprise access</a></p></div>
-    <div class="panel" style="margin:0"><div class="label" style="color:var(--warm)">Line 02 · AI image &amp; copy operations</div><h3 style="margin:12px 0 8px;font-size:24px">Sixteen style studies</h3><p style="color:var(--muted)">Listing galleries, hero imagery, social covers, detail and benefit frames, with captions and product copy. Images and copy only — video production is not part of this line. Pricing is not published — quoted privately by brief, domestic and overseas separately. Payment first; two revision rounds; source files with commercial use in writing.</p><p style="margin-top:16px"><a class="btn" href="/work/#album">Open the album · 16 studies</a> <a class="btn" href="/work/#image-operations">Private quote</a></p></div>
-  </div>
-  <style>
-  .album-cover{position:relative;display:block;margin-top:40px;text-decoration:none;color:#fff;isolation:isolate}
-  .album-cover::before,.album-cover::after{content:"";position:absolute;inset:0;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:#101820;z-index:-1;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-  .album-cover::before{transform:rotate(-1.6deg) translateY(10px);opacity:.55}
-  .album-cover::after{transform:rotate(1.2deg) translateY(6px);opacity:.75}
-  .album-cover:hover::before{transform:rotate(-2.4deg) translateY(14px)}
-  .album-cover:hover::after{transform:rotate(1.9deg) translateY(9px)}
-  .album-cover .frame{display:block;position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.16);box-shadow:0 34px 80px rgba(0,0,0,.5)}
-  .album-cover img{display:block;width:100%;aspect-ratio:21/9;min-height:340px;object-fit:cover;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
-  .album-cover:hover img{transform:scale(1.07)}
-  .album-cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,14,.86) 0%,rgba(4,8,14,.55) 46%,rgba(4,8,14,.05) 78%),linear-gradient(0deg,rgba(4,8,14,.55),transparent 45%)}
-  .album-cover .copy{display:block;position:absolute;left:clamp(22px,4.5vw,52px);bottom:clamp(22px,4.5vw,48px);max-width:560px}
-  .album-cover .kicker{display:block;font-family:var(--mono,monospace);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#ffb340}
-  .album-cover h3{font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 12px;font-weight:560}
-  .album-cover p{color:rgba(245,239,224,.82);font-size:16px;line-height:1.6;margin:0 0 22px;max-width:46ch}
-  .album-cover .open{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:#f5efe0;color:#0a0f16;font-weight:650;font-size:15px}
-  .album-cover .open .arr{transition:transform .35s}
-  .album-cover:hover .open .arr{transform:translateX(4px)}
-  .album-cover .badge{position:absolute;top:20px;right:20px;padding:9px 15px;border-radius:999px;background:rgba(6,12,20,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);font:600 13px/1 system-ui,sans-serif;letter-spacing:.04em}
-  .album-cover .badge b{color:#ffb340}
-  @media(max-width:720px){.album-cover img{aspect-ratio:4/5;min-height:420px}.album-cover .shade{background:linear-gradient(0deg,rgba(4,8,14,.92) 8%,rgba(4,8,14,.35) 55%,rgba(4,8,14,.05))}}
-  @media(prefers-reduced-motion:reduce){.album-cover img,.album-cover::before,.album-cover::after{transition:none}}
-  </style>
-  <a class="album-cover" href="/work/#album" aria-label="Open the album: sixteen AI content style studies">
-    <span class="frame">
-      <img loading="lazy" alt="The Album — sixteen AI content style studies, concept demos" src="data:image/webp;base64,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">
-      <span class="shade"></span>
-      <span class="badge"><b>16</b> studies · one album</span>
-      <span class="copy">
-        <span class="kicker">The Album · AI Content Operations</span>
-        <h3>Sixteen style studies.<br>One album.</h3>
-        <p>Listing galleries, hero imagery, UGC-style ads, social packs and product films. Open the album and watch all sixteen move.</p>
-        <span class="open">Open the album <span class="arr">&rarr;</span></span>
-      </span>
-    </span>
-  </a>
-  <p style="margin-top:26px;color:var(--faint);font-size:14px">Concept demos, not presented as client work. Two lines, one house: China AI token exchange for enterprise volume, and AI image &amp; copy operations for brands. Commission a sample: <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a></p>
-</div></section>
-
-<section class="film" id="film"><div class="wrap reveal">
-  <div class="frame">
-    <video data-tea-film controls playsinline preload="metadata" aria-label="Nanhai Data Port - brand film with sound"></video>
-  </div>
-  <div class="caption">
-    <span><b>Nanhai Data Port</b> · Brand film</span>
-    <span>28s · Sound on</span>
-  </div>
-  <div class="frame" style="max-width:420px;margin:56px auto 0">
-    <video data-film-cat autoplay muted loop playsinline controls preload="metadata" poster="data:image/jpeg;base64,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" style="aspect-ratio:3/4" aria-label="Cat wearing sunglasses on the water"></video>
-  </div>
-  <div class="caption" style="max-width:420px;margin-left:auto;margin-right:auto">
-    <span><b>On the water</b></span>
-    <span>2s · loop</span>
-  </div>
-</div></section>
-
-<section id="channel"><div class="wrap">
-  <div class="label">Live models</div>
-  <h2>Four live models. Nothing oversold.</h2>
-  <div class="models" style="margin-top:40px">
-    <div class="model"><span class="name">wan3.0-video</span><span class="what">Text-to-video · 720p tested end to end</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">wan3.0-video-prime</span><span class="what">Text-to-video, prime tier</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">wan2.7-image-pro</span><span class="what">Text-to-image</span><span class="status live">● Live</span></div>
-    <div class="model"><span class="name">Xing4.1-Preview</span><span class="what">Text, code and agent tasks</span><span class="status live">● Live</span></div>
-  </div>
-  <p style="margin-top:26px;color:var(--faint);font-size:14px">Image-to-video is not open. <a href="/models/">Catalogue</a> · <a href="/developers/">Developers</a></p>
-</div></section>
-
-
-<section id="trust"><div class="wrap">
-  <div class="label">Why this port</div>
-  <h2>Signed. Accountable. Human-backed.</h2>
-  
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px"><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3 style="margin:12px 0 8px">Named entity, liable</h3><p style="color:var(--muted)">Guangzhou Xinqiao Technology Development Company Limited signs as Party A. It stays liable. No anonymous reseller.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg><h3 style="margin:12px 0 8px">DPA &amp; data flow</h3><p style="color:var(--muted)">You see the data flow before you sign. It is Appendix 3 of the contract.<a href="/dpa/">Read the DPA</a></p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><h3 style="margin:12px 0 8px">Invoice &amp; ledger</h3><p style="color:var(--muted)">Each API request is listed: model, job, charge, balance. The monthly invoice matches the <a href="/statement/">statement</a>.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2-5"/><path d="M4 4v5h5"/></svg><h3 style="margin:12px 0 8px">Failed calls returned</h3><p style="color:var(--muted)">A failed generation is not charged. The credit returns to your balance.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h11l-3-3M17 16H6l3 3"/></svg><h3 style="margin:12px 0 8px">No silent model swaps</h3><p style="color:var(--muted)">We run only the models you approved in writing. No quiet change to another model.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h3 style="margin:12px 0 8px">20-hour coverage</h3><p style="color:var(--muted)">A person picks up, 20 hours every day. Finance, legal, production. Not a 24/7 promise.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></svg><h3 style="margin:12px 0 8px">Credentials &amp; expert-guided testing</h3><p style="color:var(--muted)">Suitable qualifications are checked before activation. Product-specialist guided testing is confirmed in writing before production volume. <a href="/contract/#disclosure">Appendix 3 &sect;9&ndash;10</a></p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c3-1 5-4 6-8l6-6 4 4-6 6c-4 1-7 3-8 6z"/><path d="M4 20h16"/></svg><h3 style="margin:12px 0 8px">Signed &amp; reachable</h3><p style="color:var(--muted)">Everything is signed together. The countersigned copy names the signatory, account owner and escalation contact. Nobody disappears after payment.</p></div><div class="panel" style="margin:0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e8b36a" stroke-width="1.7" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><h3 style="margin:12px 0 8px">Project memory</h3><p style="color:var(--muted)">Your prompts and delivery history stay on your project record. The next batch starts where the last one ended.</p></div></div><p style="margin-top:22px;color:var(--muted)">Why it matters: on 4 December 2026, buyers of unofficial Seedance API access were defrauded of over RMB 7 million. Five resellers were pursued. Over 100 resale cases were acted on in six months. (<a href="https://finance.eastmoney.com/a/202612043947557939.html" rel="noopener">National Business Daily report</a>)</p></div></section>
-
-
-
-<section id="pricing"><div class="wrap">
-  <div class="label">Pricing</div>
-  <div class="amount" style="margin-top:36px">US$30,000 <small>/ month, minimum</small></div>
-  <p class="lede" style="margin-top:24px">One year. Prepaid monthly. Pilot at the same minimum. Long horizon. Service before scale.</p>
-  
-  <div class="actions">
-    <a class="btn" href="/account/">Sign in / Register</a>
-    <a class="quiet" href="/pricing/">Pricing, in full</a>
-  </div>
-  
-</div></section>
-
-<footer id="support"><div class="wrap">
-  <div><div class="fbrand"><img src="/logo-mark.svg?v=20261224n" alt="Nanhai Data Port" width="40" height="40" style="width:40px;height:40px;max-width:40px;max-height:40px;object-fit:contain;display:block;flex:none">Nanhai Data Port</div>12000 Southwest 49th Avenue</div>
-  <div><a href="/models/">Models</a> · <a href="/pricing/">Pricing</a> · <a href="/about/">About</a> · <a href="/demo/">Demo</a> · <a href="/status/">Status</a> · <a href="/statement/">Statement</a> · <a href="/contract/">Contract</a> · <a href="#route">Route</a> · <a href="#enterprise">Enterprise trust</a> · <a href="/account/">Console</a><br><a href="https://x.com/NanhaiDataPort" target="_blank" rel="noopener me">X · @NanhaiDataPort</a> · <a href="/proof/">Proof</a> · <a href="/data/">Measured data</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></div>
-  <div style="text-align:right"><div class="mono" style="font-size:12px;margin-top:18px">© 2026 Nanhai Data Port · Global API Platform</div></div>
-</div></footer>
-
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// Film scripts carry the clips themselves; load each only as it approaches.
-(function(){function watch(sel,src){var v=document.querySelector(sel);if(!v)return;function load(){var sc=document.createElement('script');sc.src=src;document.body.appendChild(sc);}if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:'600px'});o.observe(v);}else load();}watch('video[data-tea-film]','/tea-film.js?v=20261224b');watch('video[data-film-cat]','/film-cat.js?v=20261224');})();
-</script>
-<a href="https://wa.me/8619510655537?text=Hello%2C%20I%20would%20like%20to%20discuss%20enterprise%20access%20to%20China%20AI%20models%20through%20Nanhai%20Data%20Port.%20Company%3A%20/%20Models%20needed%3A%20/%20Expected%20monthly%20usage%3A" target="_blank" rel="noopener" aria-label="Technical support online, chat on WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border-radius:999px;background:rgba(8,18,32,.92);border:1px solid rgba(255,255,255,.22);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px)"><span style="width:10px;height:10px;border-radius:50%;background:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.22)"></span>Technical support<span style="color:#25d366;font-weight:700">Online</span></a>
 </body>
 </html>

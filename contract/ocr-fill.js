@@ -9,7 +9,7 @@
 
   var COUNTRIES = {
     THA: 'Thailand', SGP: 'Singapore', MYS: 'Malaysia', VNM: 'Vietnam',
-    IDN: 'Indonesia', PHL: 'Philippines', HKG: 'Hong Kong', TWN: 'Taiwan',
+    IDN: 'Indonesia', PHL: 'Philippines', HKG: 'Hong Kong, China', TWN: 'Taiwan',
     JPN: 'Japan', KOR: 'South Korea', IND: 'India', ARE: 'United Arab Emirates',
     USA: 'United States', GBR: 'United Kingdom', AUS: 'Australia',
     CAN: 'Canada', DEU: 'Germany', FRA: 'France', NLD: 'Netherlands',
@@ -166,7 +166,7 @@
           addr = al;
           var next = clean(lines[a + 1] || '');
           if (next && next.length <= 70 && !/@|tel|phone|www\.|limited|ltd/i.test(next) &&
-              /(bangkok|singapore|kuala lumpur|jakarta|manila|hanoi|ho chi minh|hong kong|thailand|malaysia|vietnam|indonesia|philippines|\b\d{5,6}\b)/i.test(next)) {
+              /(bangkok|singapore|kuala lumpur|jakarta|manila|hanoi|ho chi minh|hong kong, china|thailand|malaysia|vietnam|indonesia|philippines|\b\d{5,6}\b)/i.test(next)) {
             addr += ', ' + next;
           }
           break;
@@ -198,7 +198,7 @@
         else if (/(hanoi|ho chi minh)/i.test(hay)) out.countryB = 'Vietnam';
       }
     }
-    // A passport/ID is a person, not the company: never invent Party B from it.
+    // A passport/ID is a person, not the company: never invent Customer entity details from it.
     if ((out.regType === 'Passport' || /National ID/.test(out.regType || '')) && out.partyB === out.signatory) delete out.partyB;
     return out;
   }
@@ -211,7 +211,7 @@
   var input = $('#ocrFile'), drop = $('#ocrDrop'), msg = $('#ocrMsg'),
       preview = $('#ocrPreview'), chinese = $('#ocrChinese');
   if (!input) return;
-  var LABELS = { partyB: 'Company (Party B)', countryB: 'Country', regType: 'Document type',
+  var LABELS = { partyB: 'Customer Company', countryB: 'Country', regType: 'Document type',
     regNo: 'Document / registration number', emailB: 'Email', addressB: 'Address',
     phoneB: 'Phone (optional)', signatory: 'Authorised representative', title: 'Title' };
   var detected = null, worker = null, workerLangs = '';

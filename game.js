@@ -3,7 +3,7 @@
 "use strict";
 var path=location.pathname.replace(/\/+$/,"")||"/";
 if(path==="/contract")return; /* trust surface: no game HUD over the contract or footer */
-var quests={"/":"Main quest · Enter the port","/models":"Quest · Choose your model","/contract":"Quest · Sign the contract","/account":"Base · Token vault","/console":"Base · Token vault","/statement":"Base · Ledger","/usage":"Base · Battle log","/pricing":"Quest · Enterprise terms","/qualify":"Quest · Qualification","/developers":"Quest · Connect the key","/status":"Quest · Port status"};
+var quests={"/":"Overview · Nanhai Data Port","/models":"Quest · Choose your model","/contract":"Quest · Sign the contract","/account":"Base · Token vault","/console":"Base · Token vault","/statement":"Base · Ledger","/usage":"Base · Battle log","/pricing":"Quest · Enterprise terms","/qualify":"Quest · Qualification","/developers":"Quest · Connect the key","/status":"Quest · Port status"};
 var progress={"/":18,"/models":36,"/qualify":52,"/contract":68,"/account":86,"/console":86,"/statement":94,"/usage":94};
 var hud=document.createElement("a");hud.id="game-hud";hud.href="/";hud.setAttribute("aria-label","Aaron game HUD — return to the port");
 hud.innerHTML='<span class="face">A</span><span>Aaron<small>'+(quests[path]||"Side quest · Explore")+'</small><span class="track"><span class="fill" style="width:'+(progress[path]||44)+'%"></span></span></span>';

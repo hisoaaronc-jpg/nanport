@@ -2,7 +2,7 @@
 
 > A narrow, accountable channel for Chinese AI models. One key, opened through a Chinese entity, so overseas teams need no Chinese real-name registration and no RMB payment setup. We list four live models, each tested end to end through this gateway; everything else is onboarding or on request and not sold as live.
 
-Models are everywhere. Passage is not. The port carries a Teochew merchant tradition and Thai-Chinese descent: Teochew merchants built the route south, their Thai-Chinese descendants kept it.
+Nanhai Data Port is a cross-border Chinese AI model access and cost-optimization service provider operated by Guangzhou Xinqiao Technology Development Company Limited.
 
 ## Live models
 
@@ -15,7 +15,7 @@ Models marked Onboarding in the catalogue are not callable and are not charged.
 
 ## On request
 
-The models page lists China's leading families in one catalogue: Alibaba Qwen, ByteDance Seedance and Doubao, Baidu ERNIE, Zhipu GLM, and Telecom Xing video/VL are on request, with quota subject to supplier confirmation in writing before anything is sold.
+The models page lists China's leading families in one catalogue: Additional Chinese model families are available on written request, with quota subject to supplier confirmation in writing before anything is sold.
 
 ## API
 
@@ -23,14 +23,14 @@ The models page lists China's leading families in one catalogue: Alibaba Qwen, B
 - [OpenAPI 3.1](https://aaronalphax.com/openapi.json): the public contract.
 - [API catalogue](https://aaronalphax.com/.well-known/api-catalog): machine-readable discovery (RFC 9727).
 - [Models](https://api.aaronalphax.com/v1/models): live catalogue, no key required.
-- Authentication: `Authorization: Bearer <key>`. Keys are opened manually after a contract and prepayment; there is no self-serve trial and no visitor quota.
+- Authentication: `Authorization: Bearer <key>`. Keys are opened manually after a contract and prepayment; credentials are provisioned after contract execution and invoice-matched prepayment.
 - Accounting: charged per call, failed calls refunded, a line-by-line statement of where every unit went.
 
 ## Terms, plainly
 
-- Enterprise contracts under a contracted minimum, one year, prepaid; unused balance reconciled the following month and returned by the original route.
+- Pricing is tiered by committed usage and model mix (Paid Pilot, Growth Tier, Annual Enterprise Tier), confirmed in a written Order Form before payment.
 - Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
-- A pilot, where one is agreed, runs at the same contracted minimum, with its duration written into the contract. There is no smaller prepayment, no lower tier and no visitor quota. Before any contract, verify the route yourself: public catalogue, live status, measured data and labelled samples.
+- A bounded Paid Pilot is available for validation; exact pilot amount, duration, eligible models, and credit/refund treatment are stated in the Pilot Order Form. Before any contract, verify the route yourself: public catalogue, live status, measured data and labelled samples.
 
 - Moat: named contracting party (Guangzhou Xinqiao Technology Development Company Limited), receiving account fixed in contract Appendix 1 and never changed by chat, call-by-call ledger reconciled to the contract, and no silent model substitution — Live means tested end to end, On request means not yet sold.
 
@@ -83,7 +83,7 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic. 
 ## New routes
 - [wan-api-vietnam](https://aaronalphax.com/wan-api-vietnam/)
 - [wan-api-indonesia](https://aaronalphax.com/wan-api-indonesia/)
-- [chinese-ai-api-hong-kong](https://aaronalphax.com/chinese-ai-api-hong-kong/)
+- [Hong Kong, China route](https://aaronalphax.com/chinese-ai-api-hong-kong/)
 - [openai-compatible-chinese-models](https://aaronalphax.com/openai-compatible-chinese-models/)
 - [notes/on-request-is-not-live](https://aaronalphax.com/notes/on-request-is-not-live/)
 - [notes/contract-before-quota](https://aaronalphax.com/notes/contract-before-quota/)
@@ -125,7 +125,7 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic. 
 ## Full operating rules
 
 - One key. One contract. One ledger.
-- Enterprise minimum, confirmed in writing. No visitor quota, no public per-unit price list, no lower tier invented to close a call.
+- Tiered pricing and Paid Pilot scope confirmed in a written Order Form prior to payment.
 - Contract first, prepayment second, key third.
 - Live: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Last verified 2026-12-23.
 - Onboarding: listed, not callable, not charged. On request: confirmed in writing before anything opens.

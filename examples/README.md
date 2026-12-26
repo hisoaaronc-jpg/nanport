@@ -11,7 +11,7 @@ One key to four live Chinese models, opened through a Chinese entity, so your te
 | `wan2.7-image-pro` | Text-to-image only, 1K/2K/4K |
 | `Xing4.1-Preview` | Text chat, non-streaming |
 
-The boundary, plainly: image-to-video is not open, so we do not sell it, and we do not promise packaging fidelity or character consistency. Keys are opened manually after contract and prepayment — there is no visitor quota. Charged per call, failed calls refunded, line-by-line statement.
+The boundary, plainly: image-to-video is not open, so we do not sell it, and we do not promise packaging fidelity or character consistency. Keys are opened manually after contract and prepayment — tiered pricing and Paid Pilot scope are confirmed in a written Order Form. Charged per call, failed calls refunded, line-by-line statement.
 
 - Site: https://aaronalphax.com · OpenAPI: https://aaronalphax.com/openapi.json · llms.txt: https://aaronalphax.com/llms.txt
 - Catalogue, no key: `curl https://api.aaronalphax.com/v1/models`
