@@ -26,6 +26,7 @@
 <label><span data-i="password">Password</span><input id="pw" type="password" autocomplete="current-password"></label>
 <button class="btn" id="go" style="width:100%;margin-top:18px" data-i="login">Sign in</button>
 <div class="msg" id="authMsg"></div>
+<p class="sub">Account and statement functionality has not been verified end to end. Confirm the data terms before entering credentials.</p>
 <p class="sub" style="font-size:13.5px"><span data-i="no_account">No account yet? </span><a href="/account/#register" data-i="register">Register</a></p>
 </div>
 
@@ -39,7 +40,7 @@
 <div class="stat"><span data-i="balance_usd">Balance (USD)</span><b id="usd">–</b></div>
 <div class="stat"><span data-i="balance_calls">Remaining calls</span><b id="bal">–</b></div>
 <div class="stat"><span data-i="used_calls">Used calls</span><b id="used">–</b></div>
-<div class="stat"><span data-i="total_topup">Total top-ups (USD)</span><b id="topupTotal">–</b></div>
+
 </div>
 
 <section style="border:0;padding-top:30px">
@@ -93,7 +94,6 @@ window.I18N={
  "balance_usd": "Balance (USD)",
  "balance_calls": "Remaining calls",
  "used_calls": "Used calls",
- "total_topup": "Total top-ups (USD)",
  "by_model": "Where your usage went",
  "by_model_sub": "Calls per model, from your recent call records.",
  "th_model": "Model",
@@ -133,9 +133,8 @@ function chargeCents(l){for(const k of ["cost_cents","charge_cents","amount_cent
 function render(){const d=lastData;if(!d)return;const u=d.user,logs=d.logs||[],pays=d.payments||[];
 $("who").textContent=u.email;
 $("asOf").textContent=t("as_of")+new Date().toLocaleString("en-US")+" · "+u.email;
-$("usd").textContent="$"+((u.balance_cents||0)/100).toFixed(2);
+$("usd").textContent=Number.isFinite(u.balance_cents)?"$"+(u.balance_cents/100).toFixed(2):"—";
 $("bal").textContent=u.balance_calls??"–";$("used").textContent=u.used_calls??"–";
-$("topupTotal").textContent="$"+(pays.filter(x=>x.amount_cents>0).reduce((s,x)=>s+x.amount_cents,0)/100).toFixed(2);
 const agg={};logs.forEach(l=>{const m=l.model||l.path||"—";agg[m]=agg[m]||{n:0,last:l.at};agg[m].n++;if(new Date(l.at)>new Date(agg[m].last))agg[m].last=l.at});
 const rows=Object.entries(agg).sort((a,b)=>b[1].n-a[1].n);
 $("byModel").innerHTML=rows.length?rows.map(([m,v])=>`<tr><td>${E(m)}</td><td>${v.n}</td><td>${new Date(v.last).toLocaleString("en-US")}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_logs")}</td></tr>`;

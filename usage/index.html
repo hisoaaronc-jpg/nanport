@@ -287,11 +287,6 @@ function renderDocuments(){
   $("docs").innerHTML=!docsAvailable?'<tr><td colspan="6" style="color:var(--mut)">Archive unavailable.</td></tr>':
     rows.length?rows.map(d=>"<tr><td>"+E(fmtTime(d.created))+"</td><td>"+E(d.kind)+"</td><td>"+E(d.title)+"</td><td>"+E(d.reference||"—")+"</td><td>"+E(d.note||"—")+'</td><td>Read only</td></tr>').join(""):
     '<tr><td colspan="6" style="color:var(--mut)">No records match.</td></tr>';
-  document.querySelectorAll("[data-doc-del]").forEach(b=>b.onclick=async()=>{
-    if(!confirm("Delete this archive record? The original document in your email is not affected."))return;
-    try{await call("/api/user/documents/"+encodeURIComponent(b.dataset.docDel),{method:"DELETE"});await loadDocuments()}
-    catch(e){if(e.status===401)signOut();else{$("docMsg").className="msg bad";$("docMsg").textContent="Could not delete that record. Please try again."}}
-  });
   $("addDoc").disabled=true;
 }
 async function loadDocuments(){
@@ -308,32 +303,6 @@ async function loadDocuments(){
 }
 $("docFilter").onchange=renderDocuments;
 $("docSearch").oninput=renderDocuments;
-async function addDocument(payload,successText){
-  const m=$("docMsg");m.className="msg";m.textContent="";
-  try{
-    const d=await call("/api/user/documents",{method:"POST",body:JSON.stringify(payload)});
-    if(Array.isArray(d.documents)){documents=d.documents;docsAvailable=true;renderDocuments()}else await loadDocuments();
-    m.className="msg good";m.textContent=successText;return true;
-  }catch(e){
-    if(e.status===401){signOut();return false}
-    m.className="msg bad";m.textContent="The request did not return a confirmed response. The record's state is unknown; check before retrying.";return false;
-  }
-}
-$("addDoc").onclick=async()=>{
-  const title=$("docTitle").value.trim();
-  if(!title){$("docMsg").className="msg bad";$("docMsg").textContent="Give the record a title first.";return}
-  const ok=await addDocument({kind:$("docKind").value,title,reference:$("docReference").value.trim(),note:$("docNote").value.trim()},"The endpoint returned a success response; persistence and human review are not verified.");
-  if(ok){$("docTitle").value="";$("docReference").value="";$("docNote").value=""}
-};
-$("snapshot").onclick=async()=>{
-  if(!usage){$("docMsg").className="msg bad";$("docMsg").textContent="A snapshot needs the full usage record, which is currently unavailable.";return}
-  const end=usage.generated_at?new Date(usage.generated_at):new Date();
-  const start=new Date(end.getTime()-days*86400000);
-  const day=d=>d.toISOString().slice(0,10), t=usage.totals||{};
-  const reference=day(start)+" to "+day(end)+" ("+days+" days) · entries "+(t.entries??"not recorded")+" · charged calls "+(t.charged_calls??"not recorded")+" · tokens returned "+(t.total_tokens??"not recorded")+" · refunded calls "+(t.refunded_calls??"not recorded");
-  await addDocument({kind:"statement",title:"Usage snapshot, "+day(end),reference,note:"Usage snapshot from the account page. Token count only where a model returned one."},"The endpoint returned a success response; persistence is not verified. This snapshot is not a billing statement.");
-};
-
 /* Semi-custom recommendation: four catalogue-listed model IDs, deterministic rules */
 const taskOutput={ad:"video",broll:"video",social:"video",poster:"image",copy:"text",multilingual:"text",other:"video"};
 const taskNames={ad:"Advertising mood film",broll:"Product-scene B-roll / empty shots",social:"Social short video",poster:"Poster or key visual",copy:"Copy or script",multilingual:"Multilingual text",other:"Something else"};
