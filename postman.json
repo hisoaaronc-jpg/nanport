@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Nanhai Data Port",
-    "description": "Four live models. Contract first, prepayment second, key third. Tiered pricing and Paid Pilot scope confirmed in a written Order Form.",
+    "description": "Catalogue examples for four listed model IDs. Contract, route authorization, pricing, Paid Pilot scope and callable access require written confirmation and actual test before activation.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

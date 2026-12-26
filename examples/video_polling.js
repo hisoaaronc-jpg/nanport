@@ -1,5 +1,5 @@
 // Nanhai Data Port — async text-to-video, submit once, poll with backoff.
-// Keys open after contract and prepayment (contracted enterprise minimum). Keep the key server-side.
+// Keep the key server-side. Contract, route authorization, pricing and Paid Pilot scope must be confirmed in writing before use.
 const KEY = process.env.NANHAI_API_KEY, BASE = "https://api.aaronalphax.com";
 const h = { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
 // Never auto-retry a submit whose response you did not see: a second submit is a second deduction.
@@ -14,5 +14,5 @@ while (Date.now() < deadline) {
   const s = await (await fetch(`${BASE}/v1/videos/${id}`, { headers: h })).json();
   console.log(s.status);
   if (["completed","succeeded","done"].includes(s.status)) { console.log(s); break; }
-  if (["failed","error"].includes(s.status)) { console.log("failed — deduction is refunded, see statement", s); break; }
+  if (["failed","error"].includes(s.status)) { console.log("failed — check the written route terms and statement for any refund", s); break; }
 }

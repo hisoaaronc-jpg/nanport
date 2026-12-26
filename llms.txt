@@ -2,20 +2,20 @@
 
 > Cross-border Chinese AI model access and cost-optimization service provider operated by Guangzhou Xinqiao Technology Development Company Limited. Compliant access, multi-model routing, formal invoicing, and usage optimization governed by a written Order Form.
 
-## Verified live models
+## Catalogue-listed model IDs
 
-- wan3.0-video — text-to-video. Asynchronous job with polling.
-- wan3.0-video-prime — text-to-video, Prime tier. Asynchronous job with polling.
-- wan2.7-image-pro — text-to-image only. Asynchronous job with polling.
-- Xing4.1-Preview — text chat completions, non-streaming.
+- wan3.0-video — catalogue-listed text-to-video route; async polling shape.
+- wan3.0-video-prime — catalogue-listed text-to-video route; Prime label; async polling shape.
+- wan2.7-image-pro — catalogue-listed text-to-image route; async polling shape.
+- Xing4.1-Preview — catalogue-listed text chat route; non-streaming shape.
 
-Additional model families are confirmed in writing before activation. Models marked Onboarding in the catalogue are not callable and are not charged.
+A catalogue listing proves only that an ID is listed. Authorization, actual callable access, upstream terms, data flow, charging and end-to-end availability require written confirmation and an actual test before activation.
 
 ## API
 
 - Base URL: https://api.aaronalphax.com/v1
 - [OpenAPI 3.1](https://aaronalphax.com/openapi.json): public specification.
-- [Models](https://api.aaronalphax.com/v1/models): live catalogue.
+- [Models](https://api.aaronalphax.com/v1/models): gateway catalogue.
 - Authentication: `Authorization: Bearer <key>`. Credentials are provisioned after contract execution and invoice-matched prepayment.
 
 ## Commercial terms
@@ -31,7 +31,7 @@ Additional model families are confirmed in writing before activation. Models mar
 - [Pricing & Paid Pilot](https://aaronalphax.com/pricing/)
 - [Models](https://aaronalphax.com/models/)
 - [Trust Pack](https://aaronalphax.com/trust/)
-- [Data Processing Addendum](https://aaronalphax.com/dpa/)
+- [Data Processing Review](https://aaronalphax.com/dpa/)
 - [Security](https://aaronalphax.com/security/)
 - [Contract](https://aaronalphax.com/contract/)
 

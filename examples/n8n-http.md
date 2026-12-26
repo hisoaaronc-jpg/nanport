@@ -8,6 +8,5 @@
    completed / failed, else loop back to Wait. Cap the loop; a job without a deadline is a leak.
 3. Failed jobs are refunded and both lines appear in the statement.
 
-Four models live: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview.
-Image-to-video is not open. Enterprise minimum, confirmed in writing, upstream enterprise contract.
+The example uses a catalogue-listed route: wan3.0-video. The other listed IDs are wan3.0-video-prime, wan2.7-image-pro and Xing4.1-Preview. Authorization, callable access, upstream terms, data flow, pricing and any paid-pilot scope require written confirmation and actual test. Image-to-video is not represented as available here.
 Measured data: https://aaronalphax.com/data/

@@ -3,7 +3,7 @@
   "info": {
     "title": "Nanhai Data Port Token Gateway",
     "version": "1.0.0",
-    "description": "One key to four live Chinese models: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Keys opened manually after contract and prepayment; tiered pricing and Paid Pilot scope confirmed in a written Order Form. Charged per call, failed calls refunded. DeepSeek and image-to-video are on request only: not live, not callable, not sold until contracted and end-to-end tested. Errors return {\"error\":{\"message\":\"...\",\"type\":\"nanport_error\"}}.",
+    "description": "A catalogue and API shape for four listed Chinese model routes; listing does not prove authorization or callable availability: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Keys, authorization, pricing, charging, refund treatment and Paid Pilot scope are confirmed in a written Order Form and route-specific written confirmation before activation. DeepSeek and image-to-video are on request only: not live, not callable, not sold until contracted and end-to-end tested. Errors return {\"error\":{\"message\":\"...\",\"type\":\"nanport_error\"}}.",
     "contact": {
       "name": "Nanhai Data Port",
       "email": "sales@aaronalphax.com",
@@ -19,11 +19,11 @@
     "/v1/models": {
       "get": {
         "operationId": "listModels",
-        "summary": "Live catalogue, no key required",
+        "summary": "Catalogue listing, no key required; listing does not prove callable access",
         "security": [],
         "responses": {
           "200": {
-            "description": "Models, Live or Onboarding"
+            "description": "Catalogue IDs and status labels; availability requires written confirmation and actual test"
           }
         }
       }

@@ -1,7 +1,7 @@
 /* Token package configurator (draft) + live consumption refresh.
    Boundary: registering only configures a draft. No quota, no charge and
    no key activation until qualification, a signed contract, an invoice
-   and received prepayment. Rates and the enterprise minimum are
+   and received prepayment. Rates and the proposed scope are
    confirmed in writing in the contract — never invented here. */
 (function () {
   "use strict";
@@ -9,7 +9,7 @@
   if (!dash || document.querySelector(".pkg")) return;
 
   var ROUTES = [
-    ["wan3.0-video", "Text-to-video · 720p tested end to end"],
+    ["wan3.0-video", "Text-to-video · availability to be confirmed"],
     ["wan3.0-video-prime", "Text-to-video, prime tier"],
     ["wan2.7-image-pro", "Text-to-image"],
     ["Xing4.1-Preview", "Text, code and agent tasks"]
@@ -23,14 +23,14 @@
     '<p class="boundary">Anyone who registers can configure a package draft here. ' +
     "<b>A draft grants no quota and charges nothing.</b> The path stays fixed: " +
     "qualification first, signed contract second, prepayment third, key last. " +
-    "Rates and the enterprise minimum are confirmed in writing in the contract. " +
+    "Tiered pricing and any paid pilot scope are confirmed in writing. " +
     "Consumption appears online below the moment calls land — HP is remaining calls, " +
     "MP is prepaid balance, XP is used calls.</p>" +
-    '<div class="routes" role="group" aria-label="Live routes">' +
+    '<div class="routes" role="group" aria-label="Requested model IDs">' +
     ROUTES.map(function (r, i) {
       return '<label class="route"><input type="checkbox" data-route="' + r[0] + '"' +
         (i === 0 ? " checked" : "") + "><span>" + r[0] +
-        ' <span class="live">Live</span><small>' + r[1] + "</small></span></label>";
+        ' <span class="live">Listed</span><small>' + r[1] + "</small></span></label>";
     }).join("") +
     "</div>" +
     '<div class="pkg-grid">' +
@@ -38,14 +38,14 @@
     '<label>Country<input id="pkg-country" autocomplete="country-name" placeholder="Operating country"></label>' +
     '<label>Estimated calls / month<input id="pkg-calls" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 50000"></label>' +
     '<label>Estimated video seconds / month<input id="pkg-seconds" type="number" min="0" step="1" inputmode="numeric" placeholder="Optional"></label>' +
-    '<label>Term<select id="pkg-term"><option value="12 months, prepaid monthly">12 months, prepaid monthly</option></select></label>' +
+    '<label>Term<select id="pkg-term"><option value="To be agreed">To be agreed</option><option value="Paid pilot">Paid pilot</option></select></label>' +
     '<label>Start<select id="pkg-start"><option>As soon as contract and prepayment clear</option><option>Within this quarter</option><option>Planning ahead</option></select></label>' +
     "</div>" +
     '<label style="margin-top:14px">Use case<textarea id="pkg-use" placeholder="What will the tokens produce, for whom, in which markets?"></textarea></label>' +
     '<div class="pkg-summary" id="pkg-summary" aria-live="polite"></div>' +
     '<div class="pkg-actions">' +
     '<a class="btn gold sm" id="pkg-send" href="#">Send package for qualification</a>' +
-    '<a class="btn ghost sm" href="/contract/">Generate the contract</a>' +
+    '<a class="btn ghost sm" href="/contract/">Contract information</a>' +
     '<button class="btn ghost sm" type="button" id="pkg-copy">Copy summary</button>' +
     '<span class="pkg-note" id="pkg-note">Draft saves on this device only.</span>' +
     "</div>" +
@@ -77,20 +77,20 @@
       "Account: " + email(),
       "Company: " + (val("pkg-company") || "—"),
       "Country: " + (val("pkg-country") || "—"),
-      "Live routes: " + (r.length ? r.join(", ") : "none selected"),
+      "Requested model IDs: " + (r.length ? r.join(", ") : "none selected"),
       "Estimated calls / month: " + (val("pkg-calls") || "—"),
       "Estimated video seconds / month: " + (val("pkg-seconds") || "—"),
       "Term: " + val("pkg-term"),
       "Start: " + val("pkg-start"),
       "Use case: " + (val("pkg-use") || "—"),
-      "Boundary: draft only. No quota, no charge, no key activation until qualification, signed contract, invoice and received prepayment. Rates and enterprise minimum confirmed in writing."
+      "Boundary: draft only. No quota, no charge, no key activation until qualification, signed contract, invoice and received prepayment. Scope and rates are confirmed in writing."
     ];
     return lines.join("\n");
   }
   function render() {
     var s = summary();
     $("pkg-summary").textContent = s;
-    $("pkg-send").href = "/";
+    $("pkg-send").href = "/#contact";
     try {
       var d = {};
       ["pkg-company", "pkg-country", "pkg-calls", "pkg-seconds", "pkg-term", "pkg-start", "pkg-use"]

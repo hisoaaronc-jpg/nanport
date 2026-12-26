@@ -1,17 +1,17 @@
 # Nanhai Data Port
 
-> A narrow, accountable channel for Chinese AI models. One key, opened through a Chinese entity, so overseas teams need no Chinese real-name registration and no RMB payment setup. We list four live models, each tested end to end through this gateway; everything else is onboarding or on request and not sold as live.
+> A reviewable channel for Chinese AI model routes. The catalogue lists four model IDs; listing does not by itself prove authorization, callable access, upstream terms, data flow or end-to-end availability. Those items require written confirmation and an actual test before activation.
 
 Nanhai Data Port is a cross-border Chinese AI model access and cost-optimization service provider operated by Guangzhou Xinqiao Technology Development Company Limited.
 
-## Live models
+## Catalogue-listed model IDs
 
-- wan3.0-video — text-to-video. Verified end to end at 720p; asynchronous job with polling.
-- wan3.0-video-prime — text-to-video, Prime tier. Same shape.
-- wan2.7-image-pro — text-to-image only; asynchronous job with polling.
-- Xing4.1-Preview — text chat completions, non-streaming.
+- wan3.0-video — text-to-video route; async polling shape.
+- wan3.0-video-prime — text-to-video route; Prime label; async polling shape.
+- wan2.7-image-pro — text-to-image route; async polling shape.
+- Xing4.1-Preview — text chat route; non-streaming shape.
 
-Models marked Onboarding in the catalogue are not callable and are not charged.
+These are catalogue descriptions, not proof of current callable access or authorization. Before activation, confirm the selected route in writing and perform an actual test; charging, onboarding and upstream handling must also be confirmed.
 
 ## On request
 
@@ -22,9 +22,9 @@ The models page lists China's leading families in one catalogue: Additional Chin
 - Base URL: https://api.aaronalphax.com/v1
 - [OpenAPI 3.1](https://aaronalphax.com/openapi.json): the public contract.
 - [API catalogue](https://aaronalphax.com/.well-known/api-catalog): machine-readable discovery (RFC 9727).
-- [Models](https://api.aaronalphax.com/v1/models): live catalogue, no key required.
+- [Models](https://api.aaronalphax.com/v1/models): catalogue listing, no key required; listing does not prove callable access.
 - Authentication: `Authorization: Bearer <key>`. Keys are opened manually after a contract and prepayment; credentials are provisioned after contract execution and invoice-matched prepayment.
-- Accounting: charged per call, failed calls refunded, a line-by-line statement of where every unit went.
+- Accounting: metering, charging, refunds and statement fields are confirmed for the selected route in writing before activation.
 
 ## Terms, plainly
 
@@ -32,7 +32,7 @@ The models page lists China's leading families in one catalogue: Additional Chin
 - Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
 - A bounded Paid Pilot is available for validation; exact pilot amount, duration, eligible models, and credit/refund treatment are stated in the Pilot Order Form. Before any contract, verify the route yourself: public catalogue, live status, measured data and labelled samples.
 
-- Moat: named contracting party (Guangzhou Xinqiao Technology Development Company Limited), receiving account fixed in contract Appendix 1 and never changed by chat, call-by-call ledger reconciled to the contract, and no silent model substitution — Live means tested end to end, On request means not yet sold.
+- Review boundary: named contracting party, receiving account, metering, settlement and model substitution rules are verified in the signed document set; catalogue status alone is not end-to-end proof.
 
 ## Pages
 
@@ -77,8 +77,7 @@ The models page lists China's leading families in one catalogue: Additional Chin
 
 - Nanhai Data Port — sales@aaronalphax.com — https://aaronalphax.com — X: https://x.com/NanhaiDataPort (@NanhaiDataPort)
 
-Metering verified 2026-12-21: billed production call, used 0->1, remaining 20->19, statement status 200.
-Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic. Receiving account is fixed in contract Appendix 1.
+A prior metering check is not a current availability or authorization guarantee. Payment rail, settlement channel, receiving account and refund treatment must be confirmed in the applicable signed Order Form/invoice before payment.
 
 ## New routes
 - [wan-api-vietnam](https://aaronalphax.com/wan-api-vietnam/)
@@ -95,16 +94,16 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic. 
 - [One key, one contract, one ledger](https://aaronalphax.com/notes/one-key-one-ledger/)
 
 - [DeepSeek API enterprise](https://aaronalphax.com/deepseek-api-enterprise/) — DeepSeek chat and reasoning on request, confirmed in writing before quota opens.
-- [Image-to-video API](https://aaronalphax.com/image-to-video-api/) — image-to-video not open, not sold today; register interest only. Text-to-video live today.
+- [Image-to-video API](https://aaronalphax.com/image-to-video-api/) — image-to-video is not represented as available here; register interest only. Text-to-video remains a catalogue route pending authorization and test.
 
 - [Architecture](https://aaronalphax.com/architecture/) — five-element self-audit, honest scores, what is missing stated plainly.
-- [Changelog](https://aaronalphax.com/changelog/) — dated model-status changes: live, onboarding, on request; no silent substitution.
-- [models.json](https://aaronalphax.com/models.json) — machine-readable catalogue: four live routes, on-request boundary, no silent substitution.
+- [Changelog](https://aaronalphax.com/changelog/) — dated model-status notes; status labels do not replace written authorization and actual testing.
+- [models.json](https://aaronalphax.com/models.json) — machine-readable catalogue of four listed routes and their verification boundary; no silent substitution is intended.
 
 ## Trust, procurement and proof
 
 - [Trust pack](https://aaronalphax.com/trust/) — named entity, document hierarchy, data flow, metering, remedy. No unearned certification claim.
-- [DPA summary](https://aaronalphax.com/dpa/) — roles, cross-border transfer to China, breach notice and deletion in the signed DPA.
+- [DPA review summary](https://aaronalphax.com/dpa/) — proposed roles, route, cross-border review points, breach process and deletion terms, pending signature or written confirmation.
 - [Procurement pack](https://aaronalphax.com/procurement/) — qualify, fit note, structure meeting, term sheet, contract, prepayment, key, ledger.
 - [Structure meeting](https://aaronalphax.com/structure-meeting/) — thirty minutes; model, meter and destination fixed.
 - [Proof log](https://aaronalphax.com/proof-log/) — dated checks with limits, failures included.
@@ -127,11 +126,11 @@ Payment rails: USD bank transfer against contract/invoice; CNY WeChat domestic. 
 - One key. One contract. One ledger.
 - Tiered pricing and Paid Pilot scope confirmed in a written Order Form prior to payment.
 - Contract first, prepayment second, key third.
-- Live: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Last verified 2026-12-23.
-- Onboarding: listed, not callable, not charged. On request: confirmed in writing before anything opens.
+- Catalogue-listed: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Listing alone does not establish callable status.
+- Availability, onboarding, charging and on-request treatment are confirmed in writing and by actual test before activation.
 - Image-to-video, DeepSeek and Qwen are not sold as live today.
 - No silent substitution, including version swaps under the same model name. The served model is pinned in the ledger.
-- Failed jobs are refunded or not deducted. Unused balance is reconciled and returned by the original route.
-- Prompts go to China. No no-training, zero-retention, SOC 2 or ISO claim is published without a signed basis.
+- Failed-job refunds, unused-balance treatment and settlement route are confirmed in the signed Order Form; no universal refund or settlement promise is made here.
+- Data flow and processing location require route-specific written confirmation before activation. No no-training, zero-retention, SOC 2 or ISO claim is published without a signed basis.
 - Polling is the supported completion mechanism. No webhook or idempotency-key guarantee is published; a signed annex controls where granted.
 - Receiving account is fixed in contract Appendix 1 and never changed by chat.

@@ -2,7 +2,7 @@
 
 Models are everywhere. Passage is not.
 
-One key to four live Chinese models, opened through a Chinese entity, so your team needs no Chinese real-name registration and no RMB payment setup.
+The examples use four catalogue-listed model IDs. A listing does not prove authorization, callable access, upstream terms, data flow or availability; confirm the selected route in writing and by actual test before use.
 
 | Model | What it does |
 |---|---|
@@ -11,7 +11,7 @@ One key to four live Chinese models, opened through a Chinese entity, so your te
 | `wan2.7-image-pro` | Text-to-image only, 1K/2K/4K |
 | `Xing4.1-Preview` | Text chat, non-streaming |
 
-The boundary, plainly: image-to-video is not open, so we do not sell it, and we do not promise packaging fidelity or character consistency. Keys are opened manually after contract and prepayment — tiered pricing and Paid Pilot scope are confirmed in a written Order Form. Charged per call, failed calls refunded, line-by-line statement.
+The boundary, plainly: image-to-video is not open, so we do not sell it, and we do not promise packaging fidelity or character consistency. Keys, authorization, charging, refund treatment, tiered pricing and Paid Pilot scope are confirmed in the written Order Form and route confirmation before use.
 
 - Site: https://aaronalphax.com · OpenAPI: https://aaronalphax.com/openapi.json · llms.txt: https://aaronalphax.com/llms.txt
 - Catalogue, no key: `curl https://api.aaronalphax.com/v1/models`

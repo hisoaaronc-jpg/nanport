@@ -2,7 +2,7 @@
 <h1>Security, data and support. Stated before payment.</h1>
 <p>No badges we have not earned. What follows is what is true today, and what must be written into your contract rather than assumed from this page.</p>
 <h2>Where your data goes</h2>
-<p><strong>Prompts go to China.</strong> That is the product: a call leaves your system, reaches our gateway, and is forwarded to the upstream model route in China so the model can run. If a prompt may not cross that border, do not send it through us. We will not pretend otherwise.</p>
+<p><strong>Prompts may be routed to China if that route is authorized and activated.</strong> The exact gateway, upstream provider, data flow and processing location must be confirmed in writing for the selected model before activation; this page does not establish those facts. If a prompt may not cross that border, do not send it through us. We will not pretend otherwise.</p>
 <ul><li><strong>Account data</strong> — email, a hashed password, your API key record, quota and balance.</li>
 <li><strong>Ledger data</strong> — job ids, model, time, status, charged or refunded units, so every call can be audited in your <a href="/usage/">usage and archive</a>.</li>
 <li><strong>Contract documents</strong> — the contract page generates in your browser; screenshot recognition runs in your browser and the image is never uploaded. The archive stores document metadata only, not your files, identity numbers or bank details.</li>
@@ -10,7 +10,7 @@
 <h2>What we do not claim</h2>
 <p>We do not publish a no-training, zero-retention, SOC 2 or ISO claim on this page, because we cannot sign one today. Retention, deletion, upstream handling of prompts and outputs, and any data-residency requirement are <strong>contract terms, agreed in writing before activation</strong> — raise them during qualification, and if we cannot meet a requirement we will say so before you pay, not after.</p>
 <h2>Keys and isolation</h2>
-<p>One key per account, quota charged per call, failed calls refunded, jobs readable only under the account that created them. Models that are not live return 503 and are not charged. Treat the key as a production secret: server side only, never in a browser or a repository. If a key leaks, email us and it is rotated — the old key stops working.</p>
+<p>Key issuance, authorization, metering, failed-job treatment, account isolation and model availability are subject to the selected route, written terms and actual test. A catalogue listing alone does not establish any of them. Treat the key as a production secret: server side only, never in a browser or a repository. If a key leaks, email us and it is rotated — the old key stops working.</p>
 <h2>Support, with its boundaries</h2>
 <ul><li><strong>Channel:</strong> <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a>. Include job ids and timestamps; they are what we can actually trace.</li>
 <li><strong>We answer for the route:</strong> keys, quota, ledger, upstream incidents, contract and invoicing, and whether a use case can be delivered at all.</li>

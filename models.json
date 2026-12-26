@@ -1,19 +1,20 @@
 {
   "provider": "Nanhai Data Port",
   "base_url": "https://api.aaronalphax.com/v1",
-  "last_verified": "2026-12-23",
+  "last_catalogue_reviewed": "2026-12-23",
   "terms": "Tiered pricing and Paid Pilot scope confirmed in a written Order Form. Contract first, invoice-matched prepayment second, provisioning third.",
-  "version_pinning": "The exact model ID sent is pinned in the ledger as the served model. No silent substitution, including version swaps under the same model name.",
+  "version_pinning": "No silent substitution is intended; exact model-ID pinning, version-change notice, and ledger logging are governed by the executed Order Form and route testing.",
   "support": {
     "email": "sales@aaronalphax.com",
     "timezone": "UTC+8",
     "note": "Support hours and any SLA exist only in a signed annex."
   },
-  "live": [
+  "live": [],
+  "catalogue_listed": [
     {
       "id": "wan3.0-video",
       "modality": "text-to-video",
-      "status": "live",
+      "status": "catalogue_listed_pending_verification",
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
@@ -33,13 +34,13 @@
         "optional_sound": true
       },
       "docs_url": "https://aaronalphax.com/models/wan3.0-video/",
-      "last_verified": "2026-12-23"
+      "catalogue_listed_date": "2026-12-23"
     },
     {
       "id": "wan3.0-video-prime",
       "modality": "text-to-video",
       "tier": "prime",
-      "status": "live",
+      "status": "catalogue_listed_pending_verification",
       "endpoint": "POST /v1/videos",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/videos/{id}",
@@ -59,12 +60,12 @@
         "optional_sound": true
       },
       "docs_url": "https://aaronalphax.com/models/wan3.0-video-prime/",
-      "last_verified": "2026-12-23"
+      "catalogue_listed_date": "2026-12-23"
     },
     {
       "id": "wan2.7-image-pro",
       "modality": "text-to-image",
-      "status": "live",
+      "status": "catalogue_listed_pending_verification",
       "endpoint": "POST /v1/images",
       "completion": "async_polling",
       "poll_endpoint": "GET /v1/images/{id}",
@@ -78,18 +79,18 @@
         "image_editing": false
       },
       "docs_url": "https://aaronalphax.com/models/wan2.7-image-pro/",
-      "last_verified": "2026-12-23"
+      "catalogue_listed_date": "2026-12-23"
     },
     {
       "id": "Xing4.1-Preview",
       "modality": "text",
-      "status": "live",
+      "status": "catalogue_listed_pending_verification",
       "endpoint": "POST /v1/chat/completions",
       "completion": "synchronous",
       "streaming": false,
       "metering": "per token, input and output",
       "docs_url": "https://aaronalphax.com/models/Xing4.1-Preview/",
-      "last_verified": "2026-12-23"
+      "catalogue_listed_date": "2026-12-23"
     }
   ],
   "onboarding": [
@@ -125,10 +126,10 @@
     }
   ],
   "status_levels": {
-    "live": "Callable after contract and prepayment; charged per meter; failed jobs refunded or not deducted.",
-    "preview": "Named in writing before use; never silently substituted for a live ID.",
-    "onboarding": "Listed in the catalogue, not callable, not charged.",
-    "on_request": "Not in the catalogue; confirmed in writing before anything opens.",
+    "live": "Callable status, authorization, charging and failed-job treatment require route-specific written confirmation and an actual test before activation.",
+    "preview": "Named in writing before use; never silently substituted for the selected ID.",
+    "onboarding": "Catalogue label only; callable status and charging require written confirmation and actual test.",
+    "on_request": "Requires written confirmation and actual test before activation.",
     "deprecated": "Dated on the changelog before removal."
   },
   "promotion_gates": [
@@ -138,7 +139,7 @@
     "failure-refund check",
     "documentation"
   ],
-  "policy": "No silent substitution. Failed jobs refunded or not deducted. Polling is the supported completion mechanism; no webhook guarantee is published.",
+  "policy": "No silent substitution is intended. Polling is the documented completion shape; webhook support, refund treatment and charging require written confirmation for the selected route.",
   "regions_served": "Remote enterprise service. Thailand and Southeast Asia first; UAE, Europe, Latin America and US teams on the same contract-first route. No local office claimed where none is verified.",
   "changelog": "https://aaronalphax.com/changelog/",
   "status_page": "https://aaronalphax.com/status/",
