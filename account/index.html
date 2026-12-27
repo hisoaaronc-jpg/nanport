@@ -19,7 +19,7 @@
 
 <main class="wrap">
 <div id="authBox" class="auth" style="display:none">
-<div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register">Register</button></div>
+<div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register" style="display:none" disabled>Register</button></div>
 <label><span data-i="email">Email</span><input id="email" type="email" autocomplete="email" inputmode="email"></label>
 <label><span data-i="password">Password</span><input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters" data-i-ph="pw_ph"></label>
 <div id="pw2wrap" style="display:none"><label><span data-i="password2">Confirm password</span><input id="pw2" type="password" autocomplete="new-password"></label></div>
@@ -65,7 +65,7 @@
 </section>
 
 <section style="border:0;padding-top:30px">
-<div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey" data-i="new_key">Generate new key</button></div>
+<div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey" data-i="new_key" style="display:none" disabled>Generate new key</button><span class="msg">Sign-ups and new keys are closed while we focus on content services.</span></div>
 <div class="newkey" id="newKeyBox"><b data-i="new_key_once">Your new key is shown only once. Copy and save it now:</b><pre id="newKeyVal" style="white-space:pre-wrap;word-break:break-all"></pre><button class="btn gold sm" id="copyKey" style="margin-top:10px" data-i="copy">Copy</button></div>
 <table><thead><tr><th data-i="th_name">Name</th><th>Key</th><th data-i="th_calls">Calls</th><th></th></tr></thead><tbody id="keys"></tbody></table>
 </section>
@@ -156,7 +156,7 @@ const API="https://api.aaronalphax.com";const $=id=>document.getElementById(id);
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const noCJK=s=>/[\u3400-\u9fff\uf900-\ufaff]/.test(String(s||""))?"":String(s||"");const safeErr=e=>noCJK(e&&e.message)||"Something went wrong. Please try again.";
 let mode="login";let tok=localStorage.getItem("np_tok");let lastData=null;
-function setMode(m){mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=t(m==="reg"?"register":"login");$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
+function setMode(m){m="login";mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=t(m==="reg"?"register":"login");$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
 $("tLogin").onclick=()=>setMode("login");$("tReg").onclick=()=>setMode("reg");
 async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{}),...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&path.startsWith("/api/user/")&&!path.endsWith("login")&&!path.endsWith("register")){logout();}throw new Error(noCJK(d.error?.message)||(t("error")+r.status+". Please check your details and try again."))}return d}
 $("go").onclick=async()=>{const m=$("authMsg");m.className="msg";const email=$("email").value.trim(),pw=$("pw").value;if(mode==="reg"&&pw!==$("pw2").value){m.className="msg bad";m.textContent=t("pw_mismatch");return}
@@ -178,7 +178,7 @@ let modelList=window.NP_MODELS;
 function renderModels(){$("models").innerHTML=modelList.map(m=>`<tr><td>${E(m.id)}</td><td style="color:var(--mut)">${E(noCJK(m.en))}</td></tr>`).join("")}
 window.npLoadModels(list=>{modelList=list;renderModels()});
 document.addEventListener("langchange",()=>{setMode(mode);renderModels();renderDash()});
-if(location.hash==="#register")setMode("reg");else setMode("login");
+setMode("login");
 if(tok)show();else $("authBox").style.display="block";
 </script>
 <script src="/support-widget.js?v=20261226c" defer></script>
