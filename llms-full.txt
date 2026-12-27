@@ -60,7 +60,6 @@ The models page lists China's leading families in one catalogue: Additional Chin
 - [Wan text-to-video API](https://aaronalphax.com/wan-3-text-to-video-api/)
 - [Xing4.1 API](https://aaronalphax.com/xing-4-1-api/)
 - [Enterprise contract route](https://aaronalphax.com/enterprise-chinese-ai-api-contract/)
-- [Chinese video API without Chinese real-name](https://aaronalphax.com/chinese-video-api-no-chinese-real-name/)
 - [Route data](https://aaronalphax.com/data/routes/)
 - [RSS](https://aaronalphax.com/feed.xml)
 
