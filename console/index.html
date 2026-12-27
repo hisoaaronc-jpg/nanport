@@ -20,12 +20,13 @@
 
 <main class="wrap">
 <div id="authBox" class="auth" style="display:none">
-<div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register">Register</button></div>
+<div class="tabs"><button id="tLogin" class="on" data-i="login">Sign in</button><button id="tReg" data-i="register" disabled hidden style="display:none">Register</button></div>
 <label><span data-i="email">Email</span><input id="email" type="email" autocomplete="email" inputmode="email"></label>
 <label><span data-i="password">Password</span><input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters" data-i-ph="pw_ph"></label>
 <div id="pw2wrap" style="display:none"><label><span data-i="password2">Confirm password</span><input id="pw2" type="password" autocomplete="new-password"></label></div>
 <button class="btn" id="go" style="width:100%;margin-top:18px">Sign in</button>
 <div class="msg" id="authMsg"></div>
+<p class="msg" id="closedMsg" style="margin-top:10px">Sign-ups are closed while we focus on content services. Existing accounts can still sign in.</p>
 <p class="sub" style="margin-top:12px;font-size:13.5px">Authenticated account and key-management functionality has not yet been verified end to end. Confirm the data terms before submitting credentials; do not submit production or sensitive data.</p>
 <div class="card" style="margin-top:18px;text-align:left">
 <h3>Enterprise contract, payment &amp; credentials</h3>
@@ -58,7 +59,7 @@
 </section>
 
 <section style="border:0;padding-top:30px">
-<div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey" data-i="new_key">Generate new key</button></div>
+<div class="row" style="align-items:center"><h2 style="margin:0">API Key</h2><span class="sp"></span><button class="btn sm" id="newKey" disabled hidden style="display:none">Generate new key</button><span class="sub" style="font-size:13.5px">New API keys are paused while we focus on content services.</span></div>
 <div class="newkey" id="newKeyBox"><b data-i="new_key_once">Your new key is shown only once. Copy and save it now:</b><pre id="newKeyVal" style="white-space:pre-wrap;word-break:break-all"></pre><button class="btn gold sm" id="copyKey" style="margin-top:10px" data-i="copy">Copy</button></div>
 <table><thead><tr><th data-i="th_name">Name</th><th>Key</th><th data-i="th_calls">Calls</th><th></th></tr></thead><tbody id="keys"></tbody></table>
 </section>
@@ -135,7 +136,7 @@ window.I18N={
  "no_payments": "No payment records returned",
  "zero_balance": "Balance information is unavailable or zero. Confirm payment and access terms before proceeding.",
  "delete": "Delete",
- "no_keys": "No keys yet. Use Generate new key above.",
+ "no_keys": "No keys yet. New API keys are paused while we focus on content services.",
  "confirm_delete": "Delete this key? Anything using it will stop working immediately.",
  "no_logs": "No calls yet",
  "key_name_prompt": "Name this key",
@@ -149,10 +150,11 @@ const API="https://api.aaronalphax.com";const $=id=>document.getElementById(id);
 const E=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const noCJK=s=>/[\u3400-\u9fff\uf900-\ufaff]/.test(String(s||""))?"":String(s||"");const safeErr=e=>noCJK(e&&e.message)||"Something went wrong. Please try again.";
 let mode="login";let tok=localStorage.getItem("np_tok");let lastData=null;
-function setMode(m){mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=t(m==="reg"?"register":"login");$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
+function setMode(m){m="login";mode=m;$("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");$("pw2wrap").style.display=m==="reg"?"block":"none";$("go").textContent=t(m==="reg"?"register":"login");$("pw").autocomplete=m==="reg"?"new-password":"current-password";$("authMsg").textContent=""}
 $("tLogin").onclick=()=>setMode("login");$("tReg").onclick=()=>setMode("reg");
 async function call(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"content-type":"application/json",...(tok?{authorization:"Bearer "+tok}:{}),...(opt.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&path.startsWith("/api/user/")&&!path.endsWith("login")&&!path.endsWith("register")){logout();}throw new Error(noCJK(d.error?.message)||(t("error")+r.status+". Please check your details and try again."))}return d}
 $("go").onclick=async()=>{const m=$("authMsg");m.className="msg";const email=$("email").value.trim(),pw=$("pw").value;if(mode==="reg"&&pw!==$("pw2").value){m.className="msg bad";m.textContent=t("pw_mismatch");return}
+if(mode!=="login"){m.className="msg bad";m.textContent="Sign-ups are closed while we focus on content services.";return}
 $("go").disabled=true;try{const d=await call(mode==="reg"?"/api/user/register":"/api/user/login",{method:"POST",body:JSON.stringify({email,password:pw})});tok=d.token;localStorage.setItem("np_tok",tok);show()}catch(e){m.className="msg bad";m.textContent=safeErr(e)}finally{$("go").disabled=false}};
 $("pw").addEventListener("keydown",e=>{if(e.key==="Enter"&&mode==="login")$("go").click()});
 function logout(){tok=null;lastData=null;localStorage.removeItem("np_tok");$("dash").style.display="none";$("authBox").style.display="block";$("logout").style.display="none";$("who").textContent=""}
@@ -164,7 +166,8 @@ $("keys").innerHTML=d.keys.length?d.keys.map(k=>`<tr><td>${E(k.name)}</td><td st
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm(t("confirm_delete")))return;await call("/api/user/keys/"+b.dataset.del,{method:"DELETE"});load()});
 $("logs").innerHTML=d.logs.length?d.logs.map(l=>`<tr><td>${new Date(l.at).toLocaleString("en-US")}</td><td>${E(l.model||l.path)}</td><td>${l.status}</td></tr>`).join(""):`<tr><td colspan="3" style="color:var(--mut)">${t("no_logs")}</td></tr>`}
 async function load(){lastData=await call("/api/user/me");renderDash()}
-$("newKey").onclick=async()=>{const name=prompt(t("key_name_prompt"),"default");if(name===null)return;try{const d=await call("/api/user/keys",{method:"POST",body:JSON.stringify({name})});$("newKeyVal").textContent=d.key;$("newKeyBox").style.display="block";load()}catch(e){alert(safeErr(e))}};
+$("newKey").onclick=()=>{alert("New API keys are paused while we focus on content services.")};
+const _keyCreationDisabled=async()=>{const name=prompt(t("key_name_prompt"),"default");if(name===null)return;try{const d=await call("/api/user/keys",{method:"POST",body:JSON.stringify({name})});$("newKeyVal").textContent=d.key;$("newKeyBox").style.display="block";load()}catch(e){alert(safeErr(e))}};
 $("copyKey").onclick=()=>{navigator.clipboard.writeText($("newKeyVal").textContent).then(()=>{$("copyKey").textContent=t("copied")})};
 async function show(){$("authBox").style.display="none";$("dash").style.display="block";$("logout").style.display="inline-flex";try{await load()}catch(e){}}
 let modelList=window.NP_MODELS;

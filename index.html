@@ -894,6 +894,18 @@ footer{
 .np-link{margin-left:16px;color:var(--accent)}
 .np-why{margin:14px 0 0;padding-left:18px;line-height:1.7}
 .np-foot{font-size:13px;opacity:.7;margin-top:8px}
+.v2-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.v2-shot{position:relative;margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.v2-shot img,.v2-ba img{display:block;width:100%;height:auto}
+.v2-tag{position:absolute;top:10px;left:10px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(5,7,12,.72);color:var(--ink);padding:6px 9px;border-radius:6px}
+.v2-cap{position:absolute;left:12px;bottom:12px;background:rgba(5,7,12,.78);color:#fff;font-size:15px;font-weight:600;padding:8px 12px;border-radius:8px;border-left:3px solid var(--accent)}
+.v2-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.v2-ba figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b1220}
+.v2-ba figcaption{display:flex;justify-content:space-between;padding:8px 14px;font:12px/1.4 var(--mono);color:var(--muted)}
+.v2-steps .card{text-align:center}
+.v2-steps img{display:block;width:100%;max-width:200px;height:130px;object-fit:contain;margin:0 auto 14px;padding:14px;background:#f5efe0;border-radius:14px}
+@media(max-width:940px){.v2-hero{grid-template-columns:1fr;gap:28px}}
+@media(max-width:720px){.v2-ba{grid-template-columns:1fr}.v2-cap{font-size:13px}}
 </style>
 </head>
 <body>
@@ -915,13 +927,20 @@ footer{
 
 <main>
   <header class="hero" id="hero">
-    <div class="wrap">
-      <div class="kicker">Singapore &middot; Malaysia &middot; Thailand</div>
-      <h1>AI product videos &amp; listings for <em>Southeast Asian shoppers</em></h1>
-      <p class="np-lead">Send us one product. We turn it into short videos, product images and English, Malay or Thai listings made with leading Chinese AI models, checked by a person before you see them.</p>
-      <div class="hero-cta-wrap">
-        <a class="cta-primary" href="https://wa.me/8619510655537">Get a free sample on WhatsApp</a>
+    <div class="wrap v2-hero">
+      <div>
+        <div class="kicker">Singapore &middot; Malaysia &middot; Thailand</div>
+        <h1>AI product videos &amp; listings for <em>Southeast Asian shoppers</em></h1>
+        <p class="np-lead">Send one product. Get videos, images and English, Malay or Thai listings, checked by a person.</p>
+        <div class="hero-cta-wrap">
+          <a class="cta-primary" href="https://wa.me/8619510655537">Get a free sample on WhatsApp</a>
+        </div>
       </div>
+      <figure class="v2-shot">
+        <img src="/media/v2/hero.webp" alt="Example AI output: Thai floral wrap dress as a product video still" width="1280" height="714" fetchpriority="high">
+        <span class="v2-tag">Example AI output</span>
+        <figcaption class="v2-cap"><span lang="th">เดรสลายดอก</span> &middot; Floral wrap dress</figcaption>
+      </figure>
     </div>
   </header>
 
@@ -929,12 +948,16 @@ footer{
     <div class="wrap">
       <div class="kicker">Examples</div>
       <h2>What one product can become</h2>
+      <div class="v2-ba">
+        <figure><img src="/media/v2/ba-shirt.webp" alt="Before: phone photo of a shirt on a bed. After: studio listing image of the same shirt" width="1280" height="714" loading="lazy"><figcaption><span>Phone photo</span><span>&rarr;</span><span>Listing image</span></figcaption></figure>
+        <figure><img src="/media/v2/ba-lamp.webp" alt="Before: phone photo of a rattan lamp on a kitchen counter. After: styled home-goods listing image" width="1280" height="714" loading="lazy"><figcaption><span>Phone photo</span><span>&rarr;</span><span>Listing image</span></figcaption></figure>
+      </div>
       <div class="np-grid">
         <video controls muted playsinline preload="none" poster="/media/jadetide-case-poster.jpg" src="/media/jadetide-case-demo.mp4"></video>
         <video controls muted playsinline preload="none" poster="/media/wan3-gateway-poster.jpg" src="/media/wan3-gateway.mp4"></video>
         <video controls muted playsinline preload="none" poster="/media/wan22-i2v-test-poster.jpg" src="/media/wan22-i2v-test.mp4"></video>
       </div>
-      <p class="np-note">Example AI outputs. Client work will be added here with permission.</p>
+      <p class="np-note">Example AI outputs.</p>
     </div>
   </section>
 
@@ -942,10 +965,10 @@ footer{
     <div class="wrap">
       <div class="kicker">How it works</div>
       <h2>Three steps</h2>
-      <div class="grid-3">
-        <div class="card"><h3>1. Send a product</h3><p>A photo or a store link on WhatsApp.</p></div>
-        <div class="card"><h3>2. We create &amp; localize</h3><p>Video, images and copy in your shoppers' language.</p></div>
-        <div class="card"><h3>3. You approve</h3><p>Pay for the pack, then receive the final files.</p></div>
+      <div class="grid-3 v2-steps">
+        <div class="card"><img src="/media/v2/step1.webp" alt="" width="329" height="360" loading="lazy"><h3>1. Send a photo</h3></div>
+        <div class="card"><img src="/media/v2/step2.webp" alt="" width="360" height="322" loading="lazy"><h3>2. AI creates &amp; localizes</h3></div>
+        <div class="card"><img src="/media/v2/step3.webp" alt="" width="360" height="124" loading="lazy"><h3>3. Approve, pay, get files</h3></div>
       </div>
     </div>
   </section>
@@ -955,10 +978,11 @@ footer{
       <div class="kicker">Packs</div>
       <h2>Start small</h2>
       <div class="grid-3">
-        <div class="card"><h3>Free sample</h3><p>One watermarked short video per business, so you can judge the quality.</p></div>
-        <div class="card"><h3>Starter pack</h3><p>Videos, images and listings for a few products. Quoted in writing.</p></div>
-        <div class="card"><h3>Monthly</h3><p>New content for your shop every month. Quoted in writing.</p></div>
+        <div class="card"><h3>Free sample</h3><p>One watermarked video per business.</p></div>
+        <div class="card"><h3>Starter pack</h3><p>A few products.</p></div>
+        <div class="card"><h3>Monthly</h3><p>Fresh content every month.</p></div>
       </div>
+      <p class="np-note">Paid packs are quoted in writing and paid before final files.</p>
     </div>
   </section>
 
@@ -968,12 +992,10 @@ footer{
       <div>
         <div class="kicker">Founder</div>
         <h2>Built by a Teochew Thai-Chinese founder</h2>
-        <p>Originally from Jieyang, focused on merchants in Singapore, Malaysia and Thailand.</p>
         <ul class="np-why">
-          <li><strong>Compliance in writing:</strong> supplier, scope and data terms written down before work starts.</li>
-          <li><strong>A signing counterparty:</strong> Guangzhou Xinqiao Technology Development Co., Ltd.</li>
-          <li><strong>Product, not just API:</strong> finished work, checked by a person.</li>
-          <li><strong>Built on referrals:</strong> we grow through clients who recommend us.</li>
+          <li>Scope and data terms in writing.</li>
+          <li>Signed by Guangzhou Xinqiao Technology Development Co., Ltd.</li>
+          <li>Finished work, checked by a person.</li>
         </ul>
       </div>
     </div>
