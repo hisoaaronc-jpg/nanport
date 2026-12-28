@@ -905,6 +905,7 @@ footer{
 .v2-steps img{display:block;width:100%;max-width:200px;height:130px;object-fit:contain;margin:0 auto 14px;padding:14px;background:#f5efe0;border-radius:14px}
 @media(max-width:940px){.v2-hero{grid-template-columns:1fr;gap:28px}}
 @media(max-width:720px){.v2-ba{grid-template-columns:1fr}.v2-cap{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -925,11 +926,53 @@ footer{
 
 <main>
   <header class="hero" id="hero">
+    <svg class="sea" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffb340" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#ffb340" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="beamg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffb340" stop-opacity=".22"/>
+          <stop offset="100%" stop-color="#ffb340" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="glintg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff5a3c"/>
+          <stop offset="50%" stop-color="#ffd27d"/>
+          <stop offset="100%" stop-color="#2ea6ff"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="#f5efe0" stroke-opacity=".045">
+        <path d="M-60 210 C 300 150, 620 260, 980 200 S 1400 150, 1520 190"/>
+        <path d="M-60 360 C 280 300, 640 420, 1000 350 S 1400 300, 1520 340"/>
+        <path d="M-60 540 C 260 480, 600 600, 960 530 S 1400 470, 1520 520"/>
+        <path d="M-60 720 C 300 660, 640 770, 1000 700 S 1400 650, 1520 690"/>
+      </g>
+      <g stroke="#f5efe0" stroke-opacity=".035">
+        <path d="M360 0 V900"/><path d="M720 0 V900"/><path d="M1080 0 V900"/>
+      </g>
+      <path class="route" d="M-40 160 C 420 100, 820 155, 985 310 C 1065 440, 1085 525, 1122 584" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" opacity=".82"/>
+      <path class="route-glint" d="M-40 160 C 420 100, 820 155, 985 310 C 1065 440, 1085 525, 1122 584" fill="none" stroke="url(#glintg)" stroke-width="2.4" stroke-linecap="round"/>
+      <g fill="#d7e0ec" opacity=".72">
+        <g transform="translate(760 148) rotate(12)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
+        <g transform="translate(990 322) rotate(48) scale(.82)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
+        <g transform="translate(1072 492) rotate(38) scale(.66)"><path d="M-9 3 L9 3 L5 7 L-5 7 Z"/><rect x="-1" y="-6" width="2" height="9"/></g>
+      </g>
+      <g class="beam"><path d="M1130 588 L860 540 L860 640 Z" fill="url(#beamg)" transform="rotate(180 995 588)"/></g>
+      <circle class="lamp-glow" cx="1130" cy="588" r="96" fill="url(#lamp)"/>
+      <g opacity=".82">
+        <path d="M1122 700 L1126 596 L1134 596 L1138 700 Z" fill="#1a2432"/>
+        <rect x="1123" y="580" width="14" height="14" fill="#232f40"/>
+        <circle cx="1130" cy="588" r="4.5" fill="#f3cd8d"/>
+        <path d="M1120 580 L1130 568 L1140 580 Z" fill="#1a2432"/>
+      </g>
+      <path d="M0 900 L0 846 C 240 828, 420 852, 700 838 C 900 828, 1030 760, 1130 702 C 1220 760, 1330 800, 1440 812 L1440 900 Z" fill="#070b12" opacity=".9"/>
+    </svg>
     <div class="wrap v2-hero">
       <div>
         <div class="kicker">Shantou &middot; Hong Kong &middot; Thailand</div>
-        <h1>AI product videos &amp; listings from <em>port to port</em></h1>
-        <p class="np-lead">See the result before you buy a pack. Send one product and we make a sample first: video, images and a Chinese, English or Thai listing, checked by a person.</p>
+        <h1>Chinese AI, delivered <em>port to port</em></h1>
+        <p class="np-lead">Finished product videos, images and listings for shops, or the same models by API for teams. See the result before you buy a pack. Send one product and we make a sample first: video, images and a Chinese, English or Thai listing, checked by a person.</p>
         <p class="np-note">Three ports, one sea: Shantou, Hong Kong and Thailand. That is why we are Nanhai Data Port.</p>
         <div class="hero-cta-wrap">
           <a class="cta-primary" href="https://wa.me/8619510655537">Get a free sample on WhatsApp</a>
@@ -951,6 +994,31 @@ footer{
         <figure><img src="media/v2/ba-shirt.webp" alt="Before: phone photo of a shirt on a bed. After: studio listing image of the same shirt" width="1280" height="714" loading="lazy"><figcaption><span>Phone photo</span><span>&rarr;</span><span>Listing image</span></figcaption></figure>
         <figure><img src="media/v2/ba-lamp.webp" alt="Before: phone photo of a rattan lamp on a kitchen counter. After: styled home-goods listing image" width="1280" height="714" loading="lazy"><figcaption><span>Phone photo</span><span>&rarr;</span><span>Listing image</span></figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <section id="shantou" class="shantou-context">
+    <div class="wrap">
+      <div class="kicker">Market Context &middot; Shantou</div>
+      <div class="shantou-top">
+        <div>
+          <h2>Shantou’s token-export ecosystem: a regional advantage taking shape</h2>
+          <p class="lede">Official reporting points to a growing local market for cross-border AI services. These are regional indicators—not Nanhai Data Port infrastructure, customers, or service-performance figures.</p>
+        </div>
+        <a class="shantou-link" href="/token-export-shantou/">Read the sourced market note &rarr;</a>
+      </div>
+      <div class="shantou-grid">
+        <figure class="shantou-visual">
+          <img src="/media/shantou-token-export/shantou-token-export-editorial.webp" alt="Illustrative coastal network artwork for the Shantou token-export market context" loading="lazy" decoding="async">
+          <figcaption>Illustrative artwork; no specific route or facility is depicted.</figcaption>
+        </figure>
+        <div class="shantou-stats" aria-label="Reported Shantou regional figures">
+          <div class="shantou-stat"><b>174</b><span>companies conducting token-export business under the local policy</span></div>
+          <div class="shantou-stat"><b>130B+</b><span>daily token calls reported for the local ecosystem</span></div>
+          <div class="shantou-stat"><b>32.7 ms</b><span>reported Shantou–Singapore network latency</span></div>
+        </div>
+      </div>
+      <p class="shantou-source">Source: <a href="https://www.shantou.gov.cn/hqsyq/zwdt/gzdt/content/post_2594457.html" target="_blank" rel="noopener">Shantou Overseas Chinese Economic and Cultural Cooperation Pilot Zone, reporting People’s Daily, 23 Dec 2026</a>. These are regional reported figures; the latency is not a Nanhai Data Port measurement or service-level commitment.</p>
     </div>
   </section>
 
