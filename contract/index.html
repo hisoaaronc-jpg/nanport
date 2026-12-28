@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Draft Agreement &amp; Order Form Builder | Nanhai Data Port</title>
 <meta name="description" content="Prepare a real-time non-binding Draft Agreement and Order Form summary with preferred overseas contracting entity, settlement currency, and invoicing preferences.">
 <link rel="canonical" href="https://aaronalphax.com/contract/">
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="Nanhai Data Port"><meta property="og:title" content="Draft Agreement &amp; Order Form Builder | Nanhai Data Port"><meta property="og:description" content="Prepare a non-binding draft order form summary for review before signing with Nanhai Data Port."><meta property="og:url" content="https://aaronalphax.com/contract/"><meta property="og:image" content="https://aaronalphax.com/media/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Draft Agreement &amp; Order Form Builder | Nanhai Data Port"><meta name="twitter:description" content="Prepare a non-binding draft order form summary for review before signing with Nanhai Data Port."><meta name="twitter:image" content="https://aaronalphax.com/media/og-default.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=20261221-1555">
 <style>
 .builder-wrap{max-width:1160px;margin:0 auto;padding:40px 24px 90px}
@@ -60,7 +60,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="40" height="40"><span>Nanhai Data Port<small>Contract &amp; Order Form</small></span></a></div></header>
+<nav class="npnav"><style>.npnav{border-bottom:1px solid rgba(240,236,227,.1)}.npnav .in{max-width:1060px;margin:auto;padding:18px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.npnav a{color:#93a1b3;text-decoration:none;font-size:14px}.npnav a:hover{color:#f0ece3}.npnav .b{display:flex;align-items:center;gap:10px;color:#f0ece3;font-weight:600}.npnav .l{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}@media(max-width:720px){.npnav .l a:nth-child(-n+3){display:none}}</style><div class="in"><a class="b" href="/"><img src="/logo-mark.svg" alt="Nanhai Data Port" width="32" height="32" style="width:32px;height:32px;object-fit:contain">Nanhai Data Port</a><div class="l"><a href="/#work">Work</a><a href="/#packs">Packs</a><a href="/trust/">Trust</a><a href="/account/">Sign in</a></div></div></nav>
 
 <main class="builder-wrap">
   <div class="kick noprint">Contract &amp; Order Form</div>
@@ -147,8 +147,8 @@
       </div>
 
       <div class="form-sec">
-        <div class="step-tag">Step 03 &middot; Model Scope &amp; Technical Coordination</div>
-        <h2>Models, Workload &amp; Engineering Call</h2>
+        <div class="step-tag">Step 03 &middot; Model Scope</div>
+        <h2>Models &amp; Workload</h2>
         <div class="f-grid">
           <div class="f-field f-full">
             <label>Models to Scope (Confirmed in Writing &amp; Tested Before Activation)</label>
@@ -157,17 +157,12 @@
               <label class="chip-chk"><input type="checkbox" class="m-chk" value="wan3.0-video-prime"><span>wan3.0-video-prime</span></label>
               <label class="chip-chk"><input type="checkbox" class="m-chk" value="wan2.7-image-pro"><span>wan2.7-image-pro</span></label>
               <label class="chip-chk"><input type="checkbox" class="m-chk" value="Xing4.1-Preview"><span>Xing4.1-Preview</span></label>
-              <label class="chip-chk"><input type="checkbox" class="m-chk" value="DeepSeek family"><span>DeepSeek</span></label>
-              <label class="chip-chk"><input type="checkbox" class="m-chk" value="Qwen family"><span>Qwen</span></label>
               <label class="chip-chk"><input type="checkbox" class="m-chk" value="Other Chinese image/video models"><span>Other Image/Video Models</span></label>
             </div>
           </div>
           <div class="f-field f-full">
             <label for="b-volume">Estimated Monthly Usage / Pilot Scope</label>
             <input id="b-volume" type="text" placeholder="e.g. 2,000 video calls/mo or 50M tokens/mo; target Q1 pilot">
-          </div>
-          <div class="f-field f-full">
-            <label class="check-row"><input type="checkbox" id="doc-techcall" checked><span>Request technical meeting with upstream engineering team (we can coordinate this when required)</span></label>
           </div>
           <div class="f-field f-full">
             <label for="b-notes">Additional Notes or Specific Model IDs (Optional)</label>
@@ -180,10 +175,10 @@
     <section class="panel-box" aria-label="Real-time generated draft">
       <div class="draft-head">
         <div>
-          <div class="step-tag">Live Output</div>
+          <div class="step-tag">Draft preview</div>
           <h2 style="margin:0">Preliminary Draft Order Form</h2>
         </div>
-        <span class="draft-badge">NON-BINDING DRAFT &middot; REAL-TIME</span>
+        <span class="draft-badge">NON-BINDING DRAFT</span>
       </div>
 
       <pre class="draft-pre" id="draftOutput"></pre>
@@ -192,8 +187,7 @@
         <button type="button" class="act-btn primary" id="btnCopy">Copy Draft</button>
         <button type="button" class="act-btn" id="btnDownload">Download (.txt)</button>
         <button type="button" class="act-btn" id="btnPrint">Print / Save PDF</button>
-        <a class="act-btn wa" id="btnWa" href="https://wa.me/8619510655537" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
-        <a class="act-btn" id="btnMail" href="mailto:sales@aaronalphax.com">Email Draft</a>
+        <a class="act-btn wa" id="btnWa" style="display:none" href="https://wa.me/8619510655537" target="_blank" rel="noopener noreferrer">Send on WhatsApp (+86 195 1065 5537)</a>
       </div>
       <div class="copy-status noprint" id="copyStatus" aria-live="polite"></div>
     </section>
@@ -204,14 +198,14 @@
     <ul>
       <li><strong>Real-time local draft only:</strong> This generator runs locally in your browser so your procurement, finance, and legal teams can review structured terms immediately. It does not submit data to a back-office approval server or execute an e-signature.</li>
       <li><strong>Overseas entity, currency &amp; invoicing:</strong> Requests for a designated overseas contracting/receiving entity, specific settlement currency, and commercial/tax invoices are recorded as buyer preferences. The exact legal entity, registration details, receiving bank beneficiary, and invoicing capability must be confirmed in writing before signing or remitting funds.</li>
-      <li><strong>Model availability &amp; technical coordination:</strong> Clients may inquire about any specific model. Availability, route, pricing, and authorization are confirmed in writing and tested before activation. We can coordinate a technical meeting with upstream engineering teams when required.</li>
+      <li><strong>Model availability:</strong> Clients may inquire about any specific model. Availability, route, pricing, and authorization are confirmed in writing and tested before activation.</li>
       <li><strong>Manual countersignature governs:</strong> Master agreement templates and Order Form schedules remain subject to legal and commercial review and manual written countersignature before any prepayment.</li>
     </ul>
-    <p style="margin-top:14px;font-size:14px"><a href="/pricing/">Pricing</a> &middot; <a href="/models/">Models</a> &middot; <a href="/dpa/">DPA review</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/">Home</a></p>
+    <p style="margin-top:14px;font-size:14px"><a href="/pricing/">Pricing</a> &middot; <a href="/dpa/">DPA review</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/">Home</a></p>
   </section>
 </main>
 
-<footer><div class="wrap">Nanhai Data Port &middot; Guangzhou Xinqiao Technology Development Company Limited</div></footer>
+<footer class="npfoot"><style>.npfoot{border-top:1px solid rgba(240,236,227,.1);margin-top:48px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}.npfoot .in{max-width:1060px;margin:auto;padding:28px 28px 40px;color:#5d6b7d;font-size:14px;line-height:1.7}.npfoot .fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0}.npfoot a{color:#93a1b3;text-decoration:none}.npfoot a:hover{color:#f0ece3}</style><div class="in"><div>Nanhai Data Port &middot; Operated by Guangzhou Xinqiao Technology Development Co., Ltd. &middot; &copy; 2026 Nanhai Data Port</div><div class="fl"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/trust/">Trust pack</a><a href="/procurement/">Procurement</a><a href="/contract/">Contract</a><a href="/dpa/">DPA</a><a href="/pricing/">Pricing</a><a href="/security/">Security</a></div><div>Contact: <a href="/">the homepage</a> &middot; All work is quoted in writing before payment.</div></div></footer>
 
 <script>
 (function () {
@@ -262,9 +256,6 @@
     if ($('doc-sla').checked) docs.push('- Written SLA & Failed-Call Treatment Annex [SUBJECT TO SEPARATE WRITTEN AGREEMENT]');
     if (!docs.length) docs.push('- Standard written Order Form confirmation prior to payment');
 
-    var techCall = $('doc-techcall').checked
-      ? 'Requested — Nanhai Data Port can coordinate a technical meeting with upstream engineering teams when required during technical scoping.'
-      : 'Not requested at initial draft stage (can be coordinated when required).';
 
     return [
       '========================================================================',
@@ -302,7 +293,6 @@
       'Target Models to Scope:  ' + models.join(', '),
       'Estimated Usage / Scope: ' + volume,
       'Unit Rates & Pilot Fee:  [TO BE CONFIRMED IN WRITING IN FINAL ORDER FORM]',
-      'Upstream Technical Call: ' + techCall,
       '',
       'Verification Gate: Availability, route, pricing, and authorization for each',
       'selected model are confirmed in writing and verified by onboarding testing',
@@ -327,19 +317,17 @@
       'data processing terms, and Order Form schedules) remain subject to legal',
       'review and manual written countersignature by both parties.',
       '',
-      'Contact: sales@aaronalphax.com · WhatsApp: https://wa.me/8619510655537'
+      'Contact: WhatsApp +86 195 1065 5537 · https://wa.me/8619510655537'
     ].join('\n');
   }
 
   function sync() {
     var text = buildDraft();
     $('draftOutput').textContent = text;
-    var subject = '[Nanhai Data Port] Draft Order Form — ' + val('b-company', 'Prospective Client') + ' (' + $('b-currency').value + ')';
-    $('btnMail').href = 'mailto:sales@aaronalphax.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
   }
 
   ['b-company', 'b-country', 'b-po', 'b-contact', 'b-email', 'b-entity', 'b-currency', 'b-tier', 'b-volume', 'b-notes',
-   'doc-invoice', 'doc-vendor', 'doc-dpa', 'doc-sla', 'doc-techcall'].forEach(function (id) {
+   'doc-invoice', 'doc-vendor', 'doc-dpa', 'doc-sla'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
     el.addEventListener('input', sync);
@@ -381,6 +369,5 @@
   sync();
 })();
 </script>
-<script src="/support-widget.js?v=20261226c" defer></script>
 </body>
 </html>

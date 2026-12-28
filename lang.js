@@ -7,8 +7,8 @@
 (function () {
   var COMMON = {
     brand: "Nanhai Data Port",
-    brand_sub: "Token Gateway",
-    login_reg: "Sign in / Register",
+    brand_sub: "Nanhai Data Port",
+    login_reg: "Sign in",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
     contract: "Contract",
