@@ -22,7 +22,7 @@
 <p><label>Inquiry type *<br><select id="q" style="width:100%"><option value="30-Minute Assessment">30-Minute Assessment</option><option value="Paid Pilot Request">Paid Pilot Request</option><option value="Assessment & Paid Pilot">Both — Assessment &amp; Paid Pilot</option></select></label></p>
 <p><label>Estimated monthly usage &amp; production use case *<br><textarea id="u" rows="4" style="width:100%" placeholder="Estimated tokens or completed calls per month, workload profile, and settlement/compliance needs"></textarea></label></p>
 <p><button class="btn gold" id="go" type="button">Prepare Inquiry Email</button></p>
-<p class="sub">Corporate contact: <a href="mailto:sales@aaronalphax.com">sales@aaronalphax.com</a></p>
+<p class="sub">Corporate contact: <a href="https://wa.me/8619510655537">WhatsApp +86 195 1065 5537</a></p>
 <p class="sub" id="msg"></p></div></section>
 <p><a href="/">Back to homepage</a> &middot; <a href="/models/">Model catalogue</a> &middot; <a href="/pricing/">Pricing</a> &middot; <a href="/trust/">Trust</a></p></main>
 <script>
@@ -32,8 +32,8 @@ var c=v('c'),ct=v('ct'),e=v('e'),q=v('q'),u=v('u');
 if(!c||!ct||!e||!u){document.getElementById('msg').textContent='Please complete company legal name, country/region, work email, and estimated usage.';return;}
 var subject='[Nanhai Data Port] '+q+' — '+c;
 var body='Company Legal Name: '+c+'\nCountry / Region: '+ct+'\nWork Email: '+e+'\nTarget Model: '+v('m')+'\nInquiry Type: '+q+'\nEstimated Monthly Usage & Use Case: '+u;
-var href='mailto:sales@aaronalphax.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-document.getElementById('msg').innerHTML='Draft ready for <a href="'+href+'">sales@aaronalphax.com</a>.';
+var href='https://wa.me/8619510655537?text='+encodeURIComponent(subject+'\n\n'+body);
+document.getElementById('msg').innerHTML='Draft ready for <a href="'+href+'">WhatsApp +86 195 1065 5537</a>.';
 location.href=href;
 };
 </body></html>
