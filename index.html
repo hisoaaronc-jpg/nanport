@@ -19,7 +19,8 @@
 <meta name="twitter:site" content="@NanhaiDataPort">
 <meta name="twitter:title" content="China AI Model Access &amp; Cost Optimization — Nanhai Data Port">
 <meta name="twitter:description" content="Cross-border API access to contracted Chinese AI models with multi-model routing, formal invoicing, and usage optimization governed by a written Order Form.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("np_theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261224n">
 <link rel="stylesheet" href="/media/shantou-token-export/market-feature.css?v=20261226a">
 <script type="application/ld+json">
@@ -79,6 +80,13 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
+html[data-theme="light"]{
+  --bg:#f6f4ef;--bg-alt:#efece5;--surface:rgba(255,255,255,.92);--surface-2:rgba(255,255,255,.96);
+  --ink:#141c28;--muted:#46536a;--faint:#5d6b7d;--line:rgba(20,28,40,.14);--line-strong:rgba(154,107,31,.45);
+  --accent:#9a6b1f;--accent-ink:#ffffff;--chip-dot:#5d6b7d;
+}
+html[data-theme="light"] body{background:radial-gradient(920px 560px at 88% -4%,rgba(255,59,48,.08),transparent 62%),radial-gradient(1000px 620px at 6% 0%,rgba(46,166,255,.10),transparent 62%),var(--bg)}
+.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
@@ -905,7 +913,8 @@ footer{
       <a class="hide-sm" href="/token-export-shantou/">Market</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="/models/">Models</a>
-      <a href="/account/">Sign in</a>
+      <a href="/console/" title="Console opens after activation">Client login</a>
+      <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle light or dark mode">Light / Dark</button>
     </div>
   </div>
 </nav>
@@ -997,8 +1006,16 @@ footer{
               </dd>
             </div>
             <div class="summary-item">
+              <dt>Payment &amp; Activation</dt>
+              <dd class="muted">Signed agreement first, then confirmed prepayment to the named beneficiary on the invoice. No public top-up, no visitor quota. Console access, API keys and balance are activated only after payment is confirmed and the route is tested.</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Client Console</dt>
+              <dd class="muted">After activation, clients sign in at <a href="/console/">Client login</a> for API keys, model limits, usage logs, balance and statements. The console is not open self-serve registration.</dd>
+            </div>
+            <div class="summary-item">
               <dt>Engagement Order</dt>
-              <dd class="muted">Assessment &rarr; Written terms &rarr; Payment &rarr; Verification, if agreed</dd>
+              <dd class="muted">Assessment &rarr; Signed agreement &rarr; Prepayment &rarr; Activation &rarr; Console handoff</dd>
             </div>
           </dl>
           <div class="summary-note">
@@ -1345,8 +1362,8 @@ footer{
         <div class="process-row" role="row">
           <div class="step-no" role="cell">03</div>
           <div class="step-name" role="cell">Provisioning</div>
-          <div class="resp" role="cell"><span class="resp-label">Client</span>Secures API credentials server-side and executes agreed authentication and test calls.</div>
-          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>Provisioning and model restrictions require agreement, implementation and successful testing.</div>
+          <div class="resp" role="cell"><span class="resp-label">Client</span>Signs in to the activated console, creates or receives API keys, secures them server-side, and runs the agreed test call.</div>
+          <div class="resp" role="cell"><span class="resp-label">Nanhai Data Port</span>After signed agreement and confirmed prepayment, activate the client console account, issue keys with agreed model limits, and hand over Client login with a test call.</div>
         </div>
 
         <div class="process-row" role="row">
@@ -1424,8 +1441,8 @@ footer{
 
       <div class="rules-strip" style="margin-top:24px">
         <div>
-          <strong>Account &amp; Gateway</strong>
-          <p>The <a href="/console/" style="color:var(--accent)">account interface</a> contains sign-in and key-management controls. Successful authenticated operation, usage details and model calls require further end-to-end verification.</p>
+          <strong>Client Console (After Activation)</strong>
+          <p>The <a href="/console/" style="color:var(--accent)">client console</a> opens after a signed agreement, confirmed prepayment and route testing. Activated clients manage API keys, model limits, usage logs, balance and statements there; it is not public self-serve signup.</p>
         </div>
         <div>
           <strong>Back-Office Workflows Not Yet Available</strong>
@@ -1620,5 +1637,6 @@ footer{
 })();
 </script>
 <script src="/support-widget.js?v=20261226c" defer></script>
+<script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.onclick=function(){var t=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=t;try{localStorage.setItem("np_theme",t)}catch(e){}}})();</script>
 </body>
 </html>
