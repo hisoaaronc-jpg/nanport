@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aaronalphax.com/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/about/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/trust/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/procurement/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/pricing/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/security/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/contract/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/dpa/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/terms/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://aaronalphax.com/privacy/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://aaronalphax.com/</loc></url>
+<url><loc>https://aaronalphax.com/models/</loc></url>
+<url><loc>https://aaronalphax.com/pricing/</loc></url>
+<url><loc>https://aaronalphax.com/console/</loc></url>
+<url><loc>https://aaronalphax.com/account/</loc></url>
+<url><loc>https://aaronalphax.com/contract/</loc></url>
+<url><loc>https://aaronalphax.com/dpa/</loc></url>
+<url><loc>https://aaronalphax.com/terms/</loc></url>
+<url><loc>https://aaronalphax.com/privacy/</loc></url>
+<url><loc>https://aaronalphax.com/security/</loc></url>
+<url><loc>https://aaronalphax.com/status/</loc></url>
+<url><loc>https://aaronalphax.com/developers/</loc></url>
+<url><loc>https://aaronalphax.com/examples/</loc></url>
+<url><loc>https://aaronalphax.com/qualify/</loc></url>
+<url><loc>https://aaronalphax.com/procurement/</loc></url>
+<url><loc>https://aaronalphax.com/trust/</loc></url>
+<url><loc>https://aaronalphax.com/changelog/</loc></url>
 </urlset>
