@@ -1,51 +1,136 @@
 # Nanhai Data Port
 
-> AI product videos, listing images and Chinese, English or Thai listings for online merchants in Shantou, Hong Kong and Thailand. Operated by Guangzhou Xinqiao Technology Development Co., Ltd.
+> A reviewable channel for Chinese AI model routes. The catalogue lists four model IDs; listing does not by itself prove authorization, callable access, upstream terms, data flow or end-to-end availability. Those items require written confirmation and an actual test before activation.
 
-Three ports, one sea: Shantou, Hong Kong and Thailand. That is where the name Nanhai Data Port comes from. The service is founder-led by a Teochew Thai-Chinese founder working across all three.
+Nanhai Data Port is a cross-border Chinese AI model access and cost-optimization service provider operated by Guangzhou Xinqiao Technology Development Company Limited.
 
-## What we make
+## Catalogue-listed model IDs
 
-- Product videos: short vertical clips from a shop's product photos, for TikTok Shop, Shopee and Lazada listings.
-- Listing images: phone photos turned into clean studio or lifestyle images in the sizes the shop needs.
-- Local listings: titles and descriptions in Chinese, English or Thai, written for the shoppers who will read them.
+- wan3.0-video — text-to-video route; async polling shape.
+- wan3.0-video-prime — text-to-video route; Prime label; async polling shape.
+- wan2.7-image-pro — text-to-image route; async polling shape.
+- Xing4.1-Preview — text chat route; non-streaming shape.
 
-Products that work best: clothing, home goods, accessories and bags, electronics accessories, and auto and motorbike parts. Beauty products need an extra claims check.
+These are catalogue descriptions, not proof of current callable access or authorization. Before activation, confirm the selected route in writing and perform an actual test; charging, onboarding and upstream handling must also be confirmed.
 
-## How an order works
+## On request
 
-1. Sample: the merchant sends a product link or two or three clear phone photos. We make one free watermarked sample. No payment details are needed.
-2. Quote: products, files, languages and revisions are agreed in a written quote from Guangzhou Xinqiao Technology Development Co., Ltd.
-3. Payment: paid against the written quote, only to the account written on it.
-4. Delivery: files are made, checked by a person, and delivered as final, unwatermarked files.
-5. Revisions: as agreed on the quote.
+The models page lists China's leading families in one catalogue: Additional Chinese model families are available on written request, with quota subject to supplier confirmation in writing before anything is sold.
 
-## Pricing
+## API
 
-Quoted per file in writing; discounts vary by volume and market. There is no public price list. Model usage is our cost, not a separate line on the merchant's bill.
+- Base URL: https://api.aaronalphax.com/v1
+- [OpenAPI 3.1](https://aaronalphax.com/openapi.json): the public contract.
+- [API catalogue](https://aaronalphax.com/.well-known/api-catalog): machine-readable discovery (RFC 9727).
+- [Models](https://api.aaronalphax.com/v1/models): catalogue listing, no key required; listing does not prove callable access.
+- Authentication: `Authorization: Bearer <key>`. Keys are opened manually after a contract and prepayment; credentials are provisioned after contract execution and invoice-matched prepayment.
+- Accounting: metering, charging, refunds and statement fields are confirmed for the selected route in writing before activation.
 
-## Models and channels
+## Terms, plainly
 
-Work runs on Chinese AI models used through official provider channels under their published terms. No shared accounts, no grey resale. Nanhai Data Port does not sell self-serve API access. Need API volume rather than finished files? Message us on WhatsApp and we'll point you to an appropriate official channel.
+- Pricing is tiered by committed usage and model mix (Paid Pilot, Growth Tier, Annual Enterprise Tier), confirmed in a written Order Form before payment.
+- Per-model unit prices are not published. If volume is the question, tell us the volume first. Price follows facts.
+- A bounded Paid Pilot is available for validation; exact pilot amount, duration, eligible models, and credit/refund treatment are stated in the Pilot Order Form. Before any contract, inspect the public catalogue, gateway status, measured data, and dated observations.
 
-## What we do not claim
+- Review boundary: named contracting party, receiving account, metering, settlement and model substitution rules are verified in the signed document set; catalogue status alone is not end-to-end proof.
 
-No customer names or logos, no certifications, no service-level numbers, no partnership badges. Images on the site are example AI outputs made to show the style, not customer work.
-
-## Key pages
+## Pages
 
 - [Home](https://aaronalphax.com/)
-- [About](https://aaronalphax.com/about/)
+- [Proof before contract](https://aaronalphax.com/proof/)
 - [Pricing](https://aaronalphax.com/pricing/)
-- [Trust pack](https://aaronalphax.com/trust/)
-- [Procurement](https://aaronalphax.com/procurement/)
+- [Models](https://aaronalphax.com/models/)
+- [Measured data](https://aaronalphax.com/data/)
+- [Status](https://aaronalphax.com/status/)
+- [Wan API](https://aaronalphax.com/wan-3-api/)
+- [Wan API for Thailand teams](https://aaronalphax.com/wan-api-thailand/) — remote service; no Bangkok office is claimed.
+- [Chinese AI API for Southeast Asia](https://aaronalphax.com/chinese-ai-api-southeast-asia/)
+- [Developers](https://aaronalphax.com/developers/) — five-step onboarding and read-only inspection before any contract.
+- [Compare](https://aaronalphax.com/compare/)
+- [Notes](https://aaronalphax.com/notes/)
 - [Security](https://aaronalphax.com/security/)
 - [Contract](https://aaronalphax.com/contract/)
-- [Data processing review](https://aaronalphax.com/dpa/)
-- [Privacy](https://aaronalphax.com/privacy/)
-- [Terms](https://aaronalphax.com/terms/)
+- [Demo](https://aaronalphax.com/demo/) — real generated footage, not live generation.
+- [Privacy](https://aaronalphax.com/privacy/) / [Terms](https://aaronalphax.com/terms/)
+
+- [About](https://aaronalphax.com/about/)
+- [Developers and examples](https://aaronalphax.com/developers/)
+- [Wan API for Malaysia](https://aaronalphax.com/wan-api-malaysia/)
+- [Wan API for Singapore](https://aaronalphax.com/wan-3-api-singapore/)
+- [Wan text-to-video API](https://aaronalphax.com/wan-3-text-to-video-api/)
+- [Xing4.1 API](https://aaronalphax.com/xing-4-1-api/)
+- [Enterprise contract route](https://aaronalphax.com/enterprise-chinese-ai-api-contract/)
+- [Chinese video API without Chinese real-name](https://aaronalphax.com/chinese-video-api-no-chinese-real-name/)
+- [Route data](https://aaronalphax.com/data/routes/)
+- [RSS](https://aaronalphax.com/feed.xml)
+
+- [Architecture](https://aaronalphax.com/architecture/) — service and governance layers separating public documentation from written commercial commitments.
+- [Chinese AI API for US teams](https://aaronalphax.com/chinese-ai-api-for-us-teams/) — remote enterprise contract, English documents.
+- [Enterprise Wan video API](https://aaronalphax.com/wan-video-api-enterprise/) — qualification, contract, prepayment, ledger.
+
+## Presence
+
+- Remote enterprise service. Thailand and Southeast Asia first; no overseas office is claimed where none is verified.
+- Contracting entity: Guangzhou Xinqiao Technology Development Company Limited.
 
 ## Contact
 
-- WhatsApp: +86 195 1065 5537 (https://wa.me/8619510655537)
-- Website: https://aaronalphax.com/
+- Nanhai Data Port — sales@aaronalphax.com — https://aaronalphax.com — X: https://x.com/NanhaiDataPort (@NanhaiDataPort)
+
+A prior metering check is not a current availability or authorization guarantee. Payment rail, settlement channel, receiving account and refund treatment must be confirmed in the applicable signed Order Form/invoice before payment.
+
+## New routes
+- [wan-api-vietnam](https://aaronalphax.com/wan-api-vietnam/)
+- [wan-api-indonesia](https://aaronalphax.com/wan-api-indonesia/)
+- [Hong Kong, China route](https://aaronalphax.com/chinese-ai-api-hong-kong/)
+- [openai-compatible-chinese-models](https://aaronalphax.com/openai-compatible-chinese-models/)
+- [notes/on-request-is-not-live](https://aaronalphax.com/notes/on-request-is-not-live/)
+- [notes/contract-before-quota](https://aaronalphax.com/notes/contract-before-quota/)
+
+- [Qualify](https://aaronalphax.com/qualify/) — company, use case, volume; fit or no fit in writing.
+
+- [Failed calls: treatment recorded](https://aaronalphax.com/notes/failed-calls-refunded/)
+
+- [One key, one contract, one ledger](https://aaronalphax.com/notes/one-key-one-ledger/)
+
+- [DeepSeek API enterprise](https://aaronalphax.com/deepseek-api-enterprise/) — DeepSeek chat and reasoning on request, confirmed in writing before quota opens.
+- [Image-to-video API](https://aaronalphax.com/image-to-video-api/) — image-to-video is not represented as available here; register interest only. Text-to-video remains a catalogue route pending authorization and test.
+
+- [Architecture](https://aaronalphax.com/architecture/) — operational layers and pre-activation verification boundaries.
+- [Changelog](https://aaronalphax.com/changelog/) — dated model-status notes; status labels do not replace written authorization and actual testing.
+- [models.json](https://aaronalphax.com/models.json) — machine-readable catalogue of four listed routes and their verification boundary; no silent substitution is intended.
+
+## Trust, procurement and proof
+
+- [Trust pack](https://aaronalphax.com/trust/) — named entity, document hierarchy, data flow, metering, remedy. No unearned certification claim.
+- [DPA review summary](https://aaronalphax.com/dpa/) — proposed roles, route, cross-border review points, breach process and deletion terms, pending signature or written confirmation.
+- [Procurement pack](https://aaronalphax.com/procurement/) — qualify, fit note, structure meeting, term sheet, contract, prepayment, key, ledger.
+- [Structure meeting](https://aaronalphax.com/structure-meeting/) — thirty minutes; model, meter and destination fixed.
+- [Proof log](https://aaronalphax.com/proof-log/) — dated checks with limits, failures included.
+- [Postman collection](https://aaronalphax.com/postman.json) and [llms-full.txt](https://aaronalphax.com/llms-full.txt).
+
+## Model cards
+
+- [wan3.0-video](https://aaronalphax.com/models/wan3.0-video/)
+- [wan3.0-video-prime](https://aaronalphax.com/models/wan3.0-video-prime/)
+- [wan2.7-image-pro](https://aaronalphax.com/models/wan2.7-image-pro/)
+- [Xing4.1-Preview](https://aaronalphax.com/models/Xing4.1-Preview/)
+
+## Regional routes
+
+- [Southeast Asia](https://aaronalphax.com/southeast-asia/) · [Philippines](https://aaronalphax.com/wan-api-philippines/) · [UAE](https://aaronalphax.com/wan-api-uae/) · [Europe](https://aaronalphax.com/wan-api-europe/) · [Latin America](https://aaronalphax.com/wan-api-latam/)
+- Remote service in every region. No local office or local payment method is claimed before written confirmation.
+
+## Full operating rules
+
+- One key. One contract. One ledger.
+- Tiered pricing and Paid Pilot scope confirmed in a written Order Form prior to payment.
+- Contract first, prepayment second, key third.
+- Catalogue-listed: wan3.0-video, wan3.0-video-prime, wan2.7-image-pro, Xing4.1-Preview. Listing alone does not establish callable status.
+- Availability, onboarding, charging and on-request treatment are confirmed in writing and by actual test before activation.
+- Image-to-video, DeepSeek and Qwen are not sold as live today.
+- Model-substitution and change-notice rules (including version swaps under the same model name) and ledger fields are governed by the signed Order Form and verified during onboarding tests.
+- Failed-job refunds, unused-balance treatment and settlement route are confirmed in the signed Order Form; no universal refund or settlement promise is made here.
+- Data flow and processing location require route-specific written confirmation before activation. No no-training, zero-retention, SOC 2 or ISO claim is published without a signed basis.
+- Polling is the supported completion mechanism. No webhook or idempotency-key guarantee is published; a signed annex controls where granted.
+- Receiving account is fixed in contract Appendix 1 and never changed by chat.

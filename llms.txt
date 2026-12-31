@@ -1,34 +1,41 @@
 # Nanhai Data Port
 
-> AI product videos, listing images and Chinese, English or Thai listings for online merchants in Shantou, Hong Kong and Thailand. Operated by Guangzhou Xinqiao Technology Development Co., Ltd.
+> Cross-border Chinese AI model access and cost-optimization service provider operated by Guangzhou Xinqiao Technology Development Company Limited. Cross-border routing, formal invoicing, and usage optimization with compliance and authorization scope confirmed in a written Order Form before activation.
 
-## What we make
+## Catalogue-listed model IDs
 
-- Product videos: short vertical clips from product photos, for TikTok Shop, Shopee and Lazada listings.
-- Listing images: phone photos turned into clean studio or lifestyle images in the sizes a shop needs.
-- Local listings: titles and descriptions in Chinese, English or Thai.
+- wan3.0-video — catalogue-listed text-to-video route; async polling shape.
+- wan3.0-video-prime — catalogue-listed text-to-video route; Prime label; async polling shape.
+- wan2.7-image-pro — catalogue-listed text-to-image route; async polling shape.
+- Xing4.1-Preview — catalogue-listed text chat route; non-streaming shape.
 
-## How it works
+A catalogue listing proves only that an ID is listed. Authorization, actual callable access, upstream terms, data flow, charging and end-to-end availability require written confirmation and an actual test before activation.
 
-- One free watermarked sample per business, before any payment.
-- Every paid order is quoted per file, in writing, before payment. Discounts vary by volume and market. No public price list.
-- A person checks every file before delivery; revisions are agreed on the quote.
-- Final, unwatermarked files are delivered after payment.
-- Work runs on Chinese AI models used through official provider channels. No shared accounts, no grey resale.
-- Need API volume rather than finished files? Message us on WhatsApp and we'll point you to an appropriate official channel.
+## API
+
+- Base URL: https://api.aaronalphax.com/v1
+- [OpenAPI 3.1](https://aaronalphax.com/openapi.json): public specification.
+- [Models](https://api.aaronalphax.com/v1/models): gateway catalogue.
+- Authentication: `Authorization: Bearer <key>`. Credentials are provisioned after contract execution and invoice-matched prepayment.
+
+## Commercial terms
+
+- Tiered pricing by committed usage and model mix (Paid Pilot, Growth Tier, Annual Enterprise Tier).
+- Unit rates, pilot scope, and settlement currency are confirmed in a written Order Form before payment.
+- Contract first, invoice-matched prepayment second, provisioning third. No post-payment credit or vendor-financed usage.
+- Contracting entity: Guangzhou Xinqiao Technology Development Company Limited.
 
 ## Key pages
 
 - [Home](https://aaronalphax.com/)
-- [About](https://aaronalphax.com/about/)
-- [Pricing](https://aaronalphax.com/pricing/)
-- [Trust pack](https://aaronalphax.com/trust/)
-- [Procurement](https://aaronalphax.com/procurement/)
+- [Pricing & Paid Pilot](https://aaronalphax.com/pricing/)
+- [Models](https://aaronalphax.com/models/)
+- [Trust Pack](https://aaronalphax.com/trust/)
+- [Data Processing Review](https://aaronalphax.com/dpa/)
 - [Security](https://aaronalphax.com/security/)
 - [Contract](https://aaronalphax.com/contract/)
-- [Data processing review](https://aaronalphax.com/dpa/)
 
 ## Contact
 
-- WhatsApp: +86 195 1065 5537 (https://wa.me/8619510655537)
+- Corporate email: sales@aaronalphax.com
 - Website: https://aaronalphax.com/
